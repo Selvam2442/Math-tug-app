@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Math Tug-of-War | By Maria Antony Selvam S</title>
+    
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka+One&display=swap');
 
@@ -13,18 +17,18 @@
             --p2-color: #ef4444;
             --p1-bg: #eff6ff;
             --p2-bg: #fef2f2;
+            --nav-height: 60px;
         }
 
         body {
             font-family: 'Fredoka+One', cursive;
             margin: 0;
             overflow: hidden;
-            background-color: #16a34a;
+            background-color: #16a34a; /* Grass base */
+            background-image: radial-gradient(circle at center, #15803d 0%, #16a34a 100%);
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
-            -moz-user-select: none;
-            -ms-user-select: none;
             height: 100vh;
             width: 100vw;
             cursor: default;
@@ -50,32 +54,58 @@
 
         @media (orientation: portrait) { #rotate-notice { display: flex; } }
 
-        /* New Watermark */
+        /* Top Navigation Bar */
+        #top-navbar {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 8000;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1.5rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: clamp(0.85rem, 1.5vw, 1.1rem);
+            font-family: 'Fredoka+One', cursive;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            border-bottom-width: 4px;
+        }
+        
+        .nav-btn:active { transform: translateY(4px); border-bottom-width: 0px; margin-bottom: 4px; }
+
+        /* Watermark */
         .watermark {
             position: fixed;
             bottom: 2vh;
             left: 50%;
             transform: translateX(-50%);
-            opacity: 0.3;
+            opacity: 0.25;
             pointer-events: none;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            z-index: 99999;
+            z-index: 7000;
             color: white;
             text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
             text-align: center;
         }
-        .watermark-text { 
-            font-family: 'Bungee', cursive; 
-            font-size: clamp(0.9rem, 2vh, 1.2rem); 
-            white-space: nowrap; 
-        }
-        .watermark-subtext {
-            font-size: clamp(0.7rem, 1.5vh, 0.9rem);
-            letter-spacing: 1px;
-        }
+        .watermark-text { font-family: 'Bungee', cursive; font-size: clamp(0.9rem, 2vh, 1.2rem); white-space: nowrap; }
+        .watermark-subtext { font-size: clamp(0.7rem, 1.5vh, 0.9rem); letter-spacing: 1px; }
 
         /* Overlays */
         .overlay-screen {
@@ -91,54 +121,64 @@
             padding: 20px;
         }
 
-        #start-screen { background: linear-gradient(135deg, #2563eb 0%, #16a34a 50%, #dc2626 100%); }
-        #pause-screen { display: none; background: rgba(0, 0, 0, 0.9); z-index: 9500; backdrop-filter: blur(5px); }
-        #win-screen { display: none; background: rgba(0,0,0,0.95); z-index: 9999; }
-        #info-modal { display: none; background: rgba(0,0,0,0.85); z-index: 9999; backdrop-filter: blur(5px); }
+        #start-screen { 
+            background: linear-gradient(135deg, #1e3a8a 0%, #065f46 50%, #7f1d1d 100%); 
+        }
+        #pause-screen { display: none; background: rgba(0, 0, 0, 0.85); z-index: 9500; backdrop-filter: blur(8px); }
+        #win-screen { display: none; background: rgba(0,0,0,0.95); z-index: 9999; backdrop-filter: blur(10px); }
+        #info-modal { display: none; background: rgba(0,0,0,0.85); z-index: 10000; backdrop-filter: blur(5px); }
 
         /* Settings Panel */
         .settings-panel {
-            background: rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(10px);
-            border: 2px solid rgba(255, 255, 255, 0.4);
-            border-radius: 16px;
-            padding: clamp(10px, 2vh, 15px) clamp(15px, 3vw, 25px);
-            margin-bottom: clamp(10px, 3vh, 20px);
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: clamp(15px, 3vh, 25px) clamp(20px, 4vw, 35px);
+            margin-bottom: clamp(15px, 4vh, 25px);
             text-align: left;
             width: 100%;
-            max-width: 320px;
+            max-width: 360px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
         }
 
         .settings-panel label {
             font-family: 'Bungee', cursive;
-            font-size: clamp(0.7rem, 1.5vh, 0.85rem);
+            font-size: clamp(0.75rem, 1.6vh, 0.9rem);
             color: #fbbf24;
             text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
             display: block;
-            margin-top: 10px;
-            margin-bottom: 4px;
+            margin-top: 12px;
+            margin-bottom: 6px;
         }
 
         .settings-panel select {
             width: 100%;
-            padding: clamp(4px, 1vh, 8px);
-            border-radius: 6px;
+            padding: clamp(6px, 1.2vh, 10px) 12px;
+            border-radius: 8px;
             font-family: 'Fredoka+One', cursive;
-            font-size: clamp(0.8rem, 1.8vh, 1rem);
+            font-size: clamp(0.85rem, 1.8vh, 1.1rem);
             color: #1e293b;
-            border: none;
+            border: 2px solid transparent;
             outline: none;
             cursor: pointer;
             box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            transition: border-color 0.2s;
+            appearance: none;
+            background: white url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2364748b" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>') no-repeat right 12px center;
         }
+        
+        .settings-panel select:focus { border-color: #3b82f6; }
 
         /* Main Grid */
         .game-container {
             display: grid;
             grid-template-columns: 28% 44% 28%;
-            height: 100%;
+            height: 100vh;
             width: 100%;
             position: relative;
+            padding-top: var(--nav-height); /* Accommodate top nav */
+            box-sizing: border-box;
         }
 
         /* Player Zones */
@@ -148,55 +188,58 @@
             justify-content: space-between;
             padding: 2vh 1.5vw;
             z-index: 50;
-            box-shadow: 0 0 20px rgba(0,0,0,0.3);
+            box-shadow: 0 0 30px rgba(0,0,0,0.4);
             position: relative;
             height: 100%;
             box-sizing: border-box;
         }
 
-        .player-1 { background: var(--p1-bg); border-right: 6px solid var(--p1-color); }
-        .player-2 { background: var(--p2-bg); border-left: 6px solid var(--p2-color); }
+        .player-1 { background: var(--p1-bg); border-right: 8px solid var(--p1-color); }
+        .player-2 { background: var(--p2-bg); border-left: 8px solid var(--p2-color); }
 
-        .top-section { display: flex; flex-direction: column; gap: 1vh; }
+        .top-section { display: flex; flex-direction: column; gap: 1.5vh; }
         .header-area { flex: 0 0 auto; }
         .player-title {
-            font-size: clamp(0.7rem, 1.8vw, 1.2rem);
+            font-size: clamp(0.8rem, 1.8vw, 1.2rem);
             color: #1e293b;
-            margin-bottom: 0.5vh;
+            margin-bottom: 0.8vh;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            font-family: 'Bungee', cursive;
         }
 
         .progress-bar {
-            height: clamp(6px, 1.2vh, 10px);
+            height: clamp(8px, 1.5vh, 12px);
             background: #cbd5e1;
             border-radius: 99px;
             overflow: hidden;
             border: 2px solid white;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
         }
         .progress-fill { height: 100%; transition: width 0.5s ease; }
 
         .display-area { flex: 0 0 auto; text-align: center; }
         .q-text {
-            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
             color: #334155;
-            margin-bottom: 0.5vh;
-            text-shadow: 1px 1px 0px white;
+            margin-bottom: 1vh;
+            text-shadow: 2px 2px 0px white;
+            letter-spacing: 1px;
         }
         .answer-box {
             font-family: 'Bungee', cursive;
             background: white;
             border: 3px dashed #94a3b8;
             border-radius: 12px;
-            height: clamp(30px, 6vh, 55px);
+            height: clamp(35px, 6.5vh, 60px);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
+            font-size: clamp(1.6rem, 4vw, 2.5rem);
             color: #0f172a;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.08);
+            letter-spacing: 2px;
         }
 
         /* Keypad */
@@ -204,10 +247,10 @@
             flex: 0 0 auto;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: clamp(4px, 0.8vh, 8px) clamp(4px, 0.8vw, 8px);
+            gap: clamp(5px, 1vh, 10px) clamp(5px, 1vw, 10px);
             padding-top: 1vh;
             width: 100%;
-            max-width: 220px;
+            max-width: 240px;
             align-self: center;
             margin-bottom: 2vh;
         }
@@ -215,107 +258,141 @@
         .keypad button {
             background: white;
             border: 2px solid #cbd5e1;
-            border-radius: 8px;
-            font-size: clamp(0.9rem, 2vw, 1.4rem);
+            border-radius: 10px;
+            font-size: clamp(1rem, 2.2vw, 1.6rem);
             color: #334155;
             cursor: pointer;
-            box-shadow: 0 3px 0 #94a3b8;
-            transition: transform 0.1s, box-shadow 0.1s;
+            box-shadow: 0 4px 0 #94a3b8;
+            transition: transform 0.1s, box-shadow 0.1s, background-color 0.1s;
             display: flex;
             align-items: center;
             justify-content: center;
             width: 100%;
-            height: clamp(30px, 5.5vh, 45px);
+            height: clamp(35px, 6vh, 50px);
             padding: 0;
             -webkit-tap-highlight-color: transparent;
         }
 
-        .keypad button:active { transform: translateY(3px); box-shadow: 0 0 0 #94a3b8; }
-        .keypad .btn-ok { background: #22c55e; color: white; border-color: #16a34a; box-shadow: 0 3px 0 #15803d; }
-        .keypad .btn-ok:active { box-shadow: 0 0 0 #15803d; }
-        .keypad .btn-c { background: #ef4444; color: white; border-color: #dc2626; box-shadow: 0 3px 0 #b91c1c; }
-        .keypad .btn-c:active { box-shadow: 0 0 0 #b91c1c; }
+        .keypad button:active { transform: translateY(4px); box-shadow: 0 0 0 #94a3b8; background-color: #f1f5f9; }
+        .keypad .btn-ok { background: #22c55e; color: white; border-color: #16a34a; box-shadow: 0 4px 0 #15803d; }
+        .keypad .btn-ok:active { box-shadow: 0 0 0 #15803d; background-color: #16a34a; }
+        .keypad .btn-c { background: #ef4444; color: white; border-color: #dc2626; box-shadow: 0 4px 0 #b91c1c; }
+        .keypad .btn-c:active { box-shadow: 0 0 0 #b91c1c; background-color: #dc2626; }
 
         /* Animation Zone */
-        .tug-zone { position: relative; background: #92400e; overflow: hidden; display: flex; align-items: center; justify-content: center; z-index: 10; }
-        .grass-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 30%, #16a34a 31%); pointer-events: none; z-index: 20; }
-        .rope-system { position: absolute; width: 200%; height: clamp(8px, 1.5vh, 12px); background: repeating-linear-gradient(45deg, #d97706, #d97706 10px, #b45309 10px, #b45309 20px); box-shadow: 0 4px 8px rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 30; margin-top: 6vh; }
-        .flag { width: clamp(16px, 2vw, 24px); height: clamp(28px, 4vh, 40px); background: #fbbf24; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 25% 50%); transform: rotate(90deg); position: absolute; top: -16px; border-left: 3px solid rgba(0,0,0,0.1); }
-        .character { position: absolute; font-size: clamp(25px, 6vh, 45px); bottom: -2vh; filter: drop-shadow(0 3px 3px rgba(0,0,0,0.3)); transform-origin: bottom center; pointer-events: none; }
-        .char-p1 { left: 40%; transform: scaleX(-1); animation: pull-p1 1.5s infinite ease-in-out; }
-        .char-p2 { right: 40%; animation: pull-p2 1.5s infinite ease-in-out; }
+        .tug-zone { position: relative; background: #78350f; overflow: hidden; display: flex; align-items: center; justify-content: center; z-index: 10; border-top: 4px solid #451a03;}
+        .grass-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 35%, #15803d 36%); pointer-events: none; z-index: 20; }
+        .rope-system { position: absolute; width: 200%; height: clamp(10px, 2vh, 16px); background: repeating-linear-gradient(45deg, #d97706, #d97706 12px, #b45309 12px, #b45309 24px); box-shadow: 0 6px 12px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 30; margin-top: 6vh; border-top: 1px solid #fcd34d; border-bottom: 2px solid #78350f; }
+        .flag { width: clamp(18px, 2.5vw, 28px); height: clamp(35px, 5vh, 50px); background: #ef4444; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 25% 50%); transform: rotate(90deg); position: absolute; top: -20px; border-left: 4px solid rgba(0,0,0,0.2); }
+        .character { position: absolute; font-size: clamp(35px, 8vh, 60px); bottom: -3vh; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); transform-origin: bottom center; pointer-events: none; }
+        
+        .char-p1 { left: 40%; transform: scaleX(-1); animation: pull-p1 1.5s infinite ease-in-out; color: #3b82f6; }
+        .char-p2 { right: 40%; animation: pull-p2 1.5s infinite ease-in-out; color: #ef4444; }
 
-        @keyframes pull-p1 { 0%, 100% { transform: scaleX(-1) rotate(0deg); } 50% { transform: scaleX(-1) rotate(10deg); } }
-        @keyframes pull-p2 { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-10deg); } }
+        @keyframes pull-p1 { 0%, 100% { transform: scaleX(-1) rotate(0deg); } 50% { transform: scaleX(-1) rotate(12deg); } }
+        @keyframes pull-p2 { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-12deg); } }
         .jerk { animation: jerk 0.2s ease-in-out; }
         @keyframes jerk { 0% { margin-top: 6vh; } 50% { margin-top: 5vh; } 100% { margin-top: 6vh; } }
         .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
         @keyframes shake { 10%, 90% { transform: translate3d(-2px, 0, 0); } 20%, 80% { transform: translate3d(4px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-6px, 0, 0); } 40%, 60% { transform: translate3d(6px, 0, 0); } }
         .pop { animation: pop 0.3s ease-out; }
-        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.2); color: #16a34a; } 100% { transform: scale(1); } }
+        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.15); color: #16a34a; } 100% { transform: scale(1); } }
 
         canvas#particles { position: absolute; inset: 0; pointer-events: none; z-index: 100; }
-        .pit-mark { position: absolute; height: 100%; width: 4px; opacity: 0.3; border-left: 4px dashed rgba(255,255,255,0.8); z-index: 15; }
-        .pit-left { left: 10px; background: blue; }
-        .pit-right { right: 10px; background: red; }
+        .pit-mark { position: absolute; height: 100%; width: 6px; opacity: 0.4; border-left: 6px dashed rgba(255,255,255,0.9); z-index: 15; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
+        .pit-left { left: 15px; background: rgba(59, 130, 246, 0.3); }
+        .pit-right { right: 15px; background: rgba(239, 68, 68, 0.3); }
     </style>
 </head>
 <body oncontextmenu="return false" onload="updateSettingsUI()">
 
+    <nav id="top-navbar">
+        <div class="text-white font-black tracking-wider flex items-center gap-3 text-lg md:text-xl drop-shadow-md" style="font-family: 'Bungee', cursive;">
+            <i class="fa-solid fa-calculator text-yellow-400 text-2xl"></i> 
+            <span class="hidden sm:inline">MATH TUG</span>
+        </div>
+        <div class="flex gap-2 md:gap-4">
+            <button onclick="openInfoAndPause()" class="nav-btn bg-white/10 text-white hover:bg-blue-500 border-white/20 hover:border-blue-700">
+                <i class="fa-solid fa-circle-info text-lg"></i> <span class="hidden lg:inline">INFO</span>
+            </button>
+            <button onclick="pauseGameExplicit()" class="nav-btn bg-white/10 text-yellow-400 hover:bg-yellow-400 hover:text-slate-900 border-white/20 hover:border-yellow-600">
+                <i class="fa-solid fa-pause text-lg"></i> <span class="hidden lg:inline">PAUSE</span>
+            </button>
+            <button onclick="resetGame()" class="nav-btn bg-white/10 text-green-400 hover:bg-green-500 hover:text-slate-900 border-white/20 hover:border-green-700">
+                <i class="fa-solid fa-rotate-right text-lg"></i> <span class="hidden lg:inline">RESTART</span>
+            </button>
+            <button onclick="stopGame()" class="nav-btn bg-white/10 text-red-400 hover:bg-red-500 hover:text-white border-white/20 hover:border-red-700">
+                <i class="fa-solid fa-power-off text-lg"></i> <span class="hidden lg:inline">QUIT</span>
+            </button>
+        </div>
+    </nav>
+
     <div class="watermark">
         <div class="watermark-text">MARIA ANTONY SELVAM S</div>
-        <div class="watermark-subtext">IG: @alan_editxz</div>
-    </div>
-
-    <button onclick="openInfo()" class="fixed top-4 right-4 z-[9999] bg-white text-blue-600 rounded-full w-10 h-10 md:w-12 md:h-12 flex items-center justify-center text-xl md:text-2xl shadow-xl border-2 border-blue-600 hover:scale-110 active:scale-90 transition">
-        ℹ️
-    </button>
-
-    <div id="game-controls" class="fixed top-2 left-1/2 transform -translate-x-1/2 z-[8000] flex gap-4" style="display: none;">
-        <button onclick="pauseGameExplicit()" class="bg-yellow-400 text-yellow-900 w-10 h-10 md:w-12 md:h-12 rounded-full font-black shadow-lg border-b-4 border-yellow-600 text-lg flex items-center justify-center hover:scale-105 active:scale-95 transition">⏸️</button>
-        <button onclick="resetGame()" class="bg-red-500 text-white w-10 h-10 md:w-12 md:h-12 rounded-full font-black shadow-lg border-b-4 border-red-700 text-lg flex items-center justify-center hover:scale-105 active:scale-95 transition">🔄</button>
+        <div class="watermark-subtext"><i class="fa-brands fa-instagram mr-1"></i>@alan_editxz</div>
     </div>
 
     <div id="rotate-notice">
-        <h1 class="text-3xl mb-4 text-yellow-400">Please Rotate Device 🔄</h1>
+        <i class="fa-solid fa-mobile-screen-button text-6xl text-yellow-400 mb-6 animate-pulse" style="transform: rotate(-90deg);"></i>
+        <h1 class="text-3xl font-black text-white" style="font-family: 'Bungee', cursive;">PLEASE ROTATE DEVICE</h1>
     </div>
 
     <div id="info-modal" class="overlay-screen">
-        <div class="bg-white text-gray-800 rounded-2xl w-[90%] max-w-lg max-h-[85vh] overflow-y-auto p-6 relative text-left shadow-2xl">
-            <button onclick="closeInfo()" class="absolute top-4 right-4 text-gray-400 hover:text-red-500 font-black text-2xl transition">✖</button>
+        <div class="bg-white text-gray-800 rounded-3xl w-[90%] max-w-lg max-h-[85vh] overflow-y-auto p-6 md:p-8 relative text-left shadow-2xl">
+            <button onclick="closeInfo()" class="absolute top-5 right-5 text-gray-400 hover:text-red-500 text-2xl transition transform hover:scale-110 active:scale-95">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
 
-            <h2 class="text-xl md:text-2xl font-black mb-3 text-blue-600 border-b-2 border-gray-200 pb-2" style="font-family: 'Bungee', cursive;">🎮 HOW TO PLAY</h2>
-            <ul class="list-decimal pl-5 mb-6 text-sm md:text-base font-bold text-gray-700 space-y-1">
-                <li>Select your preferred Math mode and difficulty.</li>
-                <li>Click <b>START GAME</b>.</li>
-                <li>Solve the math problems faster than your opponent!</li>
-                <li>Type your answer using the keypad and press <b>✔</b>.</li>
-                <li>Every correct answer pulls the rope to your side. First to 10 wins!</li>
+            <h2 class="text-xl md:text-2xl font-black mb-4 text-blue-600 border-b-2 border-gray-100 pb-2 flex items-center gap-2" style="font-family: 'Bungee', cursive;">
+                <i class="fa-solid fa-gamepad"></i> HOW TO PLAY
+            </h2>
+            <ul class="pl-2 mb-8 text-sm md:text-base font-bold text-gray-600 space-y-2">
+                <li><i class="fa-solid fa-chevron-right text-blue-400 mr-2"></i>Select your preferred Math mode and difficulty.</li>
+                <li><i class="fa-solid fa-chevron-right text-blue-400 mr-2"></i>Click <b>START GAME</b>.</li>
+                <li><i class="fa-solid fa-chevron-right text-blue-400 mr-2"></i>Solve the math problems faster than your opponent!</li>
+                <li><i class="fa-solid fa-chevron-right text-blue-400 mr-2"></i>Type your answer using the keypad and press <i class="fa-solid fa-check text-green-500 mx-1"></i>.</li>
+                <li><i class="fa-solid fa-chevron-right text-blue-400 mr-2"></i>Every correct answer pulls the rope to your side. First to 10 wins!</li>
             </ul>
 
-            <h2 class="text-xl md:text-2xl font-black mb-3 text-green-600 border-b-2 border-gray-200 pb-2" style="font-family: 'Bungee', cursive;">👨‍💻 ABOUT CREATOR</h2>
-            <p class="text-sm md:text-base font-medium mb-4 text-gray-700 leading-relaxed">
-                Hi, I’m <b>Maria Antony Selvam S</b>, a 1st-year BCA student at Kamaraj College. I’m passionate about web development and enjoy building creative projects using HTML, CSS, JavaScript, Python, and SQL.<br><br>
-                I love developing web apps, simple games, and mobile apps using MIT App Inventor. I’m always learning new technologies and improving my skills to become a full-stack developer.
+            <h2 class="text-xl md:text-2xl font-black mb-4 text-green-600 border-b-2 border-gray-100 pb-2 flex items-center gap-2" style="font-family: 'Bungee', cursive;">
+                <i class="fa-solid fa-laptop-code"></i> ABOUT CREATOR
+            </h2>
+            <p class="text-sm md:text-base font-medium mb-5 text-gray-600 leading-relaxed">
+                Hi, I’m <b>Maria Antony Selvam S</b>, a 1st-year BCA student at Kamaraj College. I’m passionate about web development and enjoy building creative projects using HTML, CSS, JavaScript, Python, and SQL.
             </p>
-            <div class="flex flex-col gap-2 mb-6 text-sm font-bold">
-                <a href="https://selvam2442.github.io/Personal-details/" target="_blank" class="text-blue-500 hover:text-blue-700 hover:underline flex items-center gap-2">🌐 Visit My Website</a>
-                <a href="https://instagram.com/alan_editxz" target="_blank" class="text-pink-500 hover:text-pink-700 hover:underline flex items-center gap-2">📸 Instagram: @alan_editxz</a>
+            <div class="flex flex-col gap-3 mb-8 text-sm font-bold bg-gray-50 p-4 rounded-xl border border-gray-200">
+                <a href="https://selvam2442.github.io/Personal-details/" target="_blank" class="text-blue-600 hover:text-blue-800 flex items-center gap-3 transition">
+                    <i class="fa-solid fa-globe text-lg w-5"></i> Visit My Website
+                </a>
+                <a href="https://instagram.com/alan_editxz" target="_blank" class="text-pink-600 hover:text-pink-800 flex items-center gap-3 transition">
+                    <i class="fa-brands fa-instagram text-lg w-5"></i> @alan_editxz
+                </a>
             </div>
 
-            <h2 class="text-xl md:text-2xl font-black mb-3 text-orange-500 border-b-2 border-gray-200 pb-2" style="font-family: 'Bungee', cursive;">☕ SUPPORT ME</h2>
-            <p class="text-sm font-medium mb-4 text-gray-600">If you enjoy my work, consider supporting my journey!</p>
-            <a href="upi://pay?pa=selvam.m.s.k2442@okhdfcbank&pn=Maria%20Antony%20Selvam%20S&cu=INR" class="block w-full text-center bg-orange-500 hover:bg-orange-600 text-white py-3 rounded-xl font-black shadow-md transition transform active:scale-95 border-b-4 border-orange-700 text-lg">
-                DONATE VIA UPI
-            </a>
+            <h2 class="text-xl md:text-2xl font-black mb-4 text-orange-500 border-b-2 border-gray-100 pb-2 flex items-center gap-2" style="font-family: 'Bungee', cursive;">
+                <i class="fa-solid fa-mug-hot"></i> SUPPORT ME
+            </h2>
+            <p class="text-sm font-medium mb-3 text-gray-600">If you enjoy my work, consider supporting my journey!</p>
+            <div class="flex items-center justify-between bg-orange-50 border-2 border-orange-200 rounded-xl p-3 shadow-inner">
+                <span id="upi-id" class="text-orange-800 font-bold text-xs md:text-sm select-all break-all pr-2">selvam.m.s.k2442@okhdfcbank</span>
+                <button onclick="copyUPI(this)" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-black shadow-md transition transform active:scale-95 text-sm whitespace-nowrap border-b-4 border-orange-700 active:border-b-0 active:translate-y-1">
+                    COPY
+                </button>
+            </div>
         </div>
     </div>
 
     <div id="start-screen" class="overlay-screen">
-        <h1 class="text-4xl md:text-5xl mb-2 text-white drop-shadow-xl" style="font-family: 'Bungee', cursive;">ABACUS MATH<br>TUG-OF-WAR</h1>
-        
+        <h1 class="text-4xl md:text-6xl mb-6 text-white drop-shadow-2xl text-center leading-tight" style="font-family: 'Bungee', cursive;">
+            ABACUS MATH<br><span class="text-yellow-400">TUG-OF-WAR</span>
+        </h1>
+
+        <button onclick="openInfo()" class="absolute top-6 right-6 text-white/70 hover:text-white text-2xl transition hover:scale-110 active:scale-95 bg-white/10 w-12 h-12 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/20">
+            <i class="fa-solid fa-circle-info"></i>
+        </button>
+
         <div class="settings-panel">
-            <label for="game-mode">Game Mode</label>
+            <label for="game-mode"><i class="fa-solid fa-gear mr-2"></i>Game Mode</label>
             <select id="game-mode" onchange="updateSettingsUI()">
                 <option value="add">Addition</option>
                 <option value="sub">Subtraction</option>
@@ -326,7 +403,7 @@
             </select>
 
             <div id="sub-settings" style="display: none;">
-                <label for="sub-diff">Subtraction Difficulty</label>
+                <label for="sub-diff"><i class="fa-solid fa-minus mr-2"></i>Subtraction Difficulty</label>
                 <select id="sub-diff">
                     <option value="1_2">1 & 2 Digits Mixed</option>
                     <option value="2">2 Digits</option>
@@ -335,7 +412,7 @@
             </div>
 
             <div id="mul-settings" style="display: none;">
-                <label for="mul-diff">Multiplication Difficulty</label>
+                <label for="mul-diff"><i class="fa-solid fa-xmark mr-2"></i>Multiplication Difficulty</label>
                 <select id="mul-diff">
                     <option value="1">1 Digit</option>
                     <option value="2">2 Digits</option>
@@ -344,42 +421,56 @@
             </div>
         </div>
 
-        <button onclick="startGame()" class="bg-yellow-400 text-yellow-900 hover:bg-yellow-300 text-lg md:text-xl px-8 py-3 rounded-full font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-yellow-600">
-            START GAME ▶
+        <button onclick="startGame()" class="mt-4 bg-yellow-400 text-yellow-900 hover:bg-yellow-300 text-xl md:text-2xl px-10 py-4 rounded-full font-black shadow-2xl transition-all hover:scale-105 active:scale-95 border-b-6 border-yellow-600 flex items-center gap-3">
+            START GAME <i class="fa-solid fa-play"></i>
         </button>
-        <p class="mt-3 text-xs opacity-75">First to 10 Wins! • Sound On</p>
+        <p class="mt-5 text-sm font-bold opacity-80 tracking-wide text-white drop-shadow-md">
+            <i class="fa-solid fa-trophy mr-1 text-yellow-400"></i> First to 10 Wins! • <i class="fa-solid fa-volume-high ml-1"></i> Sound On
+        </p>
     </div>
 
     <div id="pause-screen" class="overlay-screen">
-        <h1 class="text-5xl md:text-6xl text-yellow-400 mb-6 drop-shadow-lg" style="font-family: 'Bungee', cursive;">PAUSED</h1>
-        <div class="flex gap-4">
-            <button onclick="resumeGame()" class="bg-blue-500 hover:bg-blue-600 text-white text-lg md:text-xl px-6 py-3 md:px-8 md:py-4 rounded-xl font-bold shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-blue-700">
-                RESUME ▶
+        <i class="fa-solid fa-pause text-6xl md:text-8xl text-yellow-400 mb-6 drop-shadow-2xl"></i>
+        <h1 class="text-4xl md:text-5xl text-white mb-10 drop-shadow-lg tracking-widest" style="font-family: 'Bungee', cursive;">PAUSED</h1>
+        
+        <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full max-w-md justify-center px-4">
+            <button onclick="resumeGame()" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white text-lg md:text-xl py-4 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-blue-700 flex justify-center items-center gap-2">
+                RESUME <i class="fa-solid fa-play"></i>
             </button>
-            <button onclick="resetGame(); resumeGame();" class="bg-red-500 hover:bg-red-600 text-white text-lg md:text-xl px-6 py-3 md:px-8 md:py-4 rounded-xl font-bold shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-red-700">
-                RESTART 🔄
+            <button onclick="resetGame(); resumeGame();" class="flex-1 bg-green-500 hover:bg-green-600 text-white text-lg md:text-xl py-4 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-green-700 flex justify-center items-center gap-2">
+                RESTART <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            <button onclick="stopGame()" class="flex-1 bg-red-500 hover:bg-red-600 text-white text-lg md:text-xl py-4 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-red-700 flex justify-center items-center gap-2">
+                QUIT <i class="fa-solid fa-power-off"></i>
             </button>
         </div>
     </div>
 
     <div id="win-screen" class="overlay-screen">
-        <h1 id="win-text" class="text-5xl md:text-7xl mb-3 text-yellow-400 font-black drop-shadow-lg" style="font-family: 'Bungee', cursive;">WINNER!</h1>
-        <div class="text-xl md:text-2xl mb-6 font-bold" id="win-subtext">Amazing Job!</div>
-        <button onclick="resetGame();" class="bg-green-500 hover:bg-green-600 text-white text-lg md:text-xl px-8 py-3 rounded-xl font-bold shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-green-700">
-            Play Again 🔄
-        </button>
+        <i class="fa-solid fa-trophy text-7xl md:text-9xl text-yellow-400 mb-6 drop-shadow-[0_0_30px_rgba(250,204,21,0.5)]"></i>
+        <h1 id="win-text" class="text-5xl md:text-7xl mb-4 text-white font-black drop-shadow-2xl tracking-wide" style="font-family: 'Bungee', cursive;">WINNER!</h1>
+        <div class="text-xl md:text-3xl mb-10 font-bold text-gray-200 bg-black/40 px-6 py-2 rounded-full backdrop-blur-sm border border-white/10" id="win-subtext">Amazing Job!</div>
+        
+        <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
+            <button onclick="resetGame();" class="bg-green-500 hover:bg-green-600 text-white text-lg md:text-xl px-10 py-4 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-green-700 flex items-center justify-center gap-3">
+                PLAY AGAIN <i class="fa-solid fa-rotate-right"></i>
+            </button>
+            <button onclick="stopGame();" class="bg-gray-700 hover:bg-gray-600 text-white text-lg md:text-xl px-10 py-4 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-gray-900 flex items-center justify-center gap-3">
+                MENU <i class="fa-solid fa-house"></i>
+            </button>
+        </div>
     </div>
 
     <canvas id="particles"></canvas>
 
     <div class="game-container">
-        
+
         <div class="player-zone player-1" id="p1-container">
             <div class="top-section">
                 <div class="header-area">
                     <div class="player-title">
-                        <span class="text-blue-700 font-black">BLUE TEAM</span>
-                        <span id="p1-score-text" class="text-blue-900 font-bold">0/10</span>
+                        <span class="text-blue-700">BLUE TEAM</span>
+                        <span id="p1-score-text" class="text-blue-900 font-bold text-sm bg-blue-200 px-3 py-1 rounded-full border border-blue-300">0/10</span>
                     </div>
                     <div class="progress-bar">
                         <div id="p1-progress" class="progress-fill bg-blue-500" style="width: 0%"></div>
@@ -402,9 +493,9 @@
                 <button onpointerdown="addInput(1, '7')">7</button>
                 <button onpointerdown="addInput(1, '8')">8</button>
                 <button onpointerdown="addInput(1, '9')">9</button>
+                <button onpointerdown="clearInput(1)" class="btn-c"><i class="fa-solid fa-delete-left"></i></button>
                 <button onpointerdown="addInput(1, '0')">0</button>
-                <button onpointerdown="clearInput(1)" class="btn-c">✖</button>
-                <button onpointerdown="submitAns(1)" class="btn-ok">✔</button>
+                <button onpointerdown="submitAns(1)" class="btn-ok"><i class="fa-solid fa-check"></i></button>
             </div>
         </div>
 
@@ -412,11 +503,11 @@
             <div class="grass-overlay"></div>
             <div class="pit-mark pit-left"></div>
             <div class="pit-mark pit-right"></div>
-            
+
             <div id="rope-system" class="rope-system">
-                <div class="char-p1 character">🦁</div>
+                <div class="char-p1 character"><i class="fa-solid fa-user-astronaut"></i></div>
                 <div class="flag"></div>
-                <div class="char-p2 character">🐯</div>
+                <div class="char-p2 character"><i class="fa-solid fa-user-ninja"></i></div>
             </div>
         </div>
 
@@ -424,10 +515,10 @@
             <div class="top-section">
                 <div class="header-area">
                     <div class="player-title">
-                        <span id="p2-score-text" class="text-red-900 font-bold">0/10</span>
-                        <span class="text-red-700 font-black">RED TEAM</span>
+                        <span id="p2-score-text" class="text-red-900 font-bold text-sm bg-red-200 px-3 py-1 rounded-full border border-red-300">0/10</span>
+                        <span class="text-red-700">RED TEAM</span>
                     </div>
-                    <div class="progress-bar">
+                    <div class="progress-bar flex justify-end">
                         <div id="p2-progress" class="progress-fill bg-red-500" style="width: 0%"></div>
                     </div>
                 </div>
@@ -448,9 +539,9 @@
                 <button onpointerdown="addInput(2, '7')">7</button>
                 <button onpointerdown="addInput(2, '8')">8</button>
                 <button onpointerdown="addInput(2, '9')">9</button>
+                <button onpointerdown="clearInput(2)" class="btn-c"><i class="fa-solid fa-delete-left"></i></button>
                 <button onpointerdown="addInput(2, '0')">0</button>
-                <button onpointerdown="clearInput(2)" class="btn-c">✖</button>
-                <button onpointerdown="submitAns(2)" class="btn-ok">✔</button>
+                <button onpointerdown="submitAns(2)" class="btn-ok"><i class="fa-solid fa-check"></i></button>
             </div>
         </div>
     </div>
@@ -468,12 +559,37 @@
             }
         });
 
-        // --- Modals Logic ---
+        // --- Modals & Menus Logic ---
         function openInfo() {
             document.getElementById('info-modal').style.display = 'flex';
         }
+        
         function closeInfo() {
             document.getElementById('info-modal').style.display = 'none';
+        }
+
+        function openInfoAndPause() {
+            if (gameActive && !gameEnded) {
+                pauseGameExplicit();
+            }
+            openInfo();
+        }
+        
+        function copyUPI(btn) {
+            navigator.clipboard.writeText("selvam.m.s.k2442@okhdfcbank").then(() => {
+                const originalText = btn.innerHTML;
+                btn.innerHTML = "<i class='fa-solid fa-check'></i> COPIED!";
+                btn.classList.replace('bg-orange-500', 'bg-green-500');
+                btn.classList.replace('border-orange-700', 'border-green-700');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.classList.replace('bg-green-500', 'bg-orange-500');
+                    btn.classList.replace('border-green-700', 'border-orange-700');
+                }, 2000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
         }
 
         // --- UI Settings Sync ---
@@ -485,7 +601,7 @@
 
         // --- Sound System ---
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        
+
         function playTone(freq, type, duration, delay = 0) {
             if (!audioCtx) return;
             const osc = audioCtx.createOscillator();
@@ -509,7 +625,7 @@
         const GOAL = 10;
         let gameActive = false;
         let gameEnded = false;
-        
+
         let gameState = {
             p1: { score: 0, input: "", current: {} },
             p2: { score: 0, input: "", current: {} }
@@ -526,9 +642,9 @@
             if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
             else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
             if (audioCtx.state === 'suspended') audioCtx.resume();
-            
+
             document.getElementById('start-screen').style.display = 'none';
-            document.getElementById('game-controls').style.display = 'flex';
+            document.getElementById('top-navbar').style.display = 'flex'; // Show new top nav
             init();
         }
 
@@ -547,23 +663,44 @@
         }
 
         function resetGame() {
-            // Reset scores and logic
             gameState.p1.score = 0;
             gameState.p2.score = 0;
             gameState.p1.input = "";
             gameState.p2.input = "";
             gameEnded = false;
-            particles = []; // clear screen particles
+            particles = []; 
 
-            // Hide overlays
             document.getElementById('win-screen').style.display = 'none';
             document.getElementById('pause-screen').style.display = 'none';
-            
-            // Re-initialize Game
+
             init();
         }
+        
+        function stopGame() {
+            gameActive = false;
+            gameEnded = true;
+            
+            document.getElementById('pause-screen').style.display = 'none';
+            document.getElementById('top-navbar').style.display = 'none'; // Hide top nav
+            document.getElementById('win-screen').style.display = 'none';
+            
+            gameState.p1.score = 0;
+            gameState.p2.score = 0;
+            gameState.p1.input = "";
+            gameState.p2.input = "";
+            particles = [];
+            
+            document.getElementById('start-screen').style.display = 'flex';
+            document.getElementById('rope-system').style.transform = `translateX(0%)`;
+            
+            if (document.fullscreenElement) {
+                document.exitFullscreen().catch(() => {});
+            } else if (document.webkitFullscreenElement) {
+                document.webkitExitFullscreen();
+            }
+        }
 
-        // Pause Game if Fullscreen Exits automatically
+        // Auto-pause if fullscreen exits
         document.addEventListener('fullscreenchange', checkFullscreen);
         document.addEventListener('webkitfullscreenchange', checkFullscreen);
 
@@ -604,7 +741,7 @@
             }
 
             let a, b, q, ans;
-            
+
             if (activeMode === 'add') {
                 a = Math.floor(Math.random() * 90) + 10;
                 b = Math.floor(Math.random() * 90) + 10;
@@ -653,7 +790,7 @@
                 ans = Math.floor(a / b); 
                 q = `${a} ÷ ${b}`;
             }
-            
+
             return { q, ans };
         }
 
@@ -695,7 +832,7 @@
                 display.classList.remove('pop');
                 void display.offsetWidth;
                 display.classList.add('pop');
-                
+
                 const rope = document.getElementById('rope-system');
                 rope.classList.remove('jerk');
                 void rope.offsetWidth;
@@ -724,14 +861,14 @@
             let shiftPercent = diff * 5; 
             if (shiftPercent > 45) shiftPercent = 45;
             if (shiftPercent < -45) shiftPercent = -45;
-            
+
             document.getElementById('rope-system').style.transform = `translateX(${shiftPercent}%)`;
         }
 
         function spawnParticles(player, type) {
             const isLeft = player === 1;
             const x = isLeft ? window.innerWidth * 0.15 : window.innerWidth * 0.85;
-            const y = window.innerHeight * 0.4;
+            const y = window.innerHeight * 0.5;
             const color = isLeft ? '#3b82f6' : '#ef4444';
 
             for (let i = 0; i < 30; i++) {
@@ -756,12 +893,16 @@
                 p.life -= 0.02;
                 ctx.globalAlpha = p.life;
                 ctx.fillStyle = p.color;
-                
+
                 ctx.beginPath();
-                if (p.type === 'star') ctx.rect(p.x, p.y, p.size, p.size);
-                else ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                if (p.type === 'star') {
+                    // Draw a simple square for stars to save performance
+                    ctx.rect(p.x, p.y, p.size, p.size);
+                } else {
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                }
                 ctx.fill();
-                
+
                 if (p.life <= 0) particles.splice(i, 1);
             });
             requestAnimationFrame(particleLoop);
@@ -774,24 +915,26 @@
             const txt = document.getElementById('win-text');
             const sub = document.getElementById('win-subtext');
             modal.style.display = 'flex';
+            
             if (winner === 1) {
                 txt.innerText = "BLUE WINS!";
-                txt.style.color = "#3b82f6";
-                sub.innerText = "The Lion roars! 🦁";
+                txt.style.color = "#60a5fa"; // tailwind blue-400
+                sub.innerHTML = "<i class='fa-solid fa-user-astronaut text-blue-400 mr-2'></i> The Astronaut soars!";
             } else {
                 txt.innerText = "RED WINS!";
-                txt.style.color = "#ef4444";
-                sub.innerText = "The Tiger triumphs! 🐯";
+                txt.style.color = "#f87171"; // tailwind red-400
+                sub.innerHTML = "<i class='fa-solid fa-user-ninja text-red-400 mr-2'></i> The Ninja strikes!";
             }
-            for(let i=0; i<100; i++) {
+            
+            for(let i=0; i<120; i++) {
                 particles.push({
                     x: window.innerWidth / 2,
                     y: window.innerHeight / 2,
-                    vx: (Math.random() - 0.5) * 50,
-                    vy: (Math.random() - 0.5) * 50,
-                    size: Math.random() * 20,
+                    vx: (Math.random() - 0.5) * 60,
+                    vy: (Math.random() - 0.5) * 60,
+                    size: Math.random() * 20 + 5,
                     color: `hsl(${Math.random()*360}, 100%, 50%)`,
-                    life: 2.0,
+                    life: 2.5,
                     type: 'confetti'
                 });
             }
