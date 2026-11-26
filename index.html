@@ -6,26 +6,29 @@
     <title>Math Tug-of-War | By Maria Antony Selvam S</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
-    
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka+One&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;600;700&display=swap');
 
         :root {
-            --p1-color: #3b82f6;
-            --p2-color: #ef4444;
-            --p1-bg: #eff6ff;
-            --p2-bg: #fef2f2;
-            --nav-height: 60px;
+            --p1-color: #2563eb;
+            --p1-light: #60a5fa;
+            --p2-color: #dc2626;
+            --p2-light: #f87171;
+            --nav-height: clamp(46px, 8vh, 60px);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
-            font-family: 'Fredoka+One', cursive;
+            font-family: 'Fredoka', sans-serif;
             margin: 0;
             overflow: hidden;
-            background-color: #16a34a; /* Grass base */
-            background-image: radial-gradient(circle at center, #15803d 0%, #16a34a 100%);
+            background: #38bdf8;
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
@@ -34,15 +37,17 @@
             cursor: default;
         }
 
-        /* Prevent interactions */
-        img, div { -webkit-user-drag: none; user-drag: none; }
+        img, div, svg { -webkit-user-drag: none; user-drag: none; }
+
+        .font-bungee { font-family: 'Bungee', cursive; }
+        .font-fredoka { font-family: 'Fredoka', sans-serif; }
 
         /* Landscape Enforcement */
         #rotate-notice {
             display: none;
             position: fixed;
             inset: 0;
-            background: #0f172a;
+            background: linear-gradient(135deg, #1e3a8a, #0f172a);
             color: white;
             z-index: 10000;
             flex-direction: column;
@@ -51,7 +56,6 @@
             text-align: center;
             padding: 20px;
         }
-
         @media (orientation: portrait) { #rotate-notice { display: flex; } }
 
         /* Top Navigation Bar */
@@ -62,38 +66,40 @@
             left: 0;
             width: 100%;
             height: var(--nav-height);
-            background: rgba(15, 23, 42, 0.85);
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.88));
             backdrop-filter: blur(12px);
             z-index: 8000;
-            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            border-bottom: 3px solid rgba(255, 255, 255, 0.15);
             align-items: center;
             justify-content: space-between;
-            padding: 0 1.5rem;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 0 clamp(0.6rem, 2vw, 1.5rem);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
         }
 
         .nav-btn {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
-            padding: 8px 16px;
-            border-radius: 10px;
-            font-size: clamp(0.85rem, 1.5vw, 1.1rem);
-            font-family: 'Fredoka+One', cursive;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            gap: 6px;
+            padding: clamp(5px, 1vh, 8px) clamp(10px, 1.4vw, 15px);
+            border-radius: 12px;
+            font-size: clamp(0.75rem, 1.4vw, 1rem);
+            font-weight: 700;
+            font-family: 'Fredoka', sans-serif;
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s;
             border-bottom-width: 4px;
+            cursor: pointer;
         }
-        
-        .nav-btn:active { transform: translateY(4px); border-bottom-width: 0px; margin-bottom: 4px; }
+        .nav-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+        .nav-btn:active { transform: translateY(3px); border-bottom-width: 1px; }
 
         /* Watermark */
         .watermark {
             position: fixed;
-            bottom: 2vh;
+            bottom: 1.2vh;
             left: 50%;
             transform: translateX(-50%);
-            opacity: 0.25;
+            opacity: 0.35;
             pointer-events: none;
             display: flex;
             flex-direction: column;
@@ -101,11 +107,11 @@
             justify-content: center;
             z-index: 7000;
             color: white;
-            text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+            text-shadow: 0 2px 4px rgba(0,0,0,0.85);
             text-align: center;
         }
-        .watermark-text { font-family: 'Bungee', cursive; font-size: clamp(0.9rem, 2vh, 1.2rem); white-space: nowrap; }
-        .watermark-subtext { font-size: clamp(0.7rem, 1.5vh, 0.9rem); letter-spacing: 1px; }
+        .watermark-text { font-family: 'Bungee', cursive; font-size: clamp(0.75rem, 1.7vh, 1.05rem); white-space: nowrap; }
+        .watermark-subtext { font-size: clamp(0.6rem, 1.2vh, 0.8rem); letter-spacing: 1px; font-weight: 600; }
 
         /* Overlays */
         .overlay-screen {
@@ -118,67 +124,198 @@
             align-items: center;
             color: white;
             text-align: center;
-            padding: 20px;
+            padding: clamp(10px, 2vh, 24px);
         }
 
-        #start-screen { 
-            background: linear-gradient(135deg, #1e3a8a 0%, #065f46 50%, #7f1d1d 100%); 
-        }
-        #pause-screen { display: none; background: rgba(0, 0, 0, 0.85); z-index: 9500; backdrop-filter: blur(8px); }
-        #win-screen { display: none; background: rgba(0,0,0,0.95); z-index: 9999; backdrop-filter: blur(10px); }
-        #info-modal { display: none; background: rgba(0,0,0,0.85); z-index: 10000; backdrop-filter: blur(5px); }
-
-        /* Settings Panel */
-        .settings-panel {
-            background: rgba(255, 255, 255, 0.15);
-            backdrop-filter: blur(12px);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            border-radius: 20px;
-            padding: clamp(15px, 3vh, 25px) clamp(20px, 4vw, 35px);
-            margin-bottom: clamp(15px, 4vh, 25px);
-            text-align: left;
-            width: 100%;
-            max-width: 360px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        /* Start Screen */
+        #start-screen {
+            background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 48%, #4ade80 48.5%, #16a34a 100%);
+            overflow: hidden;
         }
 
-        .settings-panel label {
+        .start-sun {
+            position: absolute;
+            top: -8vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 55vh;
+            height: 55vh;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.55) 0%, rgba(253, 224, 71, 0) 70%);
+            pointer-events: none;
+            animation: pulse-sun 4s ease-in-out infinite;
+        }
+        @keyframes pulse-sun {
+            0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
+            50% { transform: translateX(-50%) scale(1.12); opacity: 1; }
+        }
+
+        .floating-symbol {
+            position: absolute;
             font-family: 'Bungee', cursive;
-            font-size: clamp(0.75rem, 1.6vh, 0.9rem);
-            color: #fbbf24;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-            display: block;
-            margin-top: 12px;
-            margin-bottom: 6px;
+            color: rgba(255, 255, 255, 0.22);
+            pointer-events: none;
+            animation: float-sym linear infinite;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        @keyframes float-sym {
+            0% { transform: translateY(15vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.28; }
+            85% { opacity: 0.28; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
         }
 
-        .settings-panel select {
-            width: 100%;
-            padding: clamp(6px, 1.2vh, 10px) 12px;
-            border-radius: 8px;
-            font-family: 'Fredoka+One', cursive;
-            font-size: clamp(0.85rem, 1.8vh, 1.1rem);
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 999px;
+            box-shadow: 0 6px 15px rgba(14, 165, 233, 0.2);
+            pointer-events: none;
+            animation: drift-cloud linear infinite;
+        }
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+        .cloud::before { width: 55%; height: 140%; top: -55%; left: 15%; }
+        .cloud::after { width: 42%; height: 110%; top: -35%; right: 16%; }
+        @keyframes drift-cloud {
+            0% { transform: translateX(-25vw); }
+            100% { transform: translateX(125vw); }
+        }
+
+        .title-badge {
+            position: relative;
+            z-index: 2;
+            animation: bounce-gentle 3s ease-in-out infinite;
+        }
+        @keyframes bounce-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Start Card */
+        .start-card {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.94);
             color: #1e293b;
-            border: 2px solid transparent;
-            outline: none;
-            cursor: pointer;
-            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
-            transition: border-color 0.2s;
-            appearance: none;
-            background: white url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="%2364748b" viewBox="0 0 16 16"><path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/></svg>') no-repeat right 12px center;
+            border: 4px solid #ffffff;
+            border-radius: 26px;
+            padding: clamp(12px, 2.2vh, 22px) clamp(16px, 3vw, 28px);
+            width: min(92vw, 560px);
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28), 0 6px 0 rgba(203, 213, 225, 0.9);
+            margin-top: clamp(6px, 1.5vh, 14px);
         }
-        
-        .settings-panel select:focus { border-color: #3b82f6; }
 
-        /* Main Grid */
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(6px, 1.2vh, 10px);
+            margin-top: 6px;
+        }
+
+        .mode-pill {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            padding: clamp(6px, 1.2vh, 10px) 6px;
+            border-radius: 14px;
+            border: 2px solid #e2e8f0;
+            border-bottom: 4px solid #cbd5e1;
+            background: #f8fafc;
+            color: #334155;
+            font-weight: 700;
+            font-size: clamp(0.72rem, 1.5vh, 0.9rem);
+            cursor: pointer;
+            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .mode-pill:hover { transform: translateY(-2px); background: #eff6ff; border-color: #93c5fd; }
+        .mode-pill:active { transform: translateY(2px); border-bottom-width: 2px; }
+        .mode-pill.active {
+            background: linear-gradient(180deg, #3b82f6, #2563eb);
+            color: white;
+            border-color: #1d4ed8;
+            border-bottom-color: #1e40af;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            transform: scale(1.03);
+        }
+        .mode-pill .mode-icon {
+            font-family: 'Bungee', cursive;
+            font-size: clamp(0.95rem, 2vh, 1.25rem);
+            line-height: 1.1;
+        }
+
+        .diff-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 6px;
+        }
+        .diff-pill {
+            padding: clamp(4px, 0.9vh, 7px) 12px;
+            border-radius: 999px;
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-bottom: 3px solid #94a3b8;
+            color: #475569;
+            font-weight: 700;
+            font-size: clamp(0.72rem, 1.4vh, 0.85rem);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .diff-pill.active {
+            background: linear-gradient(180deg, #f59e0b, #d97706);
+            color: white;
+            border-color: #b45309;
+            border-bottom-color: #92400e;
+        }
+
+        .btn-start-hero {
+            position: relative;
+            z-index: 2;
+            margin-top: clamp(10px, 2vh, 18px);
+            background: linear-gradient(180deg, #fde047 0%, #facc15 55%, #eab308 100%);
+            color: #713f12;
+            font-family: 'Bungee', cursive;
+            font-size: clamp(1.05rem, 2.5vh, 1.5rem);
+            padding: clamp(10px, 1.8vh, 15px) clamp(26px, 5vw, 44px);
+            border-radius: 999px;
+            border: 3px solid #fef08a;
+            border-bottom: 7px solid #ca8a04;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s;
+        }
+        .btn-start-hero:hover { transform: scale(1.06) translateY(-2px); filter: brightness(1.05); }
+        .btn-start-hero:active { transform: translateY(4px) scale(0.98); border-bottom-width: 3px; }
+
+        /* Modals */
+        #pause-screen { display: none; background: rgba(15, 23, 42, 0.82); z-index: 9500; backdrop-filter: blur(10px); }
+        #win-screen { display: none; background: rgba(15, 23, 42, 0.88); z-index: 9999; backdrop-filter: blur(12px); }
+        #info-modal { display: none; background: rgba(15, 23, 42, 0.82); z-index: 10000; backdrop-filter: blur(8px); }
+
+        .modal-pop { animation: modalPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes modalPop {
+            0% { transform: scale(0.75); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Main Game Grid */
         .game-container {
             display: grid;
-            grid-template-columns: 28% 44% 28%;
+            grid-template-columns: 28.5% 43% 28.5%;
             height: 100vh;
             width: 100%;
             position: relative;
-            padding-top: var(--nav-height); /* Accommodate top nav */
-            box-sizing: border-box;
+            padding-top: var(--nav-height);
         }
 
         /* Player Zones */
@@ -186,181 +323,482 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: 2vh 1.5vw;
+            padding: clamp(6px, 1.4vh, 14px) clamp(8px, 1.3vw, 18px);
             z-index: 50;
-            box-shadow: 0 0 30px rgba(0,0,0,0.4);
             position: relative;
             height: 100%;
-            box-sizing: border-box;
+            overflow: hidden;
         }
 
-        .player-1 { background: var(--p1-bg); border-right: 8px solid var(--p1-color); }
-        .player-2 { background: var(--p2-bg); border-left: 8px solid var(--p2-color); }
+        .player-1 {
+            background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 45%, #dbeafe 100%);
+            border-right: 6px solid #2563eb;
+            box-shadow: 6px 0 25px rgba(37, 99, 235, 0.25);
+        }
+        .player-2 {
+            background: linear-gradient(180deg, #fee2e2 0%, #fef2f2 45%, #fee2e2 100%);
+            border-left: 6px solid #dc2626;
+            box-shadow: -6px 0 25px rgba(220, 38, 38, 0.25);
+        }
 
-        .top-section { display: flex; flex-direction: column; gap: 1.5vh; }
+        .top-section { display: flex; flex-direction: column; gap: clamp(5px, 1vh, 12px); }
         .header-area { flex: 0 0 auto; }
+
         .player-title {
-            font-size: clamp(0.8rem, 1.8vw, 1.2rem);
-            color: #1e293b;
-            margin-bottom: 0.8vh;
+            font-size: clamp(0.75rem, 1.5vw, 1.1rem);
+            margin-bottom: clamp(4px, 0.7vh, 8px);
             display: flex;
             justify-content: space-between;
             align-items: center;
             font-family: 'Bungee', cursive;
+            gap: 4px;
         }
+
+        .streak-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 3px;
+            background: linear-gradient(135deg, #f97316, #eab308);
+            color: white;
+            font-family: 'Bungee', cursive;
+            font-size: clamp(0.6rem, 1.1vw, 0.78rem);
+            padding: 2px 8px;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(249, 115, 22, 0.4);
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .streak-badge.visible { opacity: 1; transform: scale(1); }
 
         .progress-bar {
-            height: clamp(8px, 1.5vh, 12px);
-            background: #cbd5e1;
-            border-radius: 99px;
+            height: clamp(10px, 1.8vh, 16px);
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 999px;
             overflow: hidden;
             border: 2px solid white;
-            box-shadow: inset 0 2px 5px rgba(0,0,0,0.2);
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.08);
+            position: relative;
         }
-        .progress-fill { height: 100%; transition: width 0.5s ease; }
+        .progress-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
 
-        .display-area { flex: 0 0 auto; text-align: center; }
-        .q-text {
-            font-size: clamp(1.4rem, 3.5vw, 2.2rem);
-            color: #334155;
-            margin-bottom: 1vh;
-            text-shadow: 2px 2px 0px white;
-            letter-spacing: 1px;
+        /* Question & Answer Card */
+        .question-card {
+            background: white;
+            border-radius: 18px;
+            padding: clamp(6px, 1.2vh, 12px) clamp(8px, 1.2vw, 14px);
+            box-shadow: 0 6px 0 rgba(148, 163, 184, 0.35), 0 10px 20px rgba(15, 23, 42, 0.08);
+            border: 3px solid #ffffff;
+            text-align: center;
         }
+        .player-1 .question-card { border-color: #bfdbfe; box-shadow: 0 5px 0 #93c5fd; }
+        .player-2 .question-card { border-color: #fecaca; box-shadow: 0 5px 0 #fca5a5; }
+
+        .q-text {
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.2rem, 3.1vw, 2.1rem);
+            color: #1e293b;
+            margin-bottom: clamp(4px, 0.8vh, 8px);
+            letter-spacing: 0.5px;
+            line-height: 1.1;
+        }
+        .q-bounce { animation: qBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes qBounce {
+            0% { transform: scale(0.8); opacity: 0.4; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
         .answer-box {
             font-family: 'Bungee', cursive;
-            background: white;
+            background: #f8fafc;
             border: 3px dashed #94a3b8;
             border-radius: 12px;
-            height: clamp(35px, 6.5vh, 60px);
+            height: clamp(32px, 6vh, 54px);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(1.6rem, 4vw, 2.5rem);
+            font-size: clamp(1.3rem, 3.4vw, 2.2rem);
             color: #0f172a;
-            box-shadow: inset 0 3px 6px rgba(0,0,0,0.08);
+            box-shadow: inset 0 3px 6px rgba(0,0,0,0.06);
             letter-spacing: 2px;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+        }
+        .answer-box.correct-flash {
+            background: #dcfce7;
+            border-color: #22c55e;
+            border-style: solid;
+            color: #15803d;
+        }
+        .answer-box.wrong-flash {
+            background: #fee2e2;
+            border-color: #ef4444;
+            border-style: solid;
+            color: #b91c1c;
         }
 
-        /* Keypad */
+        /* Kid-Friendly Tactile Keypad */
         .keypad {
             flex: 0 0 auto;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: clamp(5px, 1vh, 10px) clamp(5px, 1vw, 10px);
-            padding-top: 1vh;
+            gap: clamp(5px, 1vh, 9px) clamp(5px, 0.9vw, 10px);
             width: 100%;
-            max-width: 240px;
+            max-width: 250px;
             align-self: center;
-            margin-bottom: 2vh;
+            margin-bottom: clamp(2px, 1vh, 10px);
         }
 
         .keypad button {
-            background: white;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
             border: 2px solid #cbd5e1;
-            border-radius: 10px;
-            font-size: clamp(1rem, 2.2vw, 1.6rem);
-            color: #334155;
+            border-radius: 14px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.05rem, 2.3vw, 1.55rem);
+            color: #1e293b;
             cursor: pointer;
-            box-shadow: 0 4px 0 #94a3b8;
-            transition: transform 0.1s, box-shadow 0.1s, background-color 0.1s;
+            box-shadow: 0 4px 0 #94a3b8, 0 6px 10px rgba(15, 23, 42, 0.08);
+            transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s;
             display: flex;
             align-items: center;
             justify-content: center;
             width: 100%;
-            height: clamp(35px, 6vh, 50px);
+            height: clamp(32px, 6.4vh, 52px);
             padding: 0;
-            -webkit-tap-highlight-color: transparent;
+        }
+        .keypad button:hover { filter: brightness(1.03); }
+        .keypad button:active, .keypad button.pressed {
+            transform: translateY(4px) scale(0.96);
+            box-shadow: 0 0 0 #94a3b8;
         }
 
-        .keypad button:active { transform: translateY(4px); box-shadow: 0 0 0 #94a3b8; background-color: #f1f5f9; }
-        .keypad .btn-ok { background: #22c55e; color: white; border-color: #16a34a; box-shadow: 0 4px 0 #15803d; }
-        .keypad .btn-ok:active { box-shadow: 0 0 0 #15803d; background-color: #16a34a; }
-        .keypad .btn-c { background: #ef4444; color: white; border-color: #dc2626; box-shadow: 0 4px 0 #b91c1c; }
-        .keypad .btn-c:active { box-shadow: 0 0 0 #b91c1c; background-color: #dc2626; }
+        .player-1 .keypad button:not(.btn-ok):not(.btn-c) {
+            border-color: #bfdbfe;
+            box-shadow: 0 4px 0 #60a5fa;
+            color: #1e3a8a;
+        }
+        .player-2 .keypad button:not(.btn-ok):not(.btn-c) {
+            border-color: #fecaca;
+            box-shadow: 0 4px 0 #f87171;
+            color: #7f1d1d;
+        }
 
-        /* Animation Zone */
-        .tug-zone { position: relative; background: #78350f; overflow: hidden; display: flex; align-items: center; justify-content: center; z-index: 10; border-top: 4px solid #451a03;}
-        .grass-overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, transparent 35%, #15803d 36%); pointer-events: none; z-index: 20; }
-        .rope-system { position: absolute; width: 200%; height: clamp(10px, 2vh, 16px); background: repeating-linear-gradient(45deg, #d97706, #d97706 12px, #b45309 12px, #b45309 24px); box-shadow: 0 6px 12px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1); z-index: 30; margin-top: 6vh; border-top: 1px solid #fcd34d; border-bottom: 2px solid #78350f; }
-        .flag { width: clamp(18px, 2.5vw, 28px); height: clamp(35px, 5vh, 50px); background: #ef4444; clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 25% 50%); transform: rotate(90deg); position: absolute; top: -20px; border-left: 4px solid rgba(0,0,0,0.2); }
-        .character { position: absolute; font-size: clamp(35px, 8vh, 60px); bottom: -3vh; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.5)); transform-origin: bottom center; pointer-events: none; }
-        
-        .char-p1 { left: 40%; transform: scaleX(-1); animation: pull-p1 1.5s infinite ease-in-out; color: #3b82f6; }
-        .char-p2 { right: 40%; animation: pull-p2 1.5s infinite ease-in-out; color: #ef4444; }
+        .keypad .btn-ok {
+            background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+            color: white;
+            border-color: #16a34a;
+            box-shadow: 0 4px 0 #15803d;
+        }
+        .keypad .btn-ok:active { box-shadow: 0 0 0 #15803d; }
 
-        @keyframes pull-p1 { 0%, 100% { transform: scaleX(-1) rotate(0deg); } 50% { transform: scaleX(-1) rotate(12deg); } }
-        @keyframes pull-p2 { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-12deg); } }
-        .jerk { animation: jerk 0.2s ease-in-out; }
-        @keyframes jerk { 0% { margin-top: 6vh; } 50% { margin-top: 5vh; } 100% { margin-top: 6vh; } }
+        .keypad .btn-c {
+            background: linear-gradient(180deg, #fb7185 0%, #ef4444 100%);
+            color: white;
+            border-color: #dc2626;
+            box-shadow: 0 4px 0 #b91c1c;
+        }
+        .keypad .btn-c:active { box-shadow: 0 0 0 #b91c1c; }
+
+        /* Center Tug-of-War Arena */
+        .tug-zone {
+            position: relative;
+            background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 38%, #4ade80 39%, #22c55e 68%, #15803d 100%);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        /* Distant hills & stadium details */
+        .arena-hills {
+            position: absolute;
+            top: 28%;
+            left: -10%;
+            width: 120%;
+            height: 22%;
+            background: #86efac;
+            border-radius: 50% 50% 0 0;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+        .arena-cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 999px;
+            pointer-events: none;
+            animation: drift-arena-cloud 22s linear infinite;
+        }
+        .arena-cloud::before, .arena-cloud::after {
+            content: ''; position: absolute; background: inherit; border-radius: 50%;
+        }
+        .arena-cloud::before { width: 55%; height: 140%; top: -50%; left: 15%; }
+        .arena-cloud::after { width: 40%; height: 110%; top: -30%; right: 15%; }
+        @keyframes drift-arena-cloud {
+            0% { transform: translateX(-30vw); }
+            100% { transform: translateX(65vw); }
+        }
+
+        /* Mud / Sand Pit in Center */
+        .mud-pit {
+            position: absolute;
+            bottom: 0;
+            width: 34%;
+            height: 36%;
+            background: radial-gradient(ellipse at center, #92400e 0%, #78350f 70%, #451a03 100%);
+            border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+            border-top: 4px solid #b45309;
+            box-shadow: inset 0 8px 18px rgba(0,0,0,0.45);
+            z-index: 5;
+        }
+
+        /* Center Line & Pit Marks */
+        .center-line {
+            position: absolute;
+            top: 40%;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            transform: translateX(-50%);
+            background: repeating-linear-gradient(180deg, rgba(255,255,255,0.7) 0 10px, transparent 10px 20px);
+            z-index: 6;
+        }
+        .pit-mark {
+            position: absolute;
+            top: 39%;
+            bottom: 0;
+            width: 6px;
+            z-index: 15;
+            border-left: 5px dashed rgba(255, 255, 255, 0.85);
+        }
+        .pit-left { left: 12px; box-shadow: 0 0 15px rgba(59, 130, 246, 0.8); }
+        .pit-right { right: 12px; box-shadow: 0 0 15px rgba(239, 68, 68, 0.8); }
+
+        /* Rope & Characters */
+        .rope-system {
+            position: absolute;
+            width: 220%;
+            height: clamp(12px, 2.2vh, 18px);
+            background: repeating-linear-gradient(45deg, #f59e0b, #f59e0b 12px, #b45309 12px, #b45309 24px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 30;
+            margin-top: 12vh;
+            border-top: 2px solid #fde68a;
+            border-bottom: 3px solid #78350f;
+            border-radius: 99px;
+        }
+
+        .rope-system.high-tension {
+            animation: rope-vibrate 0.14s infinite;
+        }
+        @keyframes rope-vibrate {
+            0%, 100% { margin-top: 12vh; }
+            50% { margin-top: calc(12vh - 2px); }
+        }
+
+        .flag {
+            width: clamp(22px, 2.8vw, 32px);
+            height: clamp(38px, 5.5vh, 56px);
+            background: linear-gradient(135deg, #facc15, #ef4444);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 28% 50%);
+            transform: rotate(90deg);
+            position: absolute;
+            top: -24px;
+            border-left: 4px solid rgba(0,0,0,0.25);
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+            animation: wave-flag 0.8s ease-in-out infinite alternate;
+        }
+        @keyframes wave-flag {
+            0% { transform: rotate(86deg) scaleY(1); }
+            100% { transform: rotate(94deg) scaleY(1.06); }
+        }
+
+        .character-wrap {
+            position: absolute;
+            bottom: -14px;
+            width: clamp(68px, 13vh, 115px);
+            height: clamp(68px, 13vh, 115px);
+            transform-origin: bottom center;
+            pointer-events: none;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.35));
+        }
+
+        .char-p1-wrap {
+            left: 38.5%;
+            animation: pull-p1 1.2s infinite ease-in-out;
+        }
+        .char-p2-wrap {
+            right: 38.5%;
+            animation: pull-p2 1.2s infinite ease-in-out;
+        }
+
+        @keyframes pull-p1 {
+            0%, 100% { transform: rotate(-4deg) translateY(0); }
+            50% { transform: rotate(-16deg) translateY(-3px); }
+        }
+        @keyframes pull-p2 {
+            0%, 100% { transform: rotate(4deg) translateY(0); }
+            50% { transform: rotate(16deg) translateY(-3px); }
+        }
+
+        .char-cheer {
+            animation: charCheer 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+        }
+        @keyframes charCheer {
+            0% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-22px) scale(1.18); }
+            100% { transform: translateY(0) scale(1); }
+        }
+
+        .jerk { animation: jerk 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes jerk {
+            0% { margin-top: 12vh; }
+            45% { margin-top: 10vh; }
+            100% { margin-top: 12vh; }
+        }
+
         .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
-        @keyframes shake { 10%, 90% { transform: translate3d(-2px, 0, 0); } 20%, 80% { transform: translate3d(4px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-6px, 0, 0); } 40%, 60% { transform: translate3d(6px, 0, 0); } }
-        .pop { animation: pop 0.3s ease-out; }
-        @keyframes pop { 0% { transform: scale(1); } 50% { transform: scale(1.15); color: #16a34a; } 100% { transform: scale(1); } }
+        @keyframes shake {
+            10%, 90% { transform: translate3d(-3px, 0, 0); }
+            20%, 80% { transform: translate3d(5px, 0, 0); }
+            30%, 50%, 70% { transform: translate3d(-7px, 0, 0); }
+            40%, 60% { transform: translate3d(7px, 0, 0); }
+        }
+
+        .pop { animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.14); }
+            100% { transform: scale(1); }
+        }
+
+        /* Floating Comic Callout */
+        .callout-popup {
+            position: absolute;
+            font-family: 'Bungee', cursive;
+            font-size: clamp(1rem, 2.5vw, 1.8rem);
+            color: #fde047;
+            text-shadow: 0 3px 0 #b45309, 0 5px 12px rgba(0,0,0,0.45);
+            pointer-events: none;
+            z-index: 60;
+            animation: floatCallout 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            white-space: nowrap;
+        }
+        @keyframes floatCallout {
+            0% { transform: translate(-50%, 0) scale(0.4) rotate(-8deg); opacity: 0; }
+            25% { transform: translate(-50%, -22px) scale(1.15) rotate(4deg); opacity: 1; }
+            100% { transform: translate(-50%, -65px) scale(0.95) rotate(0deg); opacity: 0; }
+        }
+
+        /* Sunburst behind Win Trophy */
+        .win-sunburst {
+            position: absolute;
+            width: 340px;
+            height: 340px;
+            background: repeating-conic-gradient(from 0deg, rgba(250, 204, 21, 0.22) 0deg 15deg, transparent 15deg 30deg);
+            border-radius: 50%;
+            animation: spinSlow 14s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+        @keyframes spinSlow { 100% { transform: rotate(360deg); } }
 
         canvas#particles { position: absolute; inset: 0; pointer-events: none; z-index: 100; }
-        .pit-mark { position: absolute; height: 100%; width: 6px; opacity: 0.4; border-left: 6px dashed rgba(255,255,255,0.9); z-index: 15; box-shadow: 0 0 10px rgba(0,0,0,0.5); }
-        .pit-left { left: 15px; background: rgba(59, 130, 246, 0.3); }
-        .pit-right { right: 15px; background: rgba(239, 68, 68, 0.3); }
     </style>
 </head>
 <body oncontextmenu="return false" onload="updateSettingsUI()">
 
+    <!-- Top Navigation Bar -->
     <nav id="top-navbar">
-        <div class="text-white font-black tracking-wider flex items-center gap-3 text-lg md:text-xl drop-shadow-md" style="font-family: 'Bungee', cursive;">
-            <i class="fa-solid fa-calculator text-yellow-400 text-2xl"></i> 
+        <div class="text-white font-black tracking-wider flex items-center gap-2 md:gap-3 text-base md:text-xl drop-shadow-md font-bungee">
+            <span class="bg-yellow-400 text-yellow-900 w-8 h-8 rounded-xl flex items-center justify-center shadow border-b-2 border-yellow-600">
+                <i class="fa-solid fa-calculator text-base"></i>
+            </span>
             <span class="hidden sm:inline">MATH TUG</span>
+            <span id="nav-mode-badge" class="hidden md:inline-block text-xs font-fredoka font-bold bg-white/15 text-yellow-300 px-3 py-1 rounded-full border border-white/20">ADDITION</span>
         </div>
-        <div class="flex gap-2 md:gap-4">
+        <div class="flex gap-1.5 md:gap-3">
+            <button id="bgm-toggle-btn" onclick="toggleBGM()" class="nav-btn bg-white/10 text-purple-300 hover:bg-purple-500 hover:text-white border-white/20 hover:border-purple-700" title="Toggle Music">
+                <i id="bgm-icon" class="fa-solid fa-music"></i> <span class="hidden xl:inline">MUSIC</span>
+            </button>
+            <button id="sfx-toggle-btn" onclick="toggleSFX()" class="nav-btn bg-white/10 text-cyan-300 hover:bg-cyan-500 hover:text-slate-900 border-white/20 hover:border-cyan-700" title="Toggle Sound Effects">
+                <i id="sfx-icon" class="fa-solid fa-volume-high"></i> <span class="hidden xl:inline">SOUND</span>
+            </button>
             <button onclick="openInfoAndPause()" class="nav-btn bg-white/10 text-white hover:bg-blue-500 border-white/20 hover:border-blue-700">
-                <i class="fa-solid fa-circle-info text-lg"></i> <span class="hidden lg:inline">INFO</span>
+                <i class="fa-solid fa-circle-info"></i> <span class="hidden lg:inline">INFO</span>
             </button>
             <button onclick="pauseGameExplicit()" class="nav-btn bg-white/10 text-yellow-400 hover:bg-yellow-400 hover:text-slate-900 border-white/20 hover:border-yellow-600">
-                <i class="fa-solid fa-pause text-lg"></i> <span class="hidden lg:inline">PAUSE</span>
+                <i class="fa-solid fa-pause"></i> <span class="hidden lg:inline">PAUSE</span>
             </button>
             <button onclick="resetGame()" class="nav-btn bg-white/10 text-green-400 hover:bg-green-500 hover:text-slate-900 border-white/20 hover:border-green-700">
-                <i class="fa-solid fa-rotate-right text-lg"></i> <span class="hidden lg:inline">RESTART</span>
+                <i class="fa-solid fa-rotate-right"></i> <span class="hidden lg:inline">RESTART</span>
             </button>
             <button onclick="stopGame()" class="nav-btn bg-white/10 text-red-400 hover:bg-red-500 hover:text-white border-white/20 hover:border-red-700">
-                <i class="fa-solid fa-power-off text-lg"></i> <span class="hidden lg:inline">QUIT</span>
+                <i class="fa-solid fa-power-off"></i> <span class="hidden lg:inline">QUIT</span>
             </button>
         </div>
     </nav>
 
+    <!-- Watermark -->
     <div class="watermark">
         <div class="watermark-text">MARIA ANTONY SELVAM S</div>
         <div class="watermark-subtext"><i class="fa-brands fa-instagram mr-1"></i>@alan_editxz</div>
     </div>
 
+    <!-- Rotate Device Notice -->
     <div id="rotate-notice">
-        <i class="fa-solid fa-mobile-screen-button text-6xl text-yellow-400 mb-6 animate-pulse" style="transform: rotate(-90deg);"></i>
-        <h1 class="text-3xl font-black text-white" style="font-family: 'Bungee', cursive;">PLEASE ROTATE DEVICE</h1>
+        <i class="fa-solid fa-mobile-screen-button text-6xl text-yellow-400 mb-6 animate-bounce" style="transform: rotate(-90deg);"></i>
+        <h1 class="text-3xl font-black text-white font-bungee">PLEASE ROTATE DEVICE</h1>
+        <p class="text-sky-200 mt-2 font-semibold">Turn sideways to play Tug-of-War together!</p>
     </div>
 
+    <!-- Info Modal -->
     <div id="info-modal" class="overlay-screen">
-        <div class="bg-white text-gray-800 rounded-3xl w-[90%] max-w-lg max-h-[85vh] overflow-y-auto p-6 md:p-8 relative text-left shadow-2xl">
-            <button onclick="closeInfo()" class="absolute top-5 right-5 text-gray-400 hover:text-red-500 text-2xl transition transform hover:scale-110 active:scale-95">
+        <div class="modal-pop bg-white text-gray-800 rounded-3xl w-[92%] max-w-lg max-h-[88vh] overflow-y-auto p-6 md:p-8 relative text-left shadow-2xl border-4 border-sky-200">
+            <button onclick="closeInfo()" class="absolute top-5 right-5 text-gray-400 hover:text-red-500 text-2xl transition transform hover:scale-110 active:scale-95 cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
             </button>
 
-            <h2 class="text-xl md:text-2xl font-black mb-4 text-blue-600 border-b-2 border-gray-100 pb-2 flex items-center gap-2" style="font-family: 'Bungee', cursive;">
+            <h2 class="text-xl md:text-2xl font-black mb-4 text-blue-600 border-b-2 border-gray-100 pb-2 flex items-center gap-2 font-bungee">
                 <i class="fa-solid fa-gamepad"></i> HOW TO PLAY
             </h2>
-            <ul class="pl-2 mb-8 text-sm md:text-base font-bold text-gray-600 space-y-2">
-                <li><i class="fa-solid fa-chevron-right text-blue-400 mr-2"></i>Select your preferred Math mode and difficulty.</li>
-                <li><i class="fa-solid fa-chevron-right text-blue-400 mr-2"></i>Click <b>START GAME</b>.</li>
-                <li><i class="fa-solid fa-chevron-right text-blue-400 mr-2"></i>Solve the math problems faster than your opponent!</li>
-                <li><i class="fa-solid fa-chevron-right text-blue-400 mr-2"></i>Type your answer using the keypad and press <i class="fa-solid fa-check text-green-500 mx-1"></i>.</li>
-                <li><i class="fa-solid fa-chevron-right text-blue-400 mr-2"></i>Every correct answer pulls the rope to your side. First to 10 wins!</li>
+            <ul class="pl-1 mb-6 text-sm md:text-base font-semibold text-gray-600 space-y-2">
+                <li><i class="fa-solid fa-star text-yellow-400 mr-2"></i>Pick your favorite Math Mode & difficulty.</li>
+                <li><i class="fa-solid fa-star text-yellow-400 mr-2"></i>Tap <b>START GAME</b> to enter the arena!</li>
+                <li><i class="fa-solid fa-star text-yellow-400 mr-2"></i>Solve math problems faster than your friend!</li>
+                <li><i class="fa-solid fa-star text-yellow-400 mr-2"></i>Type your answer and tap <span class="inline-block bg-green-500 text-white px-2 py-0.5 rounded text-xs"><i class="fa-solid fa-check"></i></span>.</li>
+                <li><i class="fa-solid fa-star text-yellow-400 mr-2"></i>Every right answer pulls the rope! First to 10 wins!</li>
             </ul>
 
-            <h2 class="text-xl md:text-2xl font-black mb-4 text-green-600 border-b-2 border-gray-100 pb-2 flex items-center gap-2" style="font-family: 'Bungee', cursive;">
+            <h2 class="text-xl md:text-2xl font-black mb-3 text-green-600 border-b-2 border-gray-100 pb-2 flex items-center gap-2 font-bungee">
                 <i class="fa-solid fa-laptop-code"></i> ABOUT CREATOR
             </h2>
-            <p class="text-sm md:text-base font-medium mb-5 text-gray-600 leading-relaxed">
+            <p class="text-sm md:text-base font-medium mb-4 text-gray-600 leading-relaxed">
                 Hi, I’m <b>Maria Antony Selvam S</b>, a 1st-year BCA student at Kamaraj College. I’m passionate about web development and enjoy building creative projects using HTML, CSS, JavaScript, Python, and SQL.
             </p>
-            <div class="flex flex-col gap-3 mb-8 text-sm font-bold bg-gray-50 p-4 rounded-xl border border-gray-200">
+            <div class="flex flex-col gap-2.5 mb-6 text-sm font-bold bg-sky-50 p-4 rounded-2xl border-2 border-sky-100">
                 <a href="https://selvam2442.github.io/Personal-details/" target="_blank" class="text-blue-600 hover:text-blue-800 flex items-center gap-3 transition">
                     <i class="fa-solid fa-globe text-lg w-5"></i> Visit My Website
                 </a>
@@ -369,179 +807,331 @@
                 </a>
             </div>
 
-            <h2 class="text-xl md:text-2xl font-black mb-4 text-orange-500 border-b-2 border-gray-100 pb-2 flex items-center gap-2" style="font-family: 'Bungee', cursive;">
+            <h2 class="text-xl md:text-2xl font-black mb-3 text-orange-500 border-b-2 border-gray-100 pb-2 flex items-center gap-2 font-bungee">
                 <i class="fa-solid fa-mug-hot"></i> SUPPORT ME
             </h2>
             <p class="text-sm font-medium mb-3 text-gray-600">If you enjoy my work, consider supporting my journey!</p>
             <div class="flex items-center justify-between bg-orange-50 border-2 border-orange-200 rounded-xl p-3 shadow-inner">
                 <span id="upi-id" class="text-orange-800 font-bold text-xs md:text-sm select-all break-all pr-2">selvam.m.s.k2442@okhdfcbank</span>
-                <button onclick="copyUPI(this)" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-black shadow-md transition transform active:scale-95 text-sm whitespace-nowrap border-b-4 border-orange-700 active:border-b-0 active:translate-y-1">
+                <button onclick="copyUPI(this)" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-black shadow-md transition transform active:scale-95 text-sm whitespace-nowrap border-b-4 border-orange-700 active:border-b-0 active:translate-y-1 cursor-pointer">
                     COPY
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- Start Screen -->
     <div id="start-screen" class="overlay-screen">
-        <h1 class="text-4xl md:text-6xl mb-6 text-white drop-shadow-2xl text-center leading-tight" style="font-family: 'Bungee', cursive;">
-            ABACUS MATH<br><span class="text-yellow-400">TUG-OF-WAR</span>
-        </h1>
+        <div class="start-sun"></div>
+        <div class="cloud" style="width: 110px; height: 34px; top: 10%; animation-duration: 28s; animation-delay: -5s;"></div>
+        <div class="cloud" style="width: 150px; height: 42px; top: 22%; animation-duration: 36s; animation-delay: -18s;"></div>
+        <div class="cloud" style="width: 90px; height: 28px; top: 14%; animation-duration: 22s; animation-delay: -11s;"></div>
 
-        <button onclick="openInfo()" class="absolute top-6 right-6 text-white/70 hover:text-white text-2xl transition hover:scale-110 active:scale-95 bg-white/10 w-12 h-12 rounded-full flex items-center justify-center backdrop-blur-sm border border-white/20">
-            <i class="fa-solid fa-circle-info"></i>
-        </button>
+        <div class="floating-symbol" style="left: 8%; font-size: 3rem; animation-duration: 11s;">+</div>
+        <div class="floating-symbol" style="left: 20%; font-size: 2.5rem; animation-duration: 14s; animation-delay: -3s;">×</div>
+        <div class="floating-symbol" style="left: 78%; font-size: 3.2rem; animation-duration: 12s; animation-delay: -6s;">÷</div>
+        <div class="floating-symbol" style="left: 90%; font-size: 2.8rem; animation-duration: 15s; animation-delay: -2s;">=</div>
+        <div class="floating-symbol" style="left: 65%; font-size: 2.4rem; animation-duration: 13s; animation-delay: -8s;">−</div>
 
-        <div class="settings-panel">
-            <label for="game-mode"><i class="fa-solid fa-gear mr-2"></i>Game Mode</label>
-            <select id="game-mode" onchange="updateSettingsUI()">
-                <option value="add">Addition</option>
-                <option value="sub">Subtraction</option>
-                <option value="mul">Multiplication</option>
-                <option value="div">Division</option>
-                <option value="add_sub">Addition + Subtraction</option>
-                <option value="mixed">Mixed (All)</option>
-            </select>
+        <!-- Top Right Controls on Start Screen -->
+        <div class="absolute top-4 right-4 flex gap-2 z-10">
+            <button onclick="toggleSFX()" class="text-white hover:scale-110 active:scale-95 bg-white/20 w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md border-2 border-white/40 shadow-lg cursor-pointer" title="Toggle Sound">
+                <i id="start-sfx-icon" class="fa-solid fa-volume-high text-lg"></i>
+            </button>
+            <button onclick="openInfo()" class="text-white hover:scale-110 active:scale-95 bg-white/20 w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md border-2 border-white/40 shadow-lg cursor-pointer" title="How to Play & Info">
+                <i class="fa-solid fa-circle-info text-lg"></i>
+            </button>
+        </div>
 
-            <div id="sub-settings" style="display: none;">
-                <label for="sub-diff"><i class="fa-solid fa-minus mr-2"></i>Subtraction Difficulty</label>
-                <select id="sub-diff">
-                    <option value="1_2">1 & 2 Digits Mixed</option>
-                    <option value="2">2 Digits</option>
-                    <option value="3">3 Digits</option>
-                </select>
+        <div class="title-badge">
+            <h1 class="text-2xl sm:text-4xl md:text-5xl text-white text-center leading-tight font-bungee" style="text-shadow: 0 5px 0 #1e3a8a, 0 10px 20px rgba(0,0,0,0.3);">
+                ABACUS MATH <span class="text-yellow-300" style="text-shadow: 0 5px 0 #b45309;">TUG-OF-WAR</span>
+            </h1>
+        </div>
+
+        <!-- Hidden selects kept in sync for clean compatibility -->
+        <select id="game-mode" class="hidden" onchange="updateSettingsUI()">
+            <option value="add">Addition</option>
+            <option value="sub">Subtraction</option>
+            <option value="mul">Multiplication</option>
+            <option value="div">Division</option>
+            <option value="add_sub">Addition + Subtraction</option>
+            <option value="mixed">Mixed (All)</option>
+        </select>
+        <select id="sub-diff" class="hidden">
+            <option value="1_2">1 & 2 Digits Mixed</option>
+            <option value="2">2 Digits</option>
+            <option value="3">3 Digits</option>
+        </select>
+        <select id="mul-diff" class="hidden">
+            <option value="1">1 Digit</option>
+            <option value="2">2 Digits</option>
+            <option value="mixed">Mixed (1 & 2 Digits)</option>
+        </select>
+
+        <div class="start-card">
+            <div class="text-xs font-bungee text-sky-600 tracking-wider uppercase flex items-center justify-center gap-1.5">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Choose Your Challenge
+            </div>
+            <div class="mode-grid" id="mode-pills">
+                <button type="button" class="mode-pill active" data-mode="add" onclick="selectMode('add', this)">
+                    <span class="mode-icon">+</span>
+                    <span>Addition</span>
+                </button>
+                <button type="button" class="mode-pill" data-mode="sub" onclick="selectMode('sub', this)">
+                    <span class="mode-icon">−</span>
+                    <span>Subtract</span>
+                </button>
+                <button type="button" class="mode-pill" data-mode="mul" onclick="selectMode('mul', this)">
+                    <span class="mode-icon">×</span>
+                    <span>Multiply</span>
+                </button>
+                <button type="button" class="mode-pill" data-mode="div" onclick="selectMode('div', this)">
+                    <span class="mode-icon">÷</span>
+                    <span>Divide</span>
+                </button>
+                <button type="button" class="mode-pill" data-mode="add_sub" onclick="selectMode('add_sub', this)">
+                    <span class="mode-icon">+ −</span>
+                    <span>Add & Sub</span>
+                </button>
+                <button type="button" class="mode-pill" data-mode="mixed" onclick="selectMode('mixed', this)">
+                    <span class="mode-icon">★</span>
+                    <span>Mixed All</span>
+                </button>
             </div>
 
-            <div id="mul-settings" style="display: none;">
-                <label for="mul-diff"><i class="fa-solid fa-xmark mr-2"></i>Multiplication Difficulty</label>
-                <select id="mul-diff">
-                    <option value="1">1 Digit</option>
-                    <option value="2">2 Digits</option>
-                    <option value="mixed">Mixed (1 & 2 Digits)</option>
-                </select>
+            <div id="sub-settings" style="display: none;" class="mt-2 pt-2 border-t border-slate-200">
+                <div class="text-[11px] font-bungee text-slate-500">Subtraction Level</div>
+                <div class="diff-row" id="sub-diff-pills">
+                    <button type="button" class="diff-pill active" data-val="1_2" onclick="selectDiff('sub-diff', '1_2', this)">1 & 2 Digits</button>
+                    <button type="button" class="diff-pill" data-val="2" onclick="selectDiff('sub-diff', '2', this)">2 Digits</button>
+                    <button type="button" class="diff-pill" data-val="3" onclick="selectDiff('sub-diff', '3', this)">3 Digits</button>
+                </div>
+            </div>
+
+            <div id="mul-settings" style="display: none;" class="mt-2 pt-2 border-t border-slate-200">
+                <div class="text-[11px] font-bungee text-slate-500">Multiplication Level</div>
+                <div class="diff-row" id="mul-diff-pills">
+                    <button type="button" class="diff-pill active" data-val="1" onclick="selectDiff('mul-diff', '1', this)">1 Digit</button>
+                    <button type="button" class="diff-pill" data-val="2" onclick="selectDiff('mul-diff', '2', this)">2 Digits</button>
+                    <button type="button" class="diff-pill" data-val="mixed" onclick="selectDiff('mul-diff', 'mixed', this)">Mixed</button>
+                </div>
             </div>
         </div>
 
-        <button onclick="startGame()" class="mt-4 bg-yellow-400 text-yellow-900 hover:bg-yellow-300 text-xl md:text-2xl px-10 py-4 rounded-full font-black shadow-2xl transition-all hover:scale-105 active:scale-95 border-b-6 border-yellow-600 flex items-center gap-3">
-            START GAME <i class="fa-solid fa-play"></i>
+        <button onclick="startGame()" class="btn-start-hero">
+            <span>START GAME</span>
+            <i class="fa-solid fa-play"></i>
         </button>
-        <p class="mt-5 text-sm font-bold opacity-80 tracking-wide text-white drop-shadow-md">
-            <i class="fa-solid fa-trophy mr-1 text-yellow-400"></i> First to 10 Wins! • <i class="fa-solid fa-volume-high ml-1"></i> Sound On
+
+        <p class="relative z-10 mt-2 text-xs sm:text-sm font-bold text-white drop-shadow-md flex items-center gap-2">
+            <span><i class="fa-solid fa-trophy text-yellow-300 mr-1"></i>First to 10 Wins!</span>
+            <span>•</span>
+            <span><i class="fa-solid fa-users text-sky-100 mr-1"></i>2 Players</span>
         </p>
     </div>
 
+    <!-- Pause Screen -->
     <div id="pause-screen" class="overlay-screen">
-        <i class="fa-solid fa-pause text-6xl md:text-8xl text-yellow-400 mb-6 drop-shadow-2xl"></i>
-        <h1 class="text-4xl md:text-5xl text-white mb-10 drop-shadow-lg tracking-widest" style="font-family: 'Bungee', cursive;">PAUSED</h1>
-        
-        <div class="flex flex-col sm:flex-row gap-4 sm:gap-6 w-full max-w-md justify-center px-4">
-            <button onclick="resumeGame()" class="flex-1 bg-blue-500 hover:bg-blue-600 text-white text-lg md:text-xl py-4 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-blue-700 flex justify-center items-center gap-2">
-                RESUME <i class="fa-solid fa-play"></i>
-            </button>
-            <button onclick="resetGame(); resumeGame();" class="flex-1 bg-green-500 hover:bg-green-600 text-white text-lg md:text-xl py-4 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-green-700 flex justify-center items-center gap-2">
-                RESTART <i class="fa-solid fa-rotate-right"></i>
-            </button>
-            <button onclick="stopGame()" class="flex-1 bg-red-500 hover:bg-red-600 text-white text-lg md:text-xl py-4 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-red-700 flex justify-center items-center gap-2">
-                QUIT <i class="fa-solid fa-power-off"></i>
-            </button>
+        <div class="modal-pop flex flex-col items-center">
+            <div class="w-20 h-20 rounded-full bg-yellow-400 text-yellow-900 flex items-center justify-center text-4xl shadow-2xl border-4 border-yellow-200 mb-4">
+                <i class="fa-solid fa-pause"></i>
+            </div>
+            <h1 class="text-4xl md:text-5xl text-white mb-8 drop-shadow-lg tracking-widest font-bungee">PAUSED</h1>
+            
+            <div class="flex flex-col sm:flex-row gap-4 w-full max-w-md justify-center px-4">
+                <button onclick="resumeGame()" class="flex-1 bg-blue-500 hover:bg-blue-400 text-white text-lg py-3.5 px-6 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-blue-700 flex justify-center items-center gap-2 cursor-pointer">
+                    RESUME <i class="fa-solid fa-play"></i>
+                </button>
+                <button onclick="resetGame(); resumeGame();" class="flex-1 bg-green-500 hover:bg-green-400 text-white text-lg py-3.5 px-6 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-green-700 flex justify-center items-center gap-2 cursor-pointer">
+                    RESTART <i class="fa-solid fa-rotate-right"></i>
+                </button>
+                <button onclick="stopGame()" class="flex-1 bg-red-500 hover:bg-red-400 text-white text-lg py-3.5 px-6 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-red-700 flex justify-center items-center gap-2 cursor-pointer">
+                    QUIT <i class="fa-solid fa-power-off"></i>
+                </button>
+            </div>
         </div>
     </div>
 
+    <!-- Win Screen -->
     <div id="win-screen" class="overlay-screen">
-        <i class="fa-solid fa-trophy text-7xl md:text-9xl text-yellow-400 mb-6 drop-shadow-[0_0_30px_rgba(250,204,21,0.5)]"></i>
-        <h1 id="win-text" class="text-5xl md:text-7xl mb-4 text-white font-black drop-shadow-2xl tracking-wide" style="font-family: 'Bungee', cursive;">WINNER!</h1>
-        <div class="text-xl md:text-3xl mb-10 font-bold text-gray-200 bg-black/40 px-6 py-2 rounded-full backdrop-blur-sm border border-white/10" id="win-subtext">Amazing Job!</div>
-        
-        <div class="flex flex-col sm:flex-row gap-4 sm:gap-6">
-            <button onclick="resetGame();" class="bg-green-500 hover:bg-green-600 text-white text-lg md:text-xl px-10 py-4 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-green-700 flex items-center justify-center gap-3">
-                PLAY AGAIN <i class="fa-solid fa-rotate-right"></i>
-            </button>
-            <button onclick="stopGame();" class="bg-gray-700 hover:bg-gray-600 text-white text-lg md:text-xl px-10 py-4 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-gray-900 flex items-center justify-center gap-3">
-                MENU <i class="fa-solid fa-house"></i>
-            </button>
+        <div class="modal-pop relative flex flex-col items-center">
+            <div class="win-sunburst"></div>
+            <div class="text-7xl md:text-8xl text-yellow-400 mb-3 drop-shadow-[0_0_30px_rgba(250,204,21,0.7)] animate-bounce">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h1 id="win-text" class="text-4xl md:text-6xl mb-3 text-white font-black drop-shadow-2xl tracking-wide font-bungee">WINNER!</h1>
+            <div class="text-lg md:text-2xl mb-4 font-bold text-white bg-white/15 px-6 py-2 rounded-full backdrop-blur-sm border-2 border-white/25" id="win-subtext">Amazing Job!</div>
+            <div id="win-stats" class="text-sm md:text-base font-semibold text-sky-200 mb-7"></div>
+            
+            <div class="flex flex-col sm:flex-row gap-4">
+                <button onclick="resetGame();" class="bg-green-500 hover:bg-green-400 text-white text-lg md:text-xl px-9 py-3.5 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-green-700 flex items-center justify-center gap-3 cursor-pointer">
+                    PLAY AGAIN <i class="fa-solid fa-rotate-right"></i>
+                </button>
+                <button onclick="stopGame();" class="bg-slate-600 hover:bg-slate-500 text-white text-lg md:text-xl px-9 py-3.5 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-slate-800 flex items-center justify-center gap-3 cursor-pointer">
+                    MENU <i class="fa-solid fa-house"></i>
+                </button>
+            </div>
         </div>
     </div>
 
     <canvas id="particles"></canvas>
 
+    <!-- Main Game Arena -->
     <div class="game-container">
 
+        <!-- Blue Team (Player 1) -->
         <div class="player-zone player-1" id="p1-container">
             <div class="top-section">
                 <div class="header-area">
                     <div class="player-title">
-                        <span class="text-blue-700">BLUE TEAM</span>
-                        <span id="p1-score-text" class="text-blue-900 font-bold text-sm bg-blue-200 px-3 py-1 rounded-full border border-blue-300">0/10</span>
+                        <span class="text-blue-700 flex items-center gap-1.5">
+                            <span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span>
+                            BLUE
+                            <span id="p1-streak" class="streak-badge"><i class="fa-solid fa-fire"></i> <span>0</span>x</span>
+                        </span>
+                        <span id="p1-score-text" class="text-blue-900 font-bold text-xs md:text-sm bg-blue-200/90 px-2.5 py-0.5 rounded-full border-2 border-blue-300 shadow-sm">0/10</span>
                     </div>
                     <div class="progress-bar">
-                        <div id="p1-progress" class="progress-fill bg-blue-500" style="width: 0%"></div>
+                        <div id="p1-progress" class="progress-fill bg-gradient-to-r from-blue-500 to-cyan-400" style="width: 0%"></div>
                     </div>
                 </div>
 
-                <div class="display-area">
+                <div class="question-card">
                     <div id="p1-q" class="q-text">Ready?</div>
                     <div id="p1-ans" class="answer-box"></div>
                 </div>
             </div>
 
             <div class="keypad">
-                <button onpointerdown="addInput(1, '1')">1</button>
-                <button onpointerdown="addInput(1, '2')">2</button>
-                <button onpointerdown="addInput(1, '3')">3</button>
-                <button onpointerdown="addInput(1, '4')">4</button>
-                <button onpointerdown="addInput(1, '5')">5</button>
-                <button onpointerdown="addInput(1, '6')">6</button>
-                <button onpointerdown="addInput(1, '7')">7</button>
-                <button onpointerdown="addInput(1, '8')">8</button>
-                <button onpointerdown="addInput(1, '9')">9</button>
-                <button onpointerdown="clearInput(1)" class="btn-c"><i class="fa-solid fa-delete-left"></i></button>
-                <button onpointerdown="addInput(1, '0')">0</button>
-                <button onpointerdown="submitAns(1)" class="btn-ok"><i class="fa-solid fa-check"></i></button>
+                <button onpointerdown="addInput(1, '1', this)">1</button>
+                <button onpointerdown="addInput(1, '2', this)">2</button>
+                <button onpointerdown="addInput(1, '3', this)">3</button>
+                <button onpointerdown="addInput(1, '4', this)">4</button>
+                <button onpointerdown="addInput(1, '5', this)">5</button>
+                <button onpointerdown="addInput(1, '6', this)">6</button>
+                <button onpointerdown="addInput(1, '7', this)">7</button>
+                <button onpointerdown="addInput(1, '8', this)">8</button>
+                <button onpointerdown="addInput(1, '9', this)">9</button>
+                <button onpointerdown="clearInput(1, true)" class="btn-c" aria-label="Clear"><i class="fa-solid fa-delete-left"></i></button>
+                <button onpointerdown="addInput(1, '0', this)">0</button>
+                <button onpointerdown="submitAns(1)" class="btn-ok" aria-label="Submit"><i class="fa-solid fa-check"></i></button>
             </div>
         </div>
 
-        <div class="tug-zone">
-            <div class="grass-overlay"></div>
+        <!-- Center Tug-of-War Zone -->
+        <div class="tug-zone" id="tug-zone">
+            <div class="arena-cloud" style="width: 85px; height: 26px; top: 8%; animation-duration: 24s; animation-delay: -4s;"></div>
+            <div class="arena-cloud" style="width: 110px; height: 32px; top: 18%; animation-duration: 32s; animation-delay: -15s;"></div>
+            <div class="arena-hills"></div>
+            <div class="center-line"></div>
+            <div class="mud-pit"></div>
             <div class="pit-mark pit-left"></div>
             <div class="pit-mark pit-right"></div>
 
             <div id="rope-system" class="rope-system">
-                <div class="char-p1 character"><i class="fa-solid fa-user-astronaut"></i></div>
+                <!-- Cute Blue Astronaut SVG -->
+                <div id="char-p1" class="char-p1-wrap character-wrap">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Jetpack -->
+                        <rect x="14" y="42" width="16" height="28" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+                        <circle cx="22" cy="72" r="5" fill="#fbbf24"/>
+                        <!-- Body -->
+                        <rect x="28" y="44" width="38" height="34" rx="14" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3"/>
+                        <!-- Chest Badge -->
+                        <circle cx="48" cy="58" r="8" fill="#fde047"/>
+                        <path d="M48 53 L50 57 L54 57 L51 60 L52 64 L48 61 L44 64 L45 60 L42 57 L46 57 Z" fill="#f59e0b"/>
+                        <!-- Legs -->
+                        <rect x="30" y="74" width="13" height="18" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+                        <rect x="51" y="74" width="13" height="18" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
+                        <!-- Helmet -->
+                        <circle cx="48" cy="28" r="22" fill="#eff6ff" stroke="#1e3a8a" stroke-width="3"/>
+                        <!-- Visor -->
+                        <rect x="34" y="18" width="30" height="19" rx="9" fill="#0f172a"/>
+                        <!-- Cute Eyes -->
+                        <circle cx="43" cy="27" r="3.5" fill="#38bdf8"/>
+                        <circle cx="56" cy="27" r="3.5" fill="#38bdf8"/>
+                        <circle cx="44" cy="26" r="1.2" fill="#ffffff"/>
+                        <circle cx="57" cy="26" r="1.2" fill="#ffffff"/>
+                        <!-- Antenna -->
+                        <line x1="48" y1="6" x2="48" y2="1" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="48" cy="2" r="3.5" fill="#fde047"/>
+                        <!-- Pulling Arm -->
+                        <path d="M60 54 Q74 52 78 60" fill="none" stroke="#60a5fa" stroke-width="10" stroke-linecap="round"/>
+                        <circle cx="78" cy="60" r="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>
+                    </svg>
+                </div>
+
                 <div class="flag"></div>
-                <div class="char-p2 character"><i class="fa-solid fa-user-ninja"></i></div>
+
+                <!-- Cute Red Ninja SVG -->
+                <div id="char-p2" class="char-p2-wrap character-wrap">
+                    <svg viewBox="0 0 100 100" class="w-full h-full">
+                        <!-- Flowing Headband Tails -->
+                        <path d="M70 22 Q88 14 92 24 Q84 28 72 28 Z" fill="#facc15" stroke="#991b1b" stroke-width="2"/>
+                        <!-- Body -->
+                        <rect x="34" y="44" width="38" height="34" rx="14" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
+                        <!-- Belt -->
+                        <rect x="34" y="62" width="38" height="7" fill="#1e293b"/>
+                        <circle cx="53" cy="65.5" r="4" fill="#facc15"/>
+                        <!-- Legs -->
+                        <rect x="36" y="74" width="13" height="18" rx="6" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/>
+                        <rect x="57" y="74" width="13" height="18" rx="6" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/>
+                        <!-- Head -->
+                        <circle cx="52" cy="28" r="21" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
+                        <!-- Headband -->
+                        <rect x="31" y="16" width="42" height="7" rx="3" fill="#facc15"/>
+                        <!-- Face Mask Opening -->
+                        <rect x="36" y="23" width="28" height="13" rx="6" fill="#fed7aa"/>
+                        <!-- Determined Cute Eyes -->
+                        <circle cx="44" cy="29" r="3.2" fill="#0f172a"/>
+                        <circle cx="56" cy="29" r="3.2" fill="#0f172a"/>
+                        <circle cx="45" cy="28" r="1.2" fill="#ffffff"/>
+                        <circle cx="57" cy="28" r="1.2" fill="#ffffff"/>
+                        <!-- Pulling Arm -->
+                        <path d="M40 54 Q26 52 22 60" fill="none" stroke="#f87171" stroke-width="10" stroke-linecap="round"/>
+                        <circle cx="22" cy="60" r="6" fill="#fed7aa" stroke="#7f1d1d" stroke-width="2.5"/>
+                    </svg>
+                </div>
             </div>
         </div>
 
+        <!-- Red Team (Player 2) -->
         <div class="player-zone player-2" id="p2-container">
             <div class="top-section">
                 <div class="header-area">
                     <div class="player-title">
-                        <span id="p2-score-text" class="text-red-900 font-bold text-sm bg-red-200 px-3 py-1 rounded-full border border-red-300">0/10</span>
-                        <span class="text-red-700">RED TEAM</span>
+                        <span id="p2-score-text" class="text-red-900 font-bold text-xs md:text-sm bg-red-200/90 px-2.5 py-0.5 rounded-full border-2 border-red-300 shadow-sm">0/10</span>
+                        <span class="text-red-700 flex items-center gap-1.5">
+                            <span id="p2-streak" class="streak-badge"><i class="fa-solid fa-fire"></i> <span>0</span>x</span>
+                            RED
+                            <span class="w-3 h-3 rounded-full bg-red-600 inline-block"></span>
+                        </span>
                     </div>
                     <div class="progress-bar flex justify-end">
-                        <div id="p2-progress" class="progress-fill bg-red-500" style="width: 0%"></div>
+                        <div id="p2-progress" class="progress-fill bg-gradient-to-l from-red-500 to-orange-400" style="width: 0%"></div>
                     </div>
                 </div>
 
-                <div class="display-area">
+                <div class="question-card">
                     <div id="p2-q" class="q-text">Ready?</div>
                     <div id="p2-ans" class="answer-box"></div>
                 </div>
             </div>
 
             <div class="keypad">
-                <button onpointerdown="addInput(2, '1')">1</button>
-                <button onpointerdown="addInput(2, '2')">2</button>
-                <button onpointerdown="addInput(2, '3')">3</button>
-                <button onpointerdown="addInput(2, '4')">4</button>
-                <button onpointerdown="addInput(2, '5')">5</button>
-                <button onpointerdown="addInput(2, '6')">6</button>
-                <button onpointerdown="addInput(2, '7')">7</button>
-                <button onpointerdown="addInput(2, '8')">8</button>
-                <button onpointerdown="addInput(2, '9')">9</button>
-                <button onpointerdown="clearInput(2)" class="btn-c"><i class="fa-solid fa-delete-left"></i></button>
-                <button onpointerdown="addInput(2, '0')">0</button>
-                <button onpointerdown="submitAns(2)" class="btn-ok"><i class="fa-solid fa-check"></i></button>
+                <button onpointerdown="addInput(2, '1', this)">1</button>
+                <button onpointerdown="addInput(2, '2', this)">2</button>
+                <button onpointerdown="addInput(2, '3', this)">3</button>
+                <button onpointerdown="addInput(2, '4', this)">4</button>
+                <button onpointerdown="addInput(2, '5', this)">5</button>
+                <button onpointerdown="addInput(2, '6', this)">6</button>
+                <button onpointerdown="addInput(2, '7', this)">7</button>
+                <button onpointerdown="addInput(2, '8', this)">8</button>
+                <button onpointerdown="addInput(2, '9', this)">9</button>
+                <button onpointerdown="clearInput(2, true)" class="btn-c" aria-label="Clear"><i class="fa-solid fa-delete-left"></i></button>
+                <button onpointerdown="addInput(2, '0', this)">0</button>
+                <button onpointerdown="submitAns(2)" class="btn-ok" aria-label="Submit"><i class="fa-solid fa-check"></i></button>
             </div>
         </div>
     </div>
@@ -559,12 +1149,40 @@
             }
         });
 
+        // --- Start Screen Pill Selectors ---
+        const MODE_LABELS = {
+            add: 'ADDITION',
+            sub: 'SUBTRACTION',
+            mul: 'MULTIPLICATION',
+            div: 'DIVISION',
+            add_sub: 'ADD & SUB',
+            mixed: 'MIXED ALL'
+        };
+
+        function selectMode(mode, btnEl) {
+            playClick(520);
+            document.getElementById('game-mode').value = mode;
+            document.querySelectorAll('#mode-pills .mode-pill').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            updateSettingsUI();
+        }
+
+        function selectDiff(selectId, val, btnEl) {
+            playClick(600);
+            document.getElementById(selectId).value = val;
+            const parent = btnEl.parentElement;
+            parent.querySelectorAll('.diff-pill').forEach(b => b.classList.remove('active'));
+            btnEl.classList.add('active');
+        }
+
         // --- Modals & Menus Logic ---
         function openInfo() {
+            playClick(540);
             document.getElementById('info-modal').style.display = 'flex';
         }
         
         function closeInfo() {
+            playClick(420);
             document.getElementById('info-modal').style.display = 'none';
         }
 
@@ -577,6 +1195,7 @@
         
         function copyUPI(btn) {
             navigator.clipboard.writeText("selvam.m.s.k2442@okhdfcbank").then(() => {
+                playCorrect(1);
                 const originalText = btn.innerHTML;
                 btn.innerHTML = "<i class='fa-solid fa-check'></i> COPIED!";
                 btn.classList.replace('bg-orange-500', 'bg-green-500');
@@ -592,43 +1211,162 @@
             });
         }
 
-        // --- UI Settings Sync ---
         function updateSettingsUI() {
             const mode = document.getElementById('game-mode').value;
             document.getElementById('sub-settings').style.display = (mode === 'sub' || mode === 'add_sub' || mode === 'mixed') ? 'block' : 'none';
             document.getElementById('mul-settings').style.display = (mode === 'mul' || mode === 'mixed') ? 'block' : 'none';
+            const badge = document.getElementById('nav-mode-badge');
+            if (badge) badge.innerText = MODE_LABELS[mode] || 'MATH';
         }
 
-        // --- Sound System ---
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        // --- Cheerful Cartoon Web Audio Synthesizer ---
+        const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = AudioCtxClass ? new AudioCtxClass() : null;
+        let sfxEnabled = true;
+        let bgmEnabled = false;
+        let bgmInterval = null;
+        let bgmStep = 0;
 
-        function playTone(freq, type, duration, delay = 0) {
-            if (!audioCtx) return;
+        function ensureAudio() {
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume().catch(() => {});
+            }
+        }
+
+        function playTone(freq, type, duration, delay = 0, volume = 0.14, endFreq = null) {
+            if (!audioCtx || !sfxEnabled) return;
+            ensureAudio();
+            const now = audioCtx.currentTime + delay;
             const osc = audioCtx.createOscillator();
             const gain = audioCtx.createGain();
             osc.type = type;
-            osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
-            gain.gain.setValueAtTime(0.1, audioCtx.currentTime + delay);
-            gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+            osc.frequency.setValueAtTime(freq, now);
+            if (endFreq !== null) {
+                osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+            }
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
             osc.connect(gain);
             gain.connect(audioCtx.destination);
-            osc.start(audioCtx.currentTime + delay);
-            osc.stop(audioCtx.currentTime + delay + duration);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
         }
 
-        function playCorrect() { if(audioCtx.state === 'suspended') audioCtx.resume(); playTone(600, 'sine', 0.1); playTone(800, 'sine', 0.2, 0.1); }
-        function playWrong() { if(audioCtx.state === 'suspended') audioCtx.resume(); playTone(200, 'sawtooth', 0.3); playTone(150, 'sawtooth', 0.3, 0.1); }
-        function playWin() { if(audioCtx.state === 'suspended') audioCtx.resume(); [523, 659, 783, 1046, 783, 1046].forEach((f, i) => playTone(f, 'square', 0.2, i * 0.15)); }
-        function playClick() { if(audioCtx.state === 'suspended') audioCtx.resume(); playTone(400, 'triangle', 0.05); }
+        function playClick(pitch = 480) {
+            // Soft bubbly marimba pop
+            playTone(pitch, 'sine', 0.065, 0, 0.12, pitch * 1.25);
+        }
+
+        function playClear() {
+            playTone(380, 'triangle', 0.09, 0, 0.11, 220);
+        }
+
+        function playPull() {
+            // Playful springy whoosh
+            playTone(220, 'triangle', 0.16, 0, 0.08, 420);
+        }
+
+        function playCorrect(streak = 1) {
+            // Bright ascending marimba/bell chime; higher sparkle on streaks
+            const boost = Math.min(streak - 1, 4) * 35;
+            playTone(523.25 + boost, 'triangle', 0.12, 0, 0.16);
+            playTone(659.25 + boost, 'triangle', 0.12, 0.07, 0.16);
+            playTone(783.99 + boost, 'sine', 0.18, 0.14, 0.18);
+            if (streak >= 3) {
+                playTone(1046.5 + boost, 'sine', 0.25, 0.21, 0.15);
+            }
+            playPull();
+        }
+
+        function playWrong() {
+            // Friendly cartoon "boing / oops"
+            playTone(290, 'triangle', 0.16, 0, 0.15, 210);
+            playTone(210, 'triangle', 0.22, 0.12, 0.14, 145);
+        }
+
+        function playStart() {
+            // Energetic 3-note start fanfare
+            playTone(440, 'triangle', 0.11, 0, 0.15);
+            playTone(554.37, 'triangle', 0.11, 0.11, 0.15);
+            playTone(659.25, 'triangle', 0.22, 0.22, 0.18);
+            playTone(880, 'sine', 0.28, 0.33, 0.16);
+        }
+
+        function playWin() {
+            // Joyful victory fanfare with harmony
+            const melody = [
+                [523.25, 0, 0.14], [659.25, 0.12, 0.14], [783.99, 0.24, 0.14],
+                [1046.5, 0.38, 0.26], [783.99, 0.62, 0.14], [1046.5, 0.78, 0.45]
+            ];
+            melody.forEach(([f, d, dur]) => {
+                playTone(f, 'triangle', dur, d, 0.18);
+                playTone(f * 0.5, 'sine', dur, d, 0.1);
+            });
+        }
+
+        function toggleSFX() {
+            sfxEnabled = !sfxEnabled;
+            const iconClass = sfxEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+            const navIcon = document.getElementById('sfx-icon');
+            const startIcon = document.getElementById('start-sfx-icon');
+            if (navIcon) navIcon.className = iconClass;
+            if (startIcon) startIcon.className = iconClass + ' text-lg';
+            if (sfxEnabled) playClick(620);
+        }
+
+        function toggleBGM() {
+            bgmEnabled = !bgmEnabled;
+            const btn = document.getElementById('bgm-toggle-btn');
+            if (bgmEnabled) {
+                ensureAudio();
+                btn.classList.add('bg-purple-500', 'text-white');
+                startBGM();
+            } else {
+                btn.classList.remove('bg-purple-500', 'text-white');
+                stopBGM();
+            }
+        }
+
+        function startBGM() {
+            stopBGM();
+            const notes = [261.63, 329.63, 392.00, 329.63, 293.66, 349.23, 440.00, 349.23];
+            bgmInterval = setInterval(() => {
+                if (!bgmEnabled || !audioCtx || !gameActive || gameEnded) return;
+                if (document.getElementById('pause-screen').style.display === 'flex') return;
+                const f = notes[bgmStep % notes.length];
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(f, now);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.035, now + 0.02);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now);
+                osc.stop(now + 0.3);
+                bgmStep++;
+            }, 340);
+        }
+
+        function stopBGM() {
+            if (bgmInterval) {
+                clearInterval(bgmInterval);
+                bgmInterval = null;
+            }
+        }
 
         // --- Game Logic ---
         const GOAL = 10;
         let gameActive = false;
         let gameEnded = false;
+        let particleLoopStarted = false;
 
         let gameState = {
-            p1: { score: 0, input: "", current: {} },
-            p2: { score: 0, input: "", current: {} }
+            p1: { score: 0, streak: 0, bestStreak: 0, input: "", current: {} },
+            p2: { score: 0, streak: 0, bestStreak: 0, input: "", current: {} }
         };
 
         const canvas = document.getElementById('particles');
@@ -641,57 +1379,61 @@
             const el = document.documentElement;
             if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
             else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
+            ensureAudio();
+            playStart();
 
             document.getElementById('start-screen').style.display = 'none';
-            document.getElementById('top-navbar').style.display = 'flex'; // Show new top nav
+            document.getElementById('top-navbar').style.display = 'flex';
+            updateSettingsUI();
             init();
+            if (bgmEnabled) startBGM();
         }
 
         function pauseGameExplicit() {
             if (gameActive && !gameEnded) {
+                playClick(420);
                 document.getElementById('pause-screen').style.display = 'flex';
             }
         }
 
         function resumeGame() {
+            playClick(560);
             const el = document.documentElement;
             if (el.requestFullscreen) el.requestFullscreen().catch(() => {});
             else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
-            if (audioCtx.state === 'suspended') audioCtx.resume();
+            ensureAudio();
             document.getElementById('pause-screen').style.display = 'none';
         }
 
         function resetGame() {
-            gameState.p1.score = 0;
-            gameState.p2.score = 0;
-            gameState.p1.input = "";
-            gameState.p2.input = "";
+            playStart();
+            gameState.p1 = { score: 0, streak: 0, bestStreak: 0, input: "", current: {} };
+            gameState.p2 = { score: 0, streak: 0, bestStreak: 0, input: "", current: {} };
             gameEnded = false;
-            particles = []; 
+            particles = [];
 
             document.getElementById('win-screen').style.display = 'none';
             document.getElementById('pause-screen').style.display = 'none';
-
             init();
         }
         
         function stopGame() {
+            playClick(380);
             gameActive = false;
             gameEnded = true;
+            stopBGM();
             
             document.getElementById('pause-screen').style.display = 'none';
-            document.getElementById('top-navbar').style.display = 'none'; // Hide top nav
+            document.getElementById('top-navbar').style.display = 'none';
             document.getElementById('win-screen').style.display = 'none';
             
-            gameState.p1.score = 0;
-            gameState.p2.score = 0;
-            gameState.p1.input = "";
-            gameState.p2.input = "";
+            gameState.p1 = { score: 0, streak: 0, bestStreak: 0, input: "", current: {} };
+            gameState.p2 = { score: 0, streak: 0, bestStreak: 0, input: "", current: {} };
             particles = [];
             
             document.getElementById('start-screen').style.display = 'flex';
-            document.getElementById('rope-system').style.transform = `translateX(0%)`;
+            document.getElementById('rope-system').style.transform = 'translateX(0%)';
+            document.getElementById('rope-system').classList.remove('high-tension');
             
             if (document.fullscreenElement) {
                 document.exitFullscreen().catch(() => {});
@@ -700,7 +1442,6 @@
             }
         }
 
-        // Auto-pause if fullscreen exits
         document.addEventListener('fullscreenchange', checkFullscreen);
         document.addEventListener('webkitfullscreenchange', checkFullscreen);
 
@@ -719,7 +1460,10 @@
             newQuestion(1);
             newQuestion(2);
             updateUI();
-            requestAnimationFrame(particleLoop);
+            if (!particleLoopStarted) {
+                particleLoopStarted = true;
+                requestAnimationFrame(particleLoop);
+            }
         }
 
         function resize() {
@@ -750,8 +1494,8 @@
             } 
             else if (activeMode === 'sub') {
                 if (subDiff === '1_2') {
-                    a = Math.floor(Math.random() * 90) + 10; 
-                    b = Math.floor(Math.random() * 9) + 1;   
+                    a = Math.floor(Math.random() * 90) + 10;
+                    b = Math.floor(Math.random() * 9) + 1;
                 } else if (subDiff === '2') {
                     a = Math.floor(Math.random() * 90) + 10;
                     b = Math.floor(Math.random() * 90) + 10;
@@ -764,18 +1508,18 @@
                 }
                 if (b > a) { let temp = a; a = b; b = temp; }
                 ans = a - b;
-                q = `${a} - ${b}`;
+                q = `${a} − ${b}`;
             } 
             else if (activeMode === 'mul') {
                 if (mulDiff === '1') {
-                    a = Math.floor(Math.random() * 8) + 2; 
+                    a = Math.floor(Math.random() * 8) + 2;
                     b = Math.floor(Math.random() * 8) + 2;
                 } else if (mulDiff === '2') {
-                    a = Math.floor(Math.random() * 90) + 10; 
+                    a = Math.floor(Math.random() * 90) + 10;
                     b = Math.floor(Math.random() * 90) + 10;
                 } else if (mulDiff === 'mixed') {
-                    a = Math.floor(Math.random() * 90) + 10; 
-                    b = Math.floor(Math.random() * 8) + 2; 
+                    a = Math.floor(Math.random() * 90) + 10;
+                    b = Math.floor(Math.random() * 8) + 2;
                     if (Math.random() > 0.5) { let t = a; a = b; b = t; }
                 } else {
                     a = Math.floor(Math.random() * 10) + 2;
@@ -785,9 +1529,9 @@
                 q = `${a} × ${b}`;
             } 
             else if (activeMode === 'div') {
-                b = Math.floor(Math.random() * 8) + 2; 
-                a = Math.floor(Math.random() * 999) + 1; 
-                ans = Math.floor(a / b); 
+                b = Math.floor(Math.random() * 8) + 2;
+                a = Math.floor(Math.random() * 999) + 1;
+                ans = Math.floor(a / b);
                 q = `${a} ÷ ${b}`;
             }
 
@@ -798,54 +1542,93 @@
             const problem = generateMathProblem();
             gameState[`p${player}`].current = problem;
             gameState[`p${player}`].input = "";
-            document.getElementById(`p${player}-q`).innerText = `${problem.q} = ?`;
+            const qEl = document.getElementById(`p${player}-q`);
+            qEl.innerText = `${problem.q} = ?`;
+            qEl.classList.remove('q-bounce');
+            void qEl.offsetWidth;
+            qEl.classList.add('q-bounce');
             document.getElementById(`p${player}-ans`).innerText = "";
         }
 
-        function addInput(player, val) {
-            if(gameEnded) return;
-            playClick();
+        function addInput(player, val, btn) {
+            if (gameEnded) return;
+            playClick(450 + parseInt(val, 10) * 28);
             const p = gameState[`p${player}`];
             if (p.input.length < 5) p.input += val;
             document.getElementById(`p${player}-ans`).innerText = p.input;
+            if (btn) {
+                btn.classList.add('pressed');
+                setTimeout(() => btn.classList.remove('pressed'), 100);
+            }
         }
 
-        function clearInput(player) {
-            if(gameEnded) return;
-            playClick();
+        function clearInput(player, playSound = false) {
+            if (gameEnded) return;
+            if (playSound) playClear();
             gameState[`p${player}`].input = "";
             document.getElementById(`p${player}-ans`).innerText = "";
         }
 
+        function showCallout(player, text) {
+            const tugZone = document.getElementById('tug-zone');
+            const el = document.createElement('div');
+            el.className = 'callout-popup';
+            el.innerText = text;
+            el.style.left = player === 1 ? '28%' : '72%';
+            el.style.top = '38%';
+            el.style.color = player === 1 ? '#60a5fa' : '#f87171';
+            tugZone.appendChild(el);
+            setTimeout(() => el.remove(), 950);
+        }
+
         function submitAns(player) {
-            if(gameEnded) return;
+            if (gameEnded) return;
             const p = gameState[`p${player}`];
             const display = document.getElementById(`p${player}-ans`);
             const container = document.getElementById(`p${player}-container`);
 
             if (p.input === "") return;
 
-            if (parseInt(p.input) === p.current.ans) {
+            if (parseInt(p.input, 10) === p.current.ans) {
                 p.score++;
-                playCorrect();
+                p.streak++;
+                if (p.streak > p.bestStreak) p.bestStreak = p.streak;
+
+                playCorrect(p.streak);
                 spawnParticles(player, 'star');
-                display.classList.remove('pop');
+                spawnDust(player);
+
+                display.classList.remove('pop', 'correct-flash');
                 void display.offsetWidth;
-                display.classList.add('pop');
+                display.classList.add('pop', 'correct-flash');
+                setTimeout(() => display.classList.remove('correct-flash'), 300);
+
+                // Cheer character & jerk rope
+                const charEl = document.getElementById(`char-p${player}`);
+                charEl.classList.remove('char-cheer');
+                void charEl.offsetWidth;
+                charEl.classList.add('char-cheer');
 
                 const rope = document.getElementById('rope-system');
                 rope.classList.remove('jerk');
                 void rope.offsetWidth;
                 rope.classList.add('jerk');
 
+                const words = p.streak >= 3 ? [`STREAK ${p.streak}x!`, 'SUPER!', 'UNSTOPPABLE!'] : ['+1 PULL!', 'GREAT!', 'AWESOME!', 'NICE!'];
+                showCallout(player, words[Math.floor(Math.random() * words.length)]);
+
                 newQuestion(player);
                 updateUI();
             } else {
+                p.streak = 0;
                 playWrong();
                 container.classList.remove('shake');
-                void container.offsetWidth; 
+                void container.offsetWidth;
                 container.classList.add('shake');
-                clearInput(player);
+                display.classList.add('wrong-flash');
+                setTimeout(() => display.classList.remove('wrong-flash'), 320);
+                clearInput(player, false);
+                updateUI();
             }
 
             if (p.score >= GOAL) endGame(player);
@@ -857,54 +1640,124 @@
             document.getElementById('p1-score-text').innerText = `${gameState.p1.score}/${GOAL}`;
             document.getElementById('p2-score-text').innerText = `${gameState.p2.score}/${GOAL}`;
 
+            // Streak badges
+            [1, 2].forEach(id => {
+                const badge = document.getElementById(`p${id}-streak`);
+                const s = gameState[`p${id}`].streak;
+                if (s >= 2) {
+                    badge.querySelector('span').innerText = s;
+                    badge.classList.add('visible');
+                } else {
+                    badge.classList.remove('visible');
+                }
+            });
+
             const diff = gameState.p2.score - gameState.p1.score;
-            let shiftPercent = diff * 5; 
+            let shiftPercent = diff * 5;
             if (shiftPercent > 45) shiftPercent = 45;
             if (shiftPercent < -45) shiftPercent = -45;
 
-            document.getElementById('rope-system').style.transform = `translateX(${shiftPercent}%)`;
+            const rope = document.getElementById('rope-system');
+            rope.style.transform = `translateX(${shiftPercent}%)`;
+            if (Math.abs(diff) >= 3 || gameState.p1.score >= 8 || gameState.p2.score >= 8) {
+                rope.classList.add('high-tension');
+            } else {
+                rope.classList.remove('high-tension');
+            }
+        }
+
+        function drawStar(ctx, cx, cy, spikes, outerR, innerR) {
+            let rot = (Math.PI / 2) * 3;
+            const step = Math.PI / spikes;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - outerR);
+            for (let i = 0; i < spikes; i++) {
+                ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+                rot += step;
+                ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+                rot += step;
+            }
+            ctx.closePath();
+            ctx.fill();
         }
 
         function spawnParticles(player, type) {
             const isLeft = player === 1;
-            const x = isLeft ? window.innerWidth * 0.15 : window.innerWidth * 0.85;
-            const y = window.innerHeight * 0.5;
-            const color = isLeft ? '#3b82f6' : '#ef4444';
+            const x = isLeft ? window.innerWidth * 0.14 : window.innerWidth * 0.86;
+            const y = window.innerHeight * 0.42;
+            const palette = isLeft
+                ? ['#3b82f6', '#38bdf8', '#fde047', '#ffffff']
+                : ['#ef4444', '#fb923c', '#fde047', '#ffffff'];
 
-            for (let i = 0; i < 30; i++) {
+            for (let i = 0; i < 28; i++) {
                 particles.push({
                     x, y,
-                    vx: (Math.random() - 0.5) * (window.innerWidth / 30),
-                    vy: (Math.random() - 0.5) * (window.innerHeight / 30),
-                    size: Math.random() * 12 + 4,
-                    color: color,
+                    vx: (Math.random() - 0.5) * (window.innerWidth / 38),
+                    vy: (Math.random() - 0.7) * (window.innerHeight / 32),
+                    size: Math.random() * 8 + 5,
+                    color: palette[Math.floor(Math.random() * palette.length)],
                     life: 1.0,
+                    decay: 0.022,
+                    gravity: 0.35,
+                    rot: Math.random() * Math.PI * 2,
+                    vRot: (Math.random() - 0.5) * 0.25,
                     type: type
+                });
+            }
+        }
+
+        function spawnDust(player) {
+            const x = window.innerWidth * (player === 1 ? 0.42 : 0.58);
+            const y = window.innerHeight * 0.68;
+            for (let i = 0; i < 10; i++) {
+                particles.push({
+                    x, y,
+                    vx: (Math.random() - 0.5) * 7,
+                    vy: -Math.random() * 4 - 1,
+                    size: Math.random() * 9 + 6,
+                    color: 'rgba(255, 255, 255, 0.75)',
+                    life: 0.8,
+                    decay: 0.03,
+                    gravity: -0.05,
+                    rot: 0,
+                    vRot: 0,
+                    type: 'dust'
                 });
             }
         }
 
         function particleLoop() {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            particles.forEach((p, i) => {
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
                 p.x += p.vx;
                 p.y += p.vy;
-                p.vy += 0.5;
-                p.life -= 0.02;
-                ctx.globalAlpha = p.life;
-                ctx.fillStyle = p.color;
+                p.vy += p.gravity;
+                p.rot += p.vRot;
+                p.life -= p.decay;
 
-                ctx.beginPath();
-                if (p.type === 'star') {
-                    // Draw a simple square for stars to save performance
-                    ctx.rect(p.x, p.y, p.size, p.size);
-                } else {
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                if (p.life <= 0) {
+                    particles.splice(i, 1);
+                    continue;
                 }
-                ctx.fill();
 
-                if (p.life <= 0) particles.splice(i, 1);
-            });
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+                ctx.fillStyle = p.color;
+                ctx.translate(p.x, p.y);
+                ctx.rotate(p.rot);
+
+                if (p.type === 'star') {
+                    drawStar(ctx, 0, 0, 5, p.size, p.size * 0.45);
+                } else if (p.type === 'confetti') {
+                    ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size * 0.55);
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
             requestAnimationFrame(particleLoop);
         }
 
@@ -914,30 +1767,40 @@
             const modal = document.getElementById('win-screen');
             const txt = document.getElementById('win-text');
             const sub = document.getElementById('win-subtext');
+            const stats = document.getElementById('win-stats');
             modal.style.display = 'flex';
             
             if (winner === 1) {
                 txt.innerText = "BLUE WINS!";
-                txt.style.color = "#60a5fa"; // tailwind blue-400
-                sub.innerHTML = "<i class='fa-solid fa-user-astronaut text-blue-400 mr-2'></i> The Astronaut soars!";
+                txt.style.color = "#60a5fa";
+                sub.innerHTML = "<i class='fa-solid fa-user-astronaut text-blue-300 mr-2'></i> Space Hero takes the trophy!";
             } else {
                 txt.innerText = "RED WINS!";
-                txt.style.color = "#f87171"; // tailwind red-400
-                sub.innerHTML = "<i class='fa-solid fa-user-ninja text-red-400 mr-2'></i> The Ninja strikes!";
+                txt.style.color = "#f87171";
+                sub.innerHTML = "<i class='fa-solid fa-user-ninja text-red-300 mr-2'></i> Ninja Champ takes the trophy!";
             }
-            
-            for(let i=0; i<120; i++) {
-                particles.push({
-                    x: window.innerWidth / 2,
-                    y: window.innerHeight / 2,
-                    vx: (Math.random() - 0.5) * 60,
-                    vy: (Math.random() - 0.5) * 60,
-                    size: Math.random() * 20 + 5,
-                    color: `hsl(${Math.random()*360}, 100%, 50%)`,
-                    life: 2.5,
-                    type: 'confetti'
-                });
-            }
+            stats.innerText = `Final Score: Blue ${gameState.p1.score} − ${gameState.p2.score} Red • Best Streak: ${Math.max(gameState.p1.bestStreak, gameState.p2.bestStreak)}x`;
+
+            // Grand confetti burst from both sides + center
+            const origins = [0.2, 0.5, 0.8];
+            origins.forEach(ox => {
+                for (let i = 0; i < 55; i++) {
+                    particles.push({
+                        x: window.innerWidth * ox,
+                        y: window.innerHeight * 0.45,
+                        vx: (Math.random() - 0.5) * 24,
+                        vy: (Math.random() - 0.8) * 26,
+                        size: Math.random() * 14 + 8,
+                        color: `hsl(${Math.random() * 360}, 95%, 58%)`,
+                        life: 2.4,
+                        decay: 0.015,
+                        gravity: 0.35,
+                        rot: Math.random() * Math.PI * 2,
+                        vRot: (Math.random() - 0.5) * 0.3,
+                        type: 'confetti'
+                    });
+                }
+            });
         }
 
         window.addEventListener('resize', resize);
