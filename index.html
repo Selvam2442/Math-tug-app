@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Math Tug-of-War | By Maria Antony Selvam S</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;600;700&display=swap');
 
@@ -550,67 +551,41 @@
         }
         .about-links {
             display: flex;
-            flex-wrap: wrap;
+            flex-direction: column;
             gap: 10px;
-            margin-bottom: 16px;
+            margin-bottom: 6px;
         }
         .about-link-btn {
-            flex: 1;
-            min-width: 150px;
-            display: inline-flex;
+            display: flex;
             align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px 14px;
+            gap: 12px;
+            padding: 12px 16px;
             border-radius: 14px;
             text-decoration: none;
             font-weight: 700;
-            font-size: 0.88rem;
-            border: 2px solid #bfdbfe;
-            background: #eff6ff;
-            color: #1d4ed8;
-            transition: transform 0.14s;
+            font-size: 0.94rem;
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            color: #1e293b;
+            transition: transform 0.14s, box-shadow 0.14s;
         }
+        .about-link-btn i { font-size: 1.25rem; width: 24px; text-align: center; }
         .about-link-btn.insta {
             border-color: #fbcfe8;
             background: #fdf2f8;
             color: #be185d;
         }
-        .about-link-btn:hover { transform: translateY(-2px); }
-
-        .upi-box {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            background: #fff7ed;
-            border: 2px solid #fed7aa;
-            border-radius: 14px;
-            padding: 10px 12px;
+        .about-link-btn.github {
+            border-color: #cbd5e1;
+            background: #f1f5f9;
+            color: #0f172a;
         }
-        .upi-text {
-            color: #9a3412;
-            font-weight: 700;
-            font-size: 0.82rem;
-            word-break: break-all;
-            user-select: all;
+        .about-link-btn.linkedin {
+            border-color: #bfdbfe;
+            background: #eff6ff;
+            color: #0a66c2;
         }
-        .btn-copy-upi {
-            background: linear-gradient(180deg, #fb923c, #ea580c);
-            color: #ffffff;
-            border: none;
-            border-bottom: 4px solid #9a3412;
-            border-radius: 10px;
-            padding: 8px 14px;
-            font-family: 'Bungee', sans-serif;
-            font-size: 0.78rem;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-        .btn-copy-upi.copied {
-            background: linear-gradient(180deg, #4ade80, #16a34a);
-            border-bottom-color: #166534;
-        }
+        .about-link-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08); }
 
         /* Pause Card */
         .pause-card {
@@ -1230,7 +1205,7 @@
     <!-- Watermark -->
     <div class="watermark">
         <div class="watermark-text">MARIA ANTONY SELVAM S</div>
-        <div class="watermark-subtext">@alan_editxz</div>
+        <div class="watermark-subtext"><i class="fa-brands fa-instagram"></i> @alan_editxz</div>
     </div>
 
     <!-- Rotate Device Notice -->
@@ -1245,9 +1220,9 @@
     <!-- How To Play Modal -->
     <div id="howto-modal" class="overlay-screen">
         <div class="modal-pop modal-card">
-            <button onclick="closeHowTo()" class="modal-close-btn" aria-label="Close">✕</button>
+            <button onclick="closeHowTo()" class="modal-close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
             <h2 class="modal-title" style="color: #0284c7;">
-                <span>🎮</span> HOW TO PLAY
+                <i class="fa-solid fa-gamepad"></i> HOW TO PLAY
             </h2>
             <div class="howto-grid">
                 <div class="howto-step">
@@ -1258,12 +1233,12 @@
                 <div class="howto-step">
                     <span class="howto-badge">2</span>
                     <h4>Solve Fast</h4>
-                    <p>Type your answer on your keypad and tap the green ✔ button.</p>
+                    <p>Type your answer on your keypad and tap the green <i class="fa-solid fa-check" style="color: #16a34a;"></i> button.</p>
                 </div>
                 <div class="howto-step">
                     <span class="howto-badge">3</span>
                     <h4>Pull the Rope</h4>
-                    <p>Every right answer pulls the rope & builds your streak!</p>
+                    <p>Every right answer pulls the rope &amp; builds your streak!</p>
                 </div>
                 <div class="howto-step">
                     <span class="howto-badge">4</span>
@@ -1271,33 +1246,33 @@
                     <p>Beat your friend to 10 points to win the golden trophy!</p>
                 </div>
             </div>
-            <button onclick="closeHowTo()" class="btn-3d btn-blue" style="width: 100%;">GOT IT!</button>
+            <button onclick="closeHowTo()" class="btn-3d btn-blue" style="width: 100%;"><i class="fa-solid fa-thumbs-up"></i> GOT IT!</button>
         </div>
     </div>
 
     <!-- About Me Modal -->
     <div id="about-modal" class="overlay-screen">
         <div class="modal-pop modal-card purple-border">
-            <button onclick="closeAbout()" class="modal-close-btn" aria-label="Close">✕</button>
+            <button onclick="closeAbout()" class="modal-close-btn" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
             <h2 class="modal-title" style="color: #6d28d9;">
-                <span>👨‍💻</span> ABOUT CREATOR
+                <i class="fa-solid fa-laptop-code"></i> ABOUT CREATOR
             </h2>
             <p class="about-bio">
                 Hi! I’m <b>Maria Antony Selvam S</b>, a 1st-year BCA student at Kamaraj College. I love building fun, interactive projects using HTML, CSS, JavaScript, Python, and SQL.
             </p>
             <div class="about-links">
-                <a href="https://selvam2442.github.io/Personal-details/" target="_blank" class="about-link-btn">
-                    🌐 Visit My Website
+                <a href="https://instagram.com/alan_editxz" target="_blank" rel="noopener noreferrer" class="about-link-btn insta">
+                    <i class="fa-brands fa-instagram"></i>
+                    <span>Instagram (@alan_editxz)</span>
                 </a>
-                <a href="https://instagram.com/alan_editxz" target="_blank" class="about-link-btn insta">
-                    📸 @alan_editxz
+                <a href="https://github.com/Selvam2442" target="_blank" rel="noopener noreferrer" class="about-link-btn github">
+                    <i class="fa-brands fa-github"></i>
+                    <span>GitHub (Selvam2442)</span>
                 </a>
-            </div>
-            <h3 class="font-bungee" style="font-size: 0.95rem; color: #ea580c; margin: 0 0 6px 0;">☕ SUPPORT ME</h3>
-            <p style="font-size: 0.82rem; color: #64748b; margin: 0 0 8px 0; font-weight: 600;">If you enjoy this game, consider supporting my journey!</p>
-            <div class="upi-box">
-                <span id="upi-id" class="upi-text">selvam.m.s.k2442@okhdfcbank</span>
-                <button onclick="copyUPI(this)" class="btn-copy-upi">COPY</button>
+                <a href="https://www.linkedin.com/in/mariaantonyselvams/" target="_blank" rel="noopener noreferrer" class="about-link-btn linkedin">
+                    <i class="fa-brands fa-linkedin"></i>
+                    <span>LinkedIn (Maria Antony Selvam S)</span>
+                </a>
             </div>
         </div>
     </div>
@@ -1345,9 +1320,9 @@
                 <span class="title-tug">TUG-OF-WAR</span>
             </h1>
             <div class="title-sub-pill">
-                <span>🏆 First to 10 Wins!</span>
+                <span><i class="fa-solid fa-trophy" style="color: #facc15;"></i> First to 10 Wins!</span>
                 <span>•</span>
-                <span>⚔️ 2-Player Battle</span>
+                <span><i class="fa-solid fa-users" style="color: #bae6fd;"></i> 2-Player Battle</span>
             </div>
         </div>
 
@@ -1373,7 +1348,7 @@
 
         <!-- Mode Selector Card -->
         <div class="start-card">
-            <div class="card-heading">✨ CHOOSE YOUR CHALLENGE</div>
+            <div class="card-heading"><i class="fa-solid fa-wand-magic-sparkles" style="color: #f59e0b;"></i> CHOOSE YOUR CHALLENGE</div>
             <div class="mode-grid" id="mode-pills">
                 <button type="button" class="mode-pill active" data-mode="add" onclick="selectMode('add', this)">
                     <span class="mode-icon">+</span>
@@ -1423,14 +1398,14 @@
         <!-- Rearranged Home Action Buttons -->
         <div class="home-actions">
             <button type="button" onclick="openHowTo()" class="btn-home-side">
-                <span>❓</span> HOW TO PLAY
+                <i class="fa-solid fa-circle-question"></i> HOW TO PLAY
             </button>
             <button type="button" onclick="startGame()" class="btn-start-hero">
                 <span>START GAME</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <i class="fa-solid fa-play"></i>
             </button>
             <button type="button" onclick="openAbout()" class="btn-home-side about">
-                <span>👨‍💻</span> ABOUT ME
+                <i class="fa-solid fa-user-astronaut"></i> ABOUT ME
             </button>
         </div>
     </div>
@@ -1460,23 +1435,25 @@
 
             <div class="pause-audio-row">
                 <button type="button" id="pause-sfx-pill" onclick="toggleSFX()" class="pause-audio-pill on">
-                    <span id="pause-sfx-text">🔊 Sound: ON</span>
+                    <i id="pause-sfx-icon" class="fa-solid fa-volume-high"></i>
+                    <span id="pause-sfx-text">Sound: ON</span>
                 </button>
                 <button type="button" id="pause-bgm-pill" onclick="toggleBGM()" class="pause-audio-pill">
-                    <span id="pause-bgm-text">🎵 Music: OFF</span>
+                    <i class="fa-solid fa-music"></i>
+                    <span id="pause-bgm-text">Music: OFF</span>
                 </button>
             </div>
 
             <div class="pause-btn-stack">
                 <button onclick="resumeGame()" class="btn-3d btn-blue" style="width: 100%;">
-                    ▶ RESUME
+                    <i class="fa-solid fa-play"></i> RESUME
                 </button>
                 <div class="pause-btn-row">
                     <button onclick="resetGame(); resumeGame();" class="btn-3d btn-green" style="flex: 1;">
-                        ↻ RESTART
+                        <i class="fa-solid fa-rotate-right"></i> RESTART
                     </button>
                     <button onclick="stopGame()" class="btn-3d btn-red" style="flex: 1;">
-                        🏠 MENU
+                        <i class="fa-solid fa-house"></i> MENU
                     </button>
                 </div>
             </div>
@@ -1499,8 +1476,8 @@
             <div id="win-subtext">Amazing Job!</div>
             <div id="win-stats"></div>
             <div class="pause-btn-row" style="justify-content: center;">
-                <button onclick="resetGame();" class="btn-3d btn-green">↻ PLAY AGAIN</button>
-                <button onclick="stopGame();" class="btn-3d btn-slate">🏠 MENU</button>
+                <button onclick="resetGame();" class="btn-3d btn-green"><i class="fa-solid fa-rotate-right"></i> PLAY AGAIN</button>
+                <button onclick="stopGame();" class="btn-3d btn-slate"><i class="fa-solid fa-house"></i> MENU</button>
             </div>
         </div>
     </div>
@@ -1518,7 +1495,7 @@
                         <span class="team-name p1-text">
                             <span class="team-dot dot-blue"></span>
                             BLUE
-                            <span id="p1-streak" class="streak-badge">🔥 <span>0</span>x</span>
+                            <span id="p1-streak" class="streak-badge"><i class="fa-solid fa-fire"></i> <span>0</span>x</span>
                         </span>
                         <span id="p1-score-text" class="score-pill score-blue">0/10</span>
                     </div>
@@ -1543,9 +1520,9 @@
                 <button onpointerdown="addInput(1, '7', this)">7</button>
                 <button onpointerdown="addInput(1, '8', this)">8</button>
                 <button onpointerdown="addInput(1, '9', this)">9</button>
-                <button onpointerdown="clearInput(1, true)" class="btn-c" aria-label="Clear">⌫</button>
+                <button onpointerdown="clearInput(1, true)" class="btn-c" aria-label="Clear"><i class="fa-solid fa-delete-left"></i></button>
                 <button onpointerdown="addInput(1, '0', this)">0</button>
-                <button onpointerdown="submitAns(1)" class="btn-ok" aria-label="Submit">✔</button>
+                <button onpointerdown="submitAns(1)" class="btn-ok" aria-label="Submit"><i class="fa-solid fa-check"></i></button>
             </div>
         </div>
 
@@ -1644,7 +1621,7 @@
                     <div class="player-title">
                         <span id="p2-score-text" class="score-pill score-red">0/10</span>
                         <span class="team-name p2-text">
-                            <span id="p2-streak" class="streak-badge">🔥 <span>0</span>x</span>
+                            <span id="p2-streak" class="streak-badge"><i class="fa-solid fa-fire"></i> <span>0</span>x</span>
                             RED
                             <span class="team-dot dot-red"></span>
                         </span>
@@ -1670,9 +1647,9 @@
                 <button onpointerdown="addInput(2, '7', this)">7</button>
                 <button onpointerdown="addInput(2, '8', this)">8</button>
                 <button onpointerdown="addInput(2, '9', this)">9</button>
-                <button onpointerdown="clearInput(2, true)" class="btn-c" aria-label="Clear">⌫</button>
+                <button onpointerdown="clearInput(2, true)" class="btn-c" aria-label="Clear"><i class="fa-solid fa-delete-left"></i></button>
                 <button onpointerdown="addInput(2, '0', this)">0</button>
-                <button onpointerdown="submitAns(2)" class="btn-ok" aria-label="Submit">✔</button>
+                <button onpointerdown="submitAns(2)" class="btn-ok" aria-label="Submit"><i class="fa-solid fa-check"></i></button>
             </div>
         </div>
     </div>
@@ -1738,19 +1715,6 @@
                 pauseGameExplicit();
             }
             openHowTo();
-        }
-
-        function copyUPI(btn) {
-            navigator.clipboard.writeText("selvam.m.s.k2442@okhdfcbank").then(() => {
-                playCorrect(1);
-                const originalText = btn.innerText;
-                btn.innerText = "✔ COPIED!";
-                btn.classList.add('copied');
-                setTimeout(() => {
-                    btn.innerText = originalText;
-                    btn.classList.remove('copied');
-                }, 2000);
-            }).catch(err => console.error('Failed to copy: ', err));
         }
 
         function updateSettingsUI() {
@@ -1837,14 +1801,16 @@
             if (homeBgmBtn) homeBgmBtn.classList.toggle('active-pill', bgmEnabled);
 
             const pauseSfxPill = document.getElementById('pause-sfx-pill');
+            const pauseSfxIcon = document.getElementById('pause-sfx-icon');
             const pauseSfxText = document.getElementById('pause-sfx-text');
             if (pauseSfxPill) pauseSfxPill.classList.toggle('on', sfxEnabled);
-            if (pauseSfxText) pauseSfxText.innerText = sfxEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+            if (pauseSfxIcon) pauseSfxIcon.className = sfxEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
+            if (pauseSfxText) pauseSfxText.innerText = sfxEnabled ? 'Sound: ON' : 'Sound: OFF';
 
             const pauseBgmPill = document.getElementById('pause-bgm-pill');
             const pauseBgmText = document.getElementById('pause-bgm-text');
             if (pauseBgmPill) pauseBgmPill.classList.toggle('on', bgmEnabled);
-            if (pauseBgmText) pauseBgmText.innerText = bgmEnabled ? '🎵 Music: ON' : '🎵 Music: OFF';
+            if (pauseBgmText) pauseBgmText.innerText = bgmEnabled ? 'Music: ON' : 'Music: OFF';
         }
 
         function toggleSFX() {
@@ -2321,12 +2287,12 @@
             if (winner === 1) {
                 txt.innerText = "BLUE WINS!";
                 txt.style.color = "#60a5fa";
-                sub.innerText = "🚀 Space Hero takes the trophy!";
+                sub.innerHTML = "<i class='fa-solid fa-user-astronaut' style='color:#93c5fd; margin-right:6px;'></i> Space Hero takes the trophy!";
                 if (avatar) avatar.innerHTML = document.getElementById('char-p1').innerHTML;
             } else {
                 txt.innerText = "RED WINS!";
                 txt.style.color = "#f87171";
-                sub.innerText = "🥷 Ninja Champ takes the trophy!";
+                sub.innerHTML = "<i class='fa-solid fa-user-ninja' style='color:#fca5a5; margin-right:6px;'></i> Ninja Champ takes the trophy!";
                 if (avatar) avatar.innerHTML = document.getElementById('char-p2').innerHTML;
             }
             stats.innerText = `Final Score: Blue ${gameState.p1.score} − ${gameState.p2.score} Red • Best Streak: ${Math.max(gameState.p1.bestStreak, gameState.p2.bestStreak)}x`;
