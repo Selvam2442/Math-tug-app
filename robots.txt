@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://selvam2442.github.io/Math-tug-app/sitemap.xml
