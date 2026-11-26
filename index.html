@@ -4,10 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Math Tug-of-War | By Maria Antony Selvam S</title>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Bungee&family=Fredoka:wght@500;600;700&display=swap');
 
@@ -16,104 +12,99 @@
             --p1-light: #60a5fa;
             --p2-color: #dc2626;
             --p2-light: #f87171;
-            --nav-height: clamp(46px, 8vh, 60px);
         }
 
-        * {
+        *, *::before, *::after {
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
 
-        body {
-            font-family: 'Fredoka', sans-serif;
+        html, body {
             margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
             overflow: hidden;
-            background: #38bdf8;
+            font-family: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+            background: #0ea5e9;
             touch-action: none;
             user-select: none;
             -webkit-user-select: none;
-            height: 100vh;
-            width: 100vw;
             cursor: default;
         }
 
         img, div, svg { -webkit-user-drag: none; user-drag: none; }
-
-        .font-bungee { font-family: 'Bungee', cursive; }
-        .font-fredoka { font-family: 'Fredoka', sans-serif; }
+        .font-bungee { font-family: 'Bungee', 'Arial Black', Impact, sans-serif; }
+        .hidden { display: none !important; }
 
         /* Landscape Enforcement */
         #rotate-notice {
             display: none;
             position: fixed;
             inset: 0;
-            background: linear-gradient(135deg, #1e3a8a, #0f172a);
-            color: white;
+            background: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+            color: #ffffff;
             z-index: 10000;
             flex-direction: column;
             justify-content: center;
             align-items: center;
             text-align: center;
-            padding: 20px;
+            padding: 24px;
+        }
+        .rotate-icon {
+            width: 72px;
+            height: 72px;
+            color: #facc15;
+            margin-bottom: 18px;
+            animation: rotateHint 1.8s ease-in-out infinite;
+        }
+        @keyframes rotateHint {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(-90deg); }
+        }
+        #rotate-notice h1 {
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            font-size: 1.75rem;
+            margin: 0 0 8px 0;
+            color: #ffffff;
+        }
+        #rotate-notice p {
+            margin: 0;
+            color: #bae6fd;
+            font-size: 1rem;
+            font-weight: 600;
         }
         @media (orientation: portrait) { #rotate-notice { display: flex; } }
-
-        /* Top Navigation Bar */
-        #top-navbar {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: var(--nav-height);
-            background: linear-gradient(180deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.88));
-            backdrop-filter: blur(12px);
-            z-index: 8000;
-            border-bottom: 3px solid rgba(255, 255, 255, 0.15);
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 clamp(0.6rem, 2vw, 1.5rem);
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-        }
-
-        .nav-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            padding: clamp(5px, 1vh, 8px) clamp(10px, 1.4vw, 15px);
-            border-radius: 12px;
-            font-size: clamp(0.75rem, 1.4vw, 1rem);
-            font-weight: 700;
-            font-family: 'Fredoka', sans-serif;
-            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s;
-            border-bottom-width: 4px;
-            cursor: pointer;
-        }
-        .nav-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
-        .nav-btn:active { transform: translateY(3px); border-bottom-width: 1px; }
 
         /* Watermark */
         .watermark {
             position: fixed;
-            bottom: 1.2vh;
+            bottom: 1vh;
             left: 50%;
             transform: translateX(-50%);
-            opacity: 0.35;
+            opacity: 0.4;
             pointer-events: none;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             z-index: 7000;
-            color: white;
-            text-shadow: 0 2px 4px rgba(0,0,0,0.85);
+            color: #ffffff;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.85);
             text-align: center;
         }
-        .watermark-text { font-family: 'Bungee', cursive; font-size: clamp(0.75rem, 1.7vh, 1.05rem); white-space: nowrap; }
-        .watermark-subtext { font-size: clamp(0.6rem, 1.2vh, 0.8rem); letter-spacing: 1px; font-weight: 600; }
+        .watermark-text {
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            font-size: clamp(0.7rem, 1.5vh, 0.95rem);
+            white-space: nowrap;
+        }
+        .watermark-subtext {
+            font-size: clamp(0.58rem, 1.15vh, 0.78rem);
+            letter-spacing: 0.8px;
+            font-weight: 600;
+        }
 
-        /* Overlays */
+        /* Overlay Screens */
         .overlay-screen {
             position: fixed;
             inset: 0;
@@ -122,20 +113,20 @@
             flex-direction: column;
             justify-content: center;
             align-items: center;
-            color: white;
+            color: #ffffff;
             text-align: center;
-            padding: clamp(10px, 2vh, 24px);
+            padding: clamp(8px, 1.8vh, 20px);
         }
 
-        /* Start Screen */
+        /* Start / Home Screen */
         #start-screen {
-            background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 48%, #4ade80 48.5%, #16a34a 100%);
+            background: linear-gradient(180deg, #0284c7 0%, #38bdf8 46%, #4ade80 46.5%, #16a34a 100%);
             overflow: hidden;
         }
 
         .start-sun {
             position: absolute;
-            top: -8vh;
+            top: -10vh;
             left: 50%;
             transform: translateX(-50%);
             width: 55vh;
@@ -147,21 +138,6 @@
         @keyframes pulse-sun {
             0%, 100% { transform: translateX(-50%) scale(1); opacity: 0.8; }
             50% { transform: translateX(-50%) scale(1.12); opacity: 1; }
-        }
-
-        .floating-symbol {
-            position: absolute;
-            font-family: 'Bungee', cursive;
-            color: rgba(255, 255, 255, 0.22);
-            pointer-events: none;
-            animation: float-sym linear infinite;
-            text-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        @keyframes float-sym {
-            0% { transform: translateY(15vh) rotate(0deg); opacity: 0; }
-            15% { opacity: 0.28; }
-            85% { opacity: 0.28; }
-            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
         }
 
         .cloud {
@@ -185,35 +161,135 @@
             100% { transform: translateX(125vw); }
         }
 
-        .title-badge {
+        .floating-symbol {
+            position: absolute;
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            color: rgba(255, 255, 255, 0.24);
+            pointer-events: none;
+            animation: float-sym linear infinite;
+        }
+        @keyframes float-sym {
+            0% { transform: translateY(15vh) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.28; }
+            85% { opacity: 0.28; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Home Top Corner Controls */
+        .home-top-left {
+            position: absolute;
+            top: clamp(10px, 2vh, 18px);
+            left: clamp(12px, 2vw, 22px);
+            display: flex;
+            gap: 8px;
+            z-index: 20;
+        }
+        .home-top-right {
+            position: absolute;
+            top: clamp(10px, 2vh, 18px);
+            right: clamp(12px, 2vw, 22px);
+            display: flex;
+            gap: 8px;
+            z-index: 20;
+        }
+
+        .circle-icon-btn {
+            width: clamp(38px, 6vh, 46px);
+            height: clamp(38px, 6vh, 46px);
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.24);
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s;
+        }
+        .circle-icon-btn:hover { transform: scale(1.1); background: rgba(255, 255, 255, 0.36); }
+        .circle-icon-btn:active { transform: scale(0.94); }
+        .circle-icon-btn.active-pill { background: #a855f7; border-color: #f3e8ff; }
+
+        /* Visual Title */
+        .title-wrap {
             position: relative;
-            z-index: 2;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
             animation: bounce-gentle 3s ease-in-out infinite;
+            margin-bottom: clamp(6px, 1.4vh, 12px);
         }
         @keyframes bounce-gentle {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
+            50% { transform: translateY(-5px); }
+        }
+        .hero-title {
+            margin: 0;
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            font-size: clamp(1.45rem, 4.5vw, 3rem);
+            line-height: 1.05;
+            letter-spacing: 1px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .title-math {
+            color: #ffffff;
+            text-shadow: 0 4px 0 #1d4ed8, 0 8px 18px rgba(0, 0, 0, 0.3);
+        }
+        .title-tug {
+            color: #fde047;
+            text-shadow: 0 4px 0 #b45309, 0 8px 18px rgba(0, 0, 0, 0.3);
+        }
+        .title-sub-pill {
+            margin-top: 4px;
+            background: rgba(15, 23, 42, 0.35);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            color: #fef08a;
+            padding: 2px 14px;
+            border-radius: 999px;
+            font-size: clamp(0.68rem, 1.5vh, 0.88rem);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         /* Start Card */
         .start-card {
             position: relative;
-            z-index: 2;
-            background: rgba(255, 255, 255, 0.94);
+            z-index: 5;
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
             color: #1e293b;
             border: 4px solid #ffffff;
-            border-radius: 26px;
-            padding: clamp(12px, 2.2vh, 22px) clamp(16px, 3vw, 28px);
+            border-radius: 24px;
+            padding: clamp(10px, 2vh, 18px) clamp(14px, 2.5vw, 24px);
             width: min(92vw, 560px);
-            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28), 0 6px 0 rgba(203, 213, 225, 0.9);
-            margin-top: clamp(6px, 1.5vh, 14px);
+            box-shadow: 0 16px 35px rgba(15, 23, 42, 0.25), 0 6px 0 #cbd5e1;
+        }
+
+        .card-heading {
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            font-size: clamp(0.7rem, 1.5vh, 0.85rem);
+            color: #0284c7;
+            letter-spacing: 0.8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            margin-bottom: clamp(6px, 1vh, 10px);
         }
 
         .mode-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: clamp(6px, 1.2vh, 10px);
-            margin-top: 6px;
+            gap: clamp(6px, 1.1vh, 10px);
         }
 
         .mode-pill {
@@ -228,94 +304,498 @@
             border-bottom: 4px solid #cbd5e1;
             background: #f8fafc;
             color: #334155;
+            font-family: 'Fredoka', sans-serif;
             font-weight: 700;
             font-size: clamp(0.72rem, 1.5vh, 0.9rem);
             cursor: pointer;
-            transition: all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transition: all 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
         .mode-pill:hover { transform: translateY(-2px); background: #eff6ff; border-color: #93c5fd; }
         .mode-pill:active { transform: translateY(2px); border-bottom-width: 2px; }
         .mode-pill.active {
-            background: linear-gradient(180deg, #3b82f6, #2563eb);
-            color: white;
+            background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+            color: #ffffff;
             border-color: #1d4ed8;
             border-bottom-color: #1e40af;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+            box-shadow: 0 5px 12px rgba(37, 99, 235, 0.35);
             transform: scale(1.03);
         }
         .mode-pill .mode-icon {
-            font-family: 'Bungee', cursive;
+            font-family: 'Bungee', 'Arial Black', sans-serif;
             font-size: clamp(0.95rem, 2vh, 1.25rem);
             line-height: 1.1;
         }
 
+        .diff-section {
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 2px dashed #e2e8f0;
+        }
+        .diff-title {
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            font-size: 0.68rem;
+            color: #64748b;
+            margin-bottom: 5px;
+        }
         .diff-row {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
             justify-content: center;
-            margin-top: 6px;
         }
         .diff-pill {
-            padding: clamp(4px, 0.9vh, 7px) 12px;
+            padding: clamp(4px, 0.8vh, 6px) 12px;
             border-radius: 999px;
             background: #f1f5f9;
             border: 2px solid #cbd5e1;
             border-bottom: 3px solid #94a3b8;
             color: #475569;
+            font-family: 'Fredoka', sans-serif;
             font-weight: 700;
-            font-size: clamp(0.72rem, 1.4vh, 0.85rem);
+            font-size: clamp(0.7rem, 1.4vh, 0.85rem);
             cursor: pointer;
-            transition: all 0.15s;
+            transition: all 0.14s;
         }
         .diff-pill.active {
-            background: linear-gradient(180deg, #f59e0b, #d97706);
-            color: white;
+            background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+            color: #ffffff;
             border-color: #b45309;
             border-bottom-color: #92400e;
         }
 
-        .btn-start-hero {
+        /* Home Action Buttons Row */
+        .home-actions {
             position: relative;
-            z-index: 2;
-            margin-top: clamp(10px, 2vh, 18px);
-            background: linear-gradient(180deg, #fde047 0%, #facc15 55%, #eab308 100%);
-            color: #713f12;
-            font-family: 'Bungee', cursive;
-            font-size: clamp(1.05rem, 2.5vh, 1.5rem);
-            padding: clamp(10px, 1.8vh, 15px) clamp(26px, 5vw, 44px);
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(8px, 1.8vw, 16px);
+            margin-top: clamp(10px, 2vh, 16px);
+            flex-wrap: wrap;
+        }
+
+        .btn-home-side {
+            background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+            color: #0369a1;
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            font-size: clamp(0.72rem, 1.6vh, 0.92rem);
+            padding: clamp(8px, 1.4vh, 12px) clamp(14px, 2.2vw, 20px);
             border-radius: 999px;
-            border: 3px solid #fef08a;
-            border-bottom: 7px solid #ca8a04;
-            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+            border: 3px solid #ffffff;
+            border-bottom: 5px solid #0284c7;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
             cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 12px;
-            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.15s;
+            gap: 7px;
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
-        .btn-start-hero:hover { transform: scale(1.06) translateY(-2px); filter: brightness(1.05); }
-        .btn-start-hero:active { transform: translateY(4px) scale(0.98); border-bottom-width: 3px; }
+        .btn-home-side.about {
+            background: linear-gradient(180deg, #ffffff 0%, #f3e8ff 100%);
+            color: #6d28d9;
+            border-bottom-color: #7c3aed;
+        }
+        .btn-home-side:hover { transform: translateY(-2px) scale(1.04); }
+        .btn-home-side:active { transform: translateY(3px); border-bottom-width: 2px; }
+
+        .btn-start-hero {
+            background: linear-gradient(180deg, #fde047 0%, #facc15 55%, #eab308 100%);
+            color: #713f12;
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            font-size: clamp(1rem, 2.4vh, 1.45rem);
+            padding: clamp(10px, 1.8vh, 15px) clamp(24px, 4.5vw, 40px);
+            border-radius: 999px;
+            border: 3px solid #fef9c3;
+            border-bottom: 7px solid #ca8a04;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-start-hero:hover { transform: scale(1.06) translateY(-2px); }
+        .btn-start-hero:active { transform: translateY(4px) scale(0.97); border-bottom-width: 3px; }
+
+        /* Floating In-Game Controls (Clean, No Navbar) */
+        .game-hud-controls {
+            display: none;
+            position: fixed;
+            top: clamp(8px, 1.5vh, 14px);
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 8000;
+            gap: 10px;
+            align-items: center;
+        }
+        .hud-btn {
+            width: clamp(38px, 6vh, 46px);
+            height: clamp(38px, 6vh, 46px);
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            border-bottom: 5px solid #0284c7;
+            background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 100%);
+            color: #0369a1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .hud-btn.pause-hud {
+            background: linear-gradient(180deg, #fef08a 0%, #facc15 100%);
+            border-bottom-color: #ca8a04;
+            color: #713f12;
+        }
+        .hud-btn:hover { transform: scale(1.08); }
+        .hud-btn:active { transform: translateY(3px) scale(0.95); border-bottom-width: 2px; }
 
         /* Modals */
         #pause-screen { display: none; background: rgba(15, 23, 42, 0.82); z-index: 9500; backdrop-filter: blur(10px); }
         #win-screen { display: none; background: rgba(15, 23, 42, 0.88); z-index: 9999; backdrop-filter: blur(12px); }
-        #info-modal { display: none; background: rgba(15, 23, 42, 0.82); z-index: 10000; backdrop-filter: blur(8px); }
+        #howto-modal, #about-modal { display: none; background: rgba(15, 23, 42, 0.82); z-index: 10000; backdrop-filter: blur(8px); }
 
-        .modal-pop { animation: modalPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .modal-pop { animation: modalPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1); }
         @keyframes modalPop {
             0% { transform: scale(0.75); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
         }
 
-        /* Main Game Grid */
+        .modal-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+            color: #1e293b;
+            border-radius: 28px;
+            width: min(92vw, 520px);
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: clamp(18px, 3vh, 28px);
+            position: relative;
+            text-align: left;
+            border: 4px solid #38bdf8;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), 0 8px 0 #0284c7;
+        }
+        .modal-card.purple-border {
+            border-color: #a78bfa;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), 0 8px 0 #6d28d9;
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #fee2e2;
+            color: #dc2626;
+            border: 2px solid #fecaca;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+        .modal-close-btn:hover { transform: scale(1.1); background: #ef4444; color: #ffffff; }
+
+        .modal-title {
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            font-size: clamp(1.1rem, 2.5vh, 1.45rem);
+            margin: 0 0 14px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .howto-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .howto-step {
+            background: #f0f9ff;
+            border: 2px solid #bae6fd;
+            border-radius: 16px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .howto-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #0284c7;
+            color: #ffffff;
+            font-family: 'Bungee', sans-serif;
+            font-size: 0.78rem;
+            margin-bottom: 2px;
+        }
+        .howto-step h4 { margin: 0; font-size: 0.92rem; color: #0369a1; }
+        .howto-step p { margin: 0; font-size: 0.8rem; color: #475569; font-weight: 600; line-height: 1.35; }
+
+        .about-bio {
+            font-size: 0.92rem;
+            color: #475569;
+            font-weight: 600;
+            line-height: 1.5;
+            margin: 0 0 14px 0;
+        }
+        .about-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .about-link-btn {
+            flex: 1;
+            min-width: 150px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.88rem;
+            border: 2px solid #bfdbfe;
+            background: #eff6ff;
+            color: #1d4ed8;
+            transition: transform 0.14s;
+        }
+        .about-link-btn.insta {
+            border-color: #fbcfe8;
+            background: #fdf2f8;
+            color: #be185d;
+        }
+        .about-link-btn:hover { transform: translateY(-2px); }
+
+        .upi-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #fff7ed;
+            border: 2px solid #fed7aa;
+            border-radius: 14px;
+            padding: 10px 12px;
+        }
+        .upi-text {
+            color: #9a3412;
+            font-weight: 700;
+            font-size: 0.82rem;
+            word-break: break-all;
+            user-select: all;
+        }
+        .btn-copy-upi {
+            background: linear-gradient(180deg, #fb923c, #ea580c);
+            color: #ffffff;
+            border: none;
+            border-bottom: 4px solid #9a3412;
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-family: 'Bungee', sans-serif;
+            font-size: 0.78rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-copy-upi.copied {
+            background: linear-gradient(180deg, #4ade80, #16a34a);
+            border-bottom-color: #166534;
+        }
+
+        /* Pause Card */
+        .pause-card {
+            background: linear-gradient(180deg, #ffffff 0%, #f0f9ff 100%);
+            color: #1e293b;
+            border: 5px solid #38bdf8;
+            border-radius: 30px;
+            padding: clamp(18px, 3vh, 28px) clamp(18px, 3.5vw, 32px);
+            width: min(92vw, 420px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), 0 8px 0 #0284c7;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .pause-badge-icon {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #fde047, #f59e0b);
+            color: #78350f;
+            border: 4px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.22);
+            margin-top: -48px;
+            margin-bottom: 8px;
+        }
+        .pause-title {
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            font-size: clamp(1.4rem, 3.5vh, 1.9rem);
+            color: #0369a1;
+            margin: 0 0 4px 0;
+        }
+        .pause-mode-tag {
+            font-family: 'Bungee', sans-serif;
+            font-size: 0.72rem;
+            color: #b45309;
+            background: #fef3c7;
+            border: 2px solid #fcd34d;
+            padding: 2px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+        }
+        .pause-scoreboard {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            background: #e2e8f0;
+            border: 2px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+        }
+        .score-col { display: flex; flex-direction: column; align-items: center; }
+        .score-col .team-lbl { font-family: 'Bungee', sans-serif; font-size: 0.72rem; }
+        .score-col .team-num { font-family: 'Bungee', sans-serif; font-size: 1.7rem; line-height: 1.1; }
+        .pause-audio-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+        .pause-audio-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-family: 'Fredoka', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border: 2px solid #cbd5e1;
+            border-bottom: 4px solid #94a3b8;
+            background: #f8fafc;
+            color: #334155;
+            cursor: pointer;
+            transition: all 0.14s;
+        }
+        .pause-audio-pill.on {
+            background: #dcfce7;
+            border-color: #22c55e;
+            border-bottom-color: #15803d;
+            color: #166534;
+        }
+        .pause-audio-pill:active { transform: translateY(2px); border-bottom-width: 2px; }
+
+        .pause-btn-stack {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .pause-btn-row {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+        .btn-3d {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 16px;
+            border: none;
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            font-size: clamp(0.85rem, 2vh, 1.05rem);
+            color: #ffffff;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.18);
+            transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .btn-3d:hover { transform: translateY(-2px); filter: brightness(1.05); }
+        .btn-3d:active { transform: translateY(3px); }
+        .btn-blue { background: linear-gradient(180deg, #60a5fa, #2563eb); border-bottom: 5px solid #1e40af; }
+        .btn-green { background: linear-gradient(180deg, #4ade80, #16a34a); border-bottom: 5px solid #166534; }
+        .btn-red { background: linear-gradient(180deg, #fb7185, #e11d48); border-bottom: 5px solid #9f1239; }
+        .btn-slate { background: linear-gradient(180deg, #64748b, #334155); border-bottom: 5px solid #0f172a; }
+
+        /* Win Card */
+        .win-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.72);
+            border: 4px solid rgba(250, 204, 21, 0.7);
+            border-radius: 32px;
+            padding: clamp(20px, 4vh, 34px) clamp(24px, 5vw, 48px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+            max-width: 92vw;
+        }
+        .win-sunburst {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            background: repeating-conic-gradient(from 0deg, rgba(250, 204, 21, 0.2) 0deg 15deg, transparent 15deg 30deg);
+            border-radius: 50%;
+            animation: spinSlow 14s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+        @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+        .win-visuals {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 10px;
+        }
+        .win-avatar-box { width: 84px; height: 84px; animation: bounce-gentle 1.2s ease-in-out infinite; }
+        .win-trophy-box { width: 84px; height: 84px; color: #facc15; filter: drop-shadow(0 0 24px rgba(250, 204, 21, 0.8)); animation: bounce-gentle 1.2s ease-in-out infinite 0.15s; }
+        #win-text {
+            font-family: 'Bungee', 'Arial Black', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            margin: 0 0 8px 0;
+            text-shadow: 0 5px 0 rgba(0,0,0,0.4);
+        }
+        #win-subtext {
+            font-size: clamp(1rem, 2.2vh, 1.35rem);
+            font-weight: 700;
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.14);
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            padding: 6px 20px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        #win-stats {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #bae6fd;
+            margin-bottom: 20px;
+        }
+
+        /* Main Game Grid (Full 100vh — No Top Navbar!) */
         .game-container {
             display: grid;
             grid-template-columns: 28.5% 43% 28.5%;
             height: 100vh;
-            width: 100%;
+            width: 100vw;
             position: relative;
-            padding-top: var(--nav-height);
         }
 
         /* Player Zones */
@@ -323,7 +803,7 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            padding: clamp(6px, 1.4vh, 14px) clamp(8px, 1.3vw, 18px);
+            padding: clamp(8px, 1.8vh, 16px) clamp(8px, 1.3vw, 18px);
             z-index: 50;
             position: relative;
             height: 100%;
@@ -331,36 +811,52 @@
         }
 
         .player-1 {
-            background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 45%, #dbeafe 100%);
+            background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 45%, #bfdbfe 100%);
             border-right: 6px solid #2563eb;
             box-shadow: 6px 0 25px rgba(37, 99, 235, 0.25);
         }
         .player-2 {
-            background: linear-gradient(180deg, #fee2e2 0%, #fef2f2 45%, #fee2e2 100%);
+            background: linear-gradient(180deg, #fee2e2 0%, #fef2f2 45%, #fecaca 100%);
             border-left: 6px solid #dc2626;
             box-shadow: -6px 0 25px rgba(220, 38, 38, 0.25);
         }
 
-        .top-section { display: flex; flex-direction: column; gap: clamp(5px, 1vh, 12px); }
+        .top-section { display: flex; flex-direction: column; gap: clamp(6px, 1.2vh, 12px); }
         .header-area { flex: 0 0 auto; }
 
         .player-title {
-            font-size: clamp(0.75rem, 1.5vw, 1.1rem);
-            margin-bottom: clamp(4px, 0.7vh, 8px);
+            font-size: clamp(0.8rem, 1.6vw, 1.15rem);
+            margin-bottom: clamp(4px, 0.8vh, 8px);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-family: 'Bungee', cursive;
+            font-family: 'Bungee', 'Arial Black', sans-serif;
             gap: 4px;
         }
+        .team-name { display: flex; align-items: center; gap: 6px; }
+        .p1-text { color: #1d4ed8; }
+        .p2-text { color: #b91c1c; }
+        .team-dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+        .dot-blue { background: #2563eb; }
+        .dot-red { background: #dc2626; }
+
+        .score-pill {
+            font-family: 'Bungee', sans-serif;
+            font-size: clamp(0.72rem, 1.3vw, 0.9rem);
+            padding: 2px 10px;
+            border-radius: 999px;
+            border: 2px solid;
+        }
+        .score-blue { background: #bfdbfe; color: #1e3a8a; border-color: #60a5fa; }
+        .score-red { background: #fecaca; color: #7f1d1d; border-color: #f87171; }
 
         .streak-badge {
             display: inline-flex;
             align-items: center;
             gap: 3px;
             background: linear-gradient(135deg, #f97316, #eab308);
-            color: white;
-            font-family: 'Bungee', cursive;
+            color: #ffffff;
+            font-family: 'Bungee', sans-serif;
             font-size: clamp(0.6rem, 1.1vw, 0.78rem);
             padding: 2px 8px;
             border-radius: 999px;
@@ -372,14 +868,16 @@
         .streak-badge.visible { opacity: 1; transform: scale(1); }
 
         .progress-bar {
-            height: clamp(10px, 1.8vh, 16px);
-            background: rgba(255, 255, 255, 0.85);
+            height: clamp(11px, 2vh, 17px);
+            background: rgba(255, 255, 255, 0.9);
             border-radius: 999px;
             overflow: hidden;
-            border: 2px solid white;
+            border: 2px solid #ffffff;
             box-shadow: inset 0 2px 5px rgba(0,0,0,0.15), 0 2px 4px rgba(0,0,0,0.08);
             position: relative;
+            display: flex;
         }
+        .progress-bar.align-right { justify-content: flex-end; }
         .progress-fill {
             height: 100%;
             border-radius: 999px;
@@ -387,6 +885,8 @@
             position: relative;
             overflow: hidden;
         }
+        .fill-blue { background: linear-gradient(90deg, #3b82f6, #22d3ee); }
+        .fill-red { background: linear-gradient(270deg, #ef4444, #fb923c); }
         .progress-fill::after {
             content: '';
             position: absolute;
@@ -401,22 +901,21 @@
 
         /* Question & Answer Card */
         .question-card {
-            background: white;
-            border-radius: 18px;
-            padding: clamp(6px, 1.2vh, 12px) clamp(8px, 1.2vw, 14px);
-            box-shadow: 0 6px 0 rgba(148, 163, 184, 0.35), 0 10px 20px rgba(15, 23, 42, 0.08);
+            background: #ffffff;
+            border-radius: 20px;
+            padding: clamp(8px, 1.5vh, 14px) clamp(10px, 1.4vw, 16px);
             border: 3px solid #ffffff;
             text-align: center;
         }
-        .player-1 .question-card { border-color: #bfdbfe; box-shadow: 0 5px 0 #93c5fd; }
-        .player-2 .question-card { border-color: #fecaca; box-shadow: 0 5px 0 #fca5a5; }
+        .player-1 .question-card { border-color: #93c5fd; box-shadow: 0 5px 0 #60a5fa, 0 10px 20px rgba(37, 99, 235, 0.12); }
+        .player-2 .question-card { border-color: #fca5a5; box-shadow: 0 5px 0 #f87171, 0 10px 20px rgba(220, 38, 38, 0.12); }
 
         .q-text {
             font-family: 'Fredoka', sans-serif;
             font-weight: 700;
-            font-size: clamp(1.2rem, 3.1vw, 2.1rem);
-            color: #1e293b;
-            margin-bottom: clamp(4px, 0.8vh, 8px);
+            font-size: clamp(1.3rem, 3.2vw, 2.2rem);
+            color: #0f172a;
+            margin-bottom: clamp(5px, 1vh, 10px);
             letter-spacing: 0.5px;
             line-height: 1.1;
         }
@@ -427,43 +926,33 @@
         }
 
         .answer-box {
-            font-family: 'Bungee', cursive;
+            font-family: 'Bungee', 'Arial Black', sans-serif;
             background: #f8fafc;
             border: 3px dashed #94a3b8;
-            border-radius: 12px;
-            height: clamp(32px, 6vh, 54px);
+            border-radius: 14px;
+            height: clamp(34px, 6.5vh, 56px);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(1.3rem, 3.4vw, 2.2rem);
+            font-size: clamp(1.35rem, 3.5vw, 2.25rem);
             color: #0f172a;
             box-shadow: inset 0 3px 6px rgba(0,0,0,0.06);
             letter-spacing: 2px;
             transition: background-color 0.2s, border-color 0.2s, color 0.2s;
         }
-        .answer-box.correct-flash {
-            background: #dcfce7;
-            border-color: #22c55e;
-            border-style: solid;
-            color: #15803d;
-        }
-        .answer-box.wrong-flash {
-            background: #fee2e2;
-            border-color: #ef4444;
-            border-style: solid;
-            color: #b91c1c;
-        }
+        .answer-box.correct-flash { background: #dcfce7; border-color: #22c55e; border-style: solid; color: #15803d; }
+        .answer-box.wrong-flash { background: #fee2e2; border-color: #ef4444; border-style: solid; color: #b91c1c; }
 
         /* Kid-Friendly Tactile Keypad */
         .keypad {
             flex: 0 0 auto;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: clamp(5px, 1vh, 9px) clamp(5px, 0.9vw, 10px);
+            gap: clamp(5px, 1.1vh, 10px) clamp(6px, 1vw, 10px);
             width: 100%;
-            max-width: 250px;
+            max-width: 260px;
             align-self: center;
-            margin-bottom: clamp(2px, 1vh, 10px);
+            margin-bottom: clamp(2px, 1vh, 8px);
         }
 
         .keypad button {
@@ -472,19 +961,18 @@
             border-radius: 14px;
             font-family: 'Fredoka', sans-serif;
             font-weight: 700;
-            font-size: clamp(1.05rem, 2.3vw, 1.55rem);
+            font-size: clamp(1.1rem, 2.4vw, 1.6rem);
             color: #1e293b;
             cursor: pointer;
             box-shadow: 0 4px 0 #94a3b8, 0 6px 10px rgba(15, 23, 42, 0.08);
-            transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.1s;
+            transition: transform 0.08s ease, box-shadow 0.08s ease;
             display: flex;
             align-items: center;
             justify-content: center;
             width: 100%;
-            height: clamp(32px, 6.4vh, 52px);
+            height: clamp(34px, 7vh, 56px);
             padding: 0;
         }
-        .keypad button:hover { filter: brightness(1.03); }
         .keypad button:active, .keypad button.pressed {
             transform: translateY(4px) scale(0.96);
             box-shadow: 0 0 0 #94a3b8;
@@ -503,7 +991,7 @@
 
         .keypad .btn-ok {
             background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
-            color: white;
+            color: #ffffff;
             border-color: #16a34a;
             box-shadow: 0 4px 0 #15803d;
         }
@@ -511,7 +999,7 @@
 
         .keypad .btn-c {
             background: linear-gradient(180deg, #fb7185 0%, #ef4444 100%);
-            color: white;
+            color: #ffffff;
             border-color: #dc2626;
             box-shadow: 0 4px 0 #b91c1c;
         }
@@ -520,31 +1008,51 @@
         /* Center Tug-of-War Arena */
         .tug-zone {
             position: relative;
-            background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 38%, #4ade80 39%, #22c55e 68%, #15803d 100%);
+            background: linear-gradient(180deg, #0284c7 0%, #38bdf8 20%, #bae6fd 39%, #4ade80 39.5%, #22c55e 66%, #16a34a 100%);
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 10;
         }
-
-        /* Distant hills & stadium details */
+        .field-stripes {
+            position: absolute;
+            top: 39.5%;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0px, rgba(255, 255, 255, 0.07) 36px, transparent 36px, transparent 72px);
+            pointer-events: none;
+            z-index: 2;
+        }
+        .arena-bunting {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 26px;
+            z-index: 12;
+            pointer-events: none;
+        }
         .arena-hills {
             position: absolute;
-            top: 28%;
+            top: 29%;
             left: -10%;
             width: 120%;
-            height: 22%;
-            background: #86efac;
+            height: 20%;
+            background: linear-gradient(180deg, #86efac, #4ade80);
             border-radius: 50% 50% 0 0;
-            opacity: 0.55;
+            opacity: 0.75;
             pointer-events: none;
+            z-index: 1;
         }
         .arena-cloud {
             position: absolute;
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.9);
             border-radius: 999px;
             pointer-events: none;
+            z-index: 1;
+            box-shadow: 0 4px 10px rgba(14, 165, 233, 0.18);
             animation: drift-arena-cloud 22s linear infinite;
         }
         .arena-cloud::before, .arena-cloud::after {
@@ -556,83 +1064,86 @@
             0% { transform: translateX(-30vw); }
             100% { transform: translateX(65vw); }
         }
-
-        /* Mud / Sand Pit in Center */
         .mud-pit {
             position: absolute;
             bottom: 0;
-            width: 34%;
+            width: 36%;
             height: 36%;
-            background: radial-gradient(ellipse at center, #92400e 0%, #78350f 70%, #451a03 100%);
-            border-radius: 50% 50% 0 0 / 25% 25% 0 0;
-            border-top: 4px solid #b45309;
-            box-shadow: inset 0 8px 18px rgba(0,0,0,0.45);
+            background: radial-gradient(ellipse at center, #a16207 0%, #78350f 65%, #451a03 100%);
+            border-radius: 50% 50% 0 0 / 28% 28% 0 0;
+            border-top: 5px solid #d97706;
+            box-shadow: inset 0 10px 22px rgba(0,0,0,0.48), 0 -4px 12px rgba(0,0,0,0.18);
             z-index: 5;
         }
-
-        /* Center Line & Pit Marks */
         .center-line {
             position: absolute;
             top: 40%;
             bottom: 0;
             left: 50%;
-            width: 4px;
+            width: 5px;
             transform: translateX(-50%);
-            background: repeating-linear-gradient(180deg, rgba(255,255,255,0.7) 0 10px, transparent 10px 20px);
+            background: repeating-linear-gradient(180deg, rgba(255,255,255,0.85) 0 10px, transparent 10px 20px);
             z-index: 6;
         }
         .pit-mark {
             position: absolute;
-            top: 39%;
+            top: 39.5%;
             bottom: 0;
-            width: 6px;
+            width: 8px;
             z-index: 15;
-            border-left: 5px dashed rgba(255, 255, 255, 0.85);
+            border-left: 5px dashed rgba(255, 255, 255, 0.9);
         }
-        .pit-left { left: 12px; box-shadow: 0 0 15px rgba(59, 130, 246, 0.8); }
-        .pit-right { right: 12px; box-shadow: 0 0 15px rgba(239, 68, 68, 0.8); }
+        .pit-left { left: 10px; background: linear-gradient(90deg, rgba(59, 130, 246, 0.35), transparent); box-shadow: 0 0 18px rgba(59, 130, 246, 0.75); }
+        .pit-right { right: 10px; background: linear-gradient(-90deg, rgba(239, 68, 68, 0.35), transparent); box-shadow: 0 0 18px rgba(239, 68, 68, 0.75); }
 
-        /* Rope & Characters */
+        /* Braided SVG Rope & Characters */
         .rope-system {
             position: absolute;
             width: 220%;
-            height: clamp(12px, 2.2vh, 18px);
-            background: repeating-linear-gradient(45deg, #f59e0b, #f59e0b 12px, #b45309 12px, #b45309 24px);
-            box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+            height: clamp(22px, 3.8vh, 32px);
             display: flex;
             align-items: center;
             justify-content: center;
             transition: transform 0.48s cubic-bezier(0.34, 1.56, 0.64, 1);
             z-index: 30;
             margin-top: 12vh;
-            border-top: 2px solid #fde68a;
-            border-bottom: 3px solid #78350f;
-            border-radius: 99px;
+            filter: drop-shadow(0 6px 8px rgba(0,0,0,0.42));
         }
-
+        .rope-svg { width: 100%; height: 100%; overflow: visible; }
         .rope-system.high-tension {
             animation: rope-vibrate 0.14s infinite;
+            filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.75)) drop-shadow(0 6px 8px rgba(0,0,0,0.42));
         }
         @keyframes rope-vibrate {
             0%, 100% { margin-top: 12vh; }
-            50% { margin-top: calc(12vh - 2px); }
+            50% { margin-top: calc(12vh - 2.5px); }
         }
-
+        .rope-center-knot {
+            position: absolute;
+            width: clamp(22px, 3.2vw, 30px);
+            height: clamp(24px, 3.6vh, 34px);
+            background: radial-gradient(circle at 35% 35%, #fef08a, #d97706 70%, #78350f);
+            border: 3px solid #451a03;
+            border-radius: 10px;
+            z-index: 35;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.4);
+        }
         .flag {
-            width: clamp(22px, 2.8vw, 32px);
-            height: clamp(38px, 5.5vh, 56px);
-            background: linear-gradient(135deg, #facc15, #ef4444);
-            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 28% 50%);
+            width: clamp(26px, 3.2vw, 36px);
+            height: clamp(42px, 6vh, 60px);
+            background: linear-gradient(135deg, #fde047 0%, #f97316 45%, #ef4444 100%);
+            clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 30% 50%);
             transform: rotate(90deg);
             position: absolute;
-            top: -24px;
-            border-left: 4px solid rgba(0,0,0,0.25);
-            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
-            animation: wave-flag 0.8s ease-in-out infinite alternate;
+            top: clamp(-38px, -5vh, -28px);
+            border-left: 4px solid #fef08a;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.38));
+            animation: wave-flag 0.75s ease-in-out infinite alternate;
+            z-index: 34;
         }
         @keyframes wave-flag {
-            0% { transform: rotate(86deg) scaleY(1); }
-            100% { transform: rotate(94deg) scaleY(1.06); }
+            0% { transform: rotate(85deg) scaleY(1); }
+            100% { transform: rotate(95deg) scaleY(1.08); }
         }
 
         .character-wrap {
@@ -644,16 +1155,8 @@
             pointer-events: none;
             filter: drop-shadow(0 6px 8px rgba(0,0,0,0.35));
         }
-
-        .char-p1-wrap {
-            left: 38.5%;
-            animation: pull-p1 1.2s infinite ease-in-out;
-        }
-        .char-p2-wrap {
-            right: 38.5%;
-            animation: pull-p2 1.2s infinite ease-in-out;
-        }
-
+        .char-p1-wrap { left: 38.5%; animation: pull-p1 1.2s infinite ease-in-out; }
+        .char-p2-wrap { right: 38.5%; animation: pull-p2 1.2s infinite ease-in-out; }
         @keyframes pull-p1 {
             0%, 100% { transform: rotate(-4deg) translateY(0); }
             50% { transform: rotate(-16deg) translateY(-3px); }
@@ -662,23 +1165,18 @@
             0%, 100% { transform: rotate(4deg) translateY(0); }
             50% { transform: rotate(16deg) translateY(-3px); }
         }
-
-        .char-cheer {
-            animation: charCheer 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-        }
+        .char-cheer { animation: charCheer 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) !important; }
         @keyframes charCheer {
             0% { transform: translateY(0) scale(1); }
             50% { transform: translateY(-22px) scale(1.18); }
             100% { transform: translateY(0) scale(1); }
         }
-
         .jerk { animation: jerk 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
         @keyframes jerk {
             0% { margin-top: 12vh; }
             45% { margin-top: 10vh; }
             100% { margin-top: 12vh; }
         }
-
         .shake { animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both; }
         @keyframes shake {
             10%, 90% { transform: translate3d(-3px, 0, 0); }
@@ -686,7 +1184,6 @@
             30%, 50%, 70% { transform: translate3d(-7px, 0, 0); }
             40%, 60% { transform: translate3d(7px, 0, 0); }
         }
-
         .pop { animation: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
         @keyframes pop {
             0% { transform: scale(1); }
@@ -694,10 +1191,9 @@
             100% { transform: scale(1); }
         }
 
-        /* Floating Comic Callout */
         .callout-popup {
             position: absolute;
-            font-family: 'Bungee', cursive;
+            font-family: 'Bungee', 'Arial Black', sans-serif;
             font-size: clamp(1rem, 2.5vw, 1.8rem);
             color: #fde047;
             text-shadow: 0 3px 0 #b45309, 0 5px 12px rgba(0,0,0,0.45);
@@ -712,115 +1208,101 @@
             100% { transform: translate(-50%, -65px) scale(0.95) rotate(0deg); opacity: 0; }
         }
 
-        /* Sunburst behind Win Trophy */
-        .win-sunburst {
-            position: absolute;
-            width: 340px;
-            height: 340px;
-            background: repeating-conic-gradient(from 0deg, rgba(250, 204, 21, 0.22) 0deg 15deg, transparent 15deg 30deg);
-            border-radius: 50%;
-            animation: spinSlow 14s linear infinite;
-            pointer-events: none;
-            z-index: -1;
-        }
-        @keyframes spinSlow { 100% { transform: rotate(360deg); } }
-
         canvas#particles { position: absolute; inset: 0; pointer-events: none; z-index: 100; }
     </style>
 </head>
 <body oncontextmenu="return false" onload="updateSettingsUI()">
 
-    <!-- Top Navigation Bar -->
-    <nav id="top-navbar">
-        <div class="text-white font-black tracking-wider flex items-center gap-2 md:gap-3 text-base md:text-xl drop-shadow-md font-bungee">
-            <span class="bg-yellow-400 text-yellow-900 w-8 h-8 rounded-xl flex items-center justify-center shadow border-b-2 border-yellow-600">
-                <i class="fa-solid fa-calculator text-base"></i>
-            </span>
-            <span class="hidden sm:inline">MATH TUG</span>
-            <span id="nav-mode-badge" class="hidden md:inline-block text-xs font-fredoka font-bold bg-white/15 text-yellow-300 px-3 py-1 rounded-full border border-white/20">ADDITION</span>
-        </div>
-        <div class="flex gap-1.5 md:gap-3">
-            <button id="bgm-toggle-btn" onclick="toggleBGM()" class="nav-btn bg-white/10 text-purple-300 hover:bg-purple-500 hover:text-white border-white/20 hover:border-purple-700" title="Toggle Music">
-                <i id="bgm-icon" class="fa-solid fa-music"></i> <span class="hidden xl:inline">MUSIC</span>
-            </button>
-            <button id="sfx-toggle-btn" onclick="toggleSFX()" class="nav-btn bg-white/10 text-cyan-300 hover:bg-cyan-500 hover:text-slate-900 border-white/20 hover:border-cyan-700" title="Toggle Sound Effects">
-                <i id="sfx-icon" class="fa-solid fa-volume-high"></i> <span class="hidden xl:inline">SOUND</span>
-            </button>
-            <button onclick="openInfoAndPause()" class="nav-btn bg-white/10 text-white hover:bg-blue-500 border-white/20 hover:border-blue-700">
-                <i class="fa-solid fa-circle-info"></i> <span class="hidden lg:inline">INFO</span>
-            </button>
-            <button onclick="pauseGameExplicit()" class="nav-btn bg-white/10 text-yellow-400 hover:bg-yellow-400 hover:text-slate-900 border-white/20 hover:border-yellow-600">
-                <i class="fa-solid fa-pause"></i> <span class="hidden lg:inline">PAUSE</span>
-            </button>
-            <button onclick="resetGame()" class="nav-btn bg-white/10 text-green-400 hover:bg-green-500 hover:text-slate-900 border-white/20 hover:border-green-700">
-                <i class="fa-solid fa-rotate-right"></i> <span class="hidden lg:inline">RESTART</span>
-            </button>
-            <button onclick="stopGame()" class="nav-btn bg-white/10 text-red-400 hover:bg-red-500 hover:text-white border-white/20 hover:border-red-700">
-                <i class="fa-solid fa-power-off"></i> <span class="hidden lg:inline">QUIT</span>
-            </button>
-        </div>
-    </nav>
+    <!-- Clean Floating In-Game Controls (Only Pause & Info 'i' Button) -->
+    <div id="game-hud" class="game-hud-controls">
+        <button onclick="openHowToAndPause()" class="hud-btn" title="How to Play" aria-label="Info">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+        </button>
+        <button onclick="pauseGameExplicit()" class="hud-btn pause-hud" title="Pause Game" aria-label="Pause">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/>
+            </svg>
+        </button>
+    </div>
 
     <!-- Watermark -->
     <div class="watermark">
         <div class="watermark-text">MARIA ANTONY SELVAM S</div>
-        <div class="watermark-subtext"><i class="fa-brands fa-instagram mr-1"></i>@alan_editxz</div>
+        <div class="watermark-subtext">@alan_editxz</div>
     </div>
 
     <!-- Rotate Device Notice -->
     <div id="rotate-notice">
-        <i class="fa-solid fa-mobile-screen-button text-6xl text-yellow-400 mb-6 animate-bounce" style="transform: rotate(-90deg);"></i>
-        <h1 class="text-3xl font-black text-white font-bungee">PLEASE ROTATE DEVICE</h1>
-        <p class="text-sky-200 mt-2 font-semibold">Turn sideways to play Tug-of-War together!</p>
+        <svg class="rotate-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/>
+        </svg>
+        <h1>PLEASE ROTATE DEVICE</h1>
+        <p>Turn sideways to play Tug-of-War together!</p>
     </div>
 
-    <!-- Info Modal -->
-    <div id="info-modal" class="overlay-screen">
-        <div class="modal-pop bg-white text-gray-800 rounded-3xl w-[92%] max-w-lg max-h-[88vh] overflow-y-auto p-6 md:p-8 relative text-left shadow-2xl border-4 border-sky-200">
-            <button onclick="closeInfo()" class="absolute top-5 right-5 text-gray-400 hover:text-red-500 text-2xl transition transform hover:scale-110 active:scale-95 cursor-pointer">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-
-            <h2 class="text-xl md:text-2xl font-black mb-4 text-blue-600 border-b-2 border-gray-100 pb-2 flex items-center gap-2 font-bungee">
-                <i class="fa-solid fa-gamepad"></i> HOW TO PLAY
+    <!-- How To Play Modal -->
+    <div id="howto-modal" class="overlay-screen">
+        <div class="modal-pop modal-card">
+            <button onclick="closeHowTo()" class="modal-close-btn" aria-label="Close">✕</button>
+            <h2 class="modal-title" style="color: #0284c7;">
+                <span>🎮</span> HOW TO PLAY
             </h2>
-            <ul class="pl-1 mb-6 text-sm md:text-base font-semibold text-gray-600 space-y-2">
-                <li><i class="fa-solid fa-star text-yellow-400 mr-2"></i>Pick your favorite Math Mode & difficulty.</li>
-                <li><i class="fa-solid fa-star text-yellow-400 mr-2"></i>Tap <b>START GAME</b> to enter the arena!</li>
-                <li><i class="fa-solid fa-star text-yellow-400 mr-2"></i>Solve math problems faster than your friend!</li>
-                <li><i class="fa-solid fa-star text-yellow-400 mr-2"></i>Type your answer and tap <span class="inline-block bg-green-500 text-white px-2 py-0.5 rounded text-xs"><i class="fa-solid fa-check"></i></span>.</li>
-                <li><i class="fa-solid fa-star text-yellow-400 mr-2"></i>Every right answer pulls the rope! First to 10 wins!</li>
-            </ul>
+            <div class="howto-grid">
+                <div class="howto-step">
+                    <span class="howto-badge">1</span>
+                    <h4>Pick a Mode</h4>
+                    <p>Choose Addition, Subtract, Multiply, Divide, or Mixed!</p>
+                </div>
+                <div class="howto-step">
+                    <span class="howto-badge">2</span>
+                    <h4>Solve Fast</h4>
+                    <p>Type your answer on your keypad and tap the green ✔ button.</p>
+                </div>
+                <div class="howto-step">
+                    <span class="howto-badge">3</span>
+                    <h4>Pull the Rope</h4>
+                    <p>Every right answer pulls the rope & builds your streak!</p>
+                </div>
+                <div class="howto-step">
+                    <span class="howto-badge">4</span>
+                    <h4>First to 10 Wins!</h4>
+                    <p>Beat your friend to 10 points to win the golden trophy!</p>
+                </div>
+            </div>
+            <button onclick="closeHowTo()" class="btn-3d btn-blue" style="width: 100%;">GOT IT!</button>
+        </div>
+    </div>
 
-            <h2 class="text-xl md:text-2xl font-black mb-3 text-green-600 border-b-2 border-gray-100 pb-2 flex items-center gap-2 font-bungee">
-                <i class="fa-solid fa-laptop-code"></i> ABOUT CREATOR
+    <!-- About Me Modal -->
+    <div id="about-modal" class="overlay-screen">
+        <div class="modal-pop modal-card purple-border">
+            <button onclick="closeAbout()" class="modal-close-btn" aria-label="Close">✕</button>
+            <h2 class="modal-title" style="color: #6d28d9;">
+                <span>👨‍💻</span> ABOUT CREATOR
             </h2>
-            <p class="text-sm md:text-base font-medium mb-4 text-gray-600 leading-relaxed">
-                Hi, I’m <b>Maria Antony Selvam S</b>, a 1st-year BCA student at Kamaraj College. I’m passionate about web development and enjoy building creative projects using HTML, CSS, JavaScript, Python, and SQL.
+            <p class="about-bio">
+                Hi! I’m <b>Maria Antony Selvam S</b>, a 1st-year BCA student at Kamaraj College. I love building fun, interactive projects using HTML, CSS, JavaScript, Python, and SQL.
             </p>
-            <div class="flex flex-col gap-2.5 mb-6 text-sm font-bold bg-sky-50 p-4 rounded-2xl border-2 border-sky-100">
-                <a href="https://selvam2442.github.io/Personal-details/" target="_blank" class="text-blue-600 hover:text-blue-800 flex items-center gap-3 transition">
-                    <i class="fa-solid fa-globe text-lg w-5"></i> Visit My Website
+            <div class="about-links">
+                <a href="https://selvam2442.github.io/Personal-details/" target="_blank" class="about-link-btn">
+                    🌐 Visit My Website
                 </a>
-                <a href="https://instagram.com/alan_editxz" target="_blank" class="text-pink-600 hover:text-pink-800 flex items-center gap-3 transition">
-                    <i class="fa-brands fa-instagram text-lg w-5"></i> @alan_editxz
+                <a href="https://instagram.com/alan_editxz" target="_blank" class="about-link-btn insta">
+                    📸 @alan_editxz
                 </a>
             </div>
-
-            <h2 class="text-xl md:text-2xl font-black mb-3 text-orange-500 border-b-2 border-gray-100 pb-2 flex items-center gap-2 font-bungee">
-                <i class="fa-solid fa-mug-hot"></i> SUPPORT ME
-            </h2>
-            <p class="text-sm font-medium mb-3 text-gray-600">If you enjoy my work, consider supporting my journey!</p>
-            <div class="flex items-center justify-between bg-orange-50 border-2 border-orange-200 rounded-xl p-3 shadow-inner">
-                <span id="upi-id" class="text-orange-800 font-bold text-xs md:text-sm select-all break-all pr-2">selvam.m.s.k2442@okhdfcbank</span>
-                <button onclick="copyUPI(this)" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-black shadow-md transition transform active:scale-95 text-sm whitespace-nowrap border-b-4 border-orange-700 active:border-b-0 active:translate-y-1 cursor-pointer">
-                    COPY
-                </button>
+            <h3 class="font-bungee" style="font-size: 0.95rem; color: #ea580c; margin: 0 0 6px 0;">☕ SUPPORT ME</h3>
+            <p style="font-size: 0.82rem; color: #64748b; margin: 0 0 8px 0; font-weight: 600;">If you enjoy this game, consider supporting my journey!</p>
+            <div class="upi-box">
+                <span id="upi-id" class="upi-text">selvam.m.s.k2442@okhdfcbank</span>
+                <button onclick="copyUPI(this)" class="btn-copy-upi">COPY</button>
             </div>
         </div>
     </div>
 
-    <!-- Start Screen -->
+    <!-- Home / Start Screen -->
     <div id="start-screen" class="overlay-screen">
         <div class="start-sun"></div>
         <div class="cloud" style="width: 110px; height: 34px; top: 10%; animation-duration: 28s; animation-delay: -5s;"></div>
@@ -833,23 +1315,43 @@
         <div class="floating-symbol" style="left: 90%; font-size: 2.8rem; animation-duration: 15s; animation-delay: -2s;">=</div>
         <div class="floating-symbol" style="left: 65%; font-size: 2.4rem; animation-duration: 13s; animation-delay: -8s;">−</div>
 
-        <!-- Top Right Controls on Start Screen -->
-        <div class="absolute top-4 right-4 flex gap-2 z-10">
-            <button onclick="toggleSFX()" class="text-white hover:scale-110 active:scale-95 bg-white/20 w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md border-2 border-white/40 shadow-lg cursor-pointer" title="Toggle Sound">
-                <i id="start-sfx-icon" class="fa-solid fa-volume-high text-lg"></i>
+        <!-- Home Top-Left Audio Controls -->
+        <div class="home-top-left">
+            <button onclick="toggleSFX()" class="circle-icon-btn" title="Toggle Sound" aria-label="Toggle Sound">
+                <svg id="start-sfx-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
             </button>
-            <button onclick="openInfo()" class="text-white hover:scale-110 active:scale-95 bg-white/20 w-11 h-11 rounded-full flex items-center justify-center backdrop-blur-md border-2 border-white/40 shadow-lg cursor-pointer" title="How to Play & Info">
-                <i class="fa-solid fa-circle-info text-lg"></i>
+            <button id="home-bgm-btn" onclick="toggleBGM()" class="circle-icon-btn" title="Toggle Music" aria-label="Toggle Music">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+                </svg>
             </button>
         </div>
 
-        <div class="title-badge">
-            <h1 class="text-2xl sm:text-4xl md:text-5xl text-white text-center leading-tight font-bungee" style="text-shadow: 0 5px 0 #1e3a8a, 0 10px 20px rgba(0,0,0,0.3);">
-                ABACUS MATH <span class="text-yellow-300" style="text-shadow: 0 5px 0 #b45309;">TUG-OF-WAR</span>
+        <!-- Home Top-Right 'i' Info Button -->
+        <div class="home-top-right">
+            <button onclick="openHowTo()" class="circle-icon-btn" title="Info & How to Play" aria-label="Info">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Visual Cartoon Title -->
+        <div class="title-wrap">
+            <h1 class="hero-title">
+                <span class="title-math">MATH</span>
+                <span class="title-tug">TUG-OF-WAR</span>
             </h1>
+            <div class="title-sub-pill">
+                <span>🏆 First to 10 Wins!</span>
+                <span>•</span>
+                <span>⚔️ 2-Player Battle</span>
+            </div>
         </div>
 
-        <!-- Hidden selects kept in sync for clean compatibility -->
+        <!-- Hidden selects synced for compatibility -->
         <select id="game-mode" class="hidden" onchange="updateSettingsUI()">
             <option value="add">Addition</option>
             <option value="sub">Subtraction</option>
@@ -869,10 +1371,9 @@
             <option value="mixed">Mixed (1 & 2 Digits)</option>
         </select>
 
+        <!-- Mode Selector Card -->
         <div class="start-card">
-            <div class="text-xs font-bungee text-sky-600 tracking-wider uppercase flex items-center justify-center gap-1.5">
-                <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Choose Your Challenge
-            </div>
+            <div class="card-heading">✨ CHOOSE YOUR CHALLENGE</div>
             <div class="mode-grid" id="mode-pills">
                 <button type="button" class="mode-pill active" data-mode="add" onclick="selectMode('add', this)">
                     <span class="mode-icon">+</span>
@@ -900,8 +1401,8 @@
                 </button>
             </div>
 
-            <div id="sub-settings" style="display: none;" class="mt-2 pt-2 border-t border-slate-200">
-                <div class="text-[11px] font-bungee text-slate-500">Subtraction Level</div>
+            <div id="sub-settings" class="diff-section" style="display: none;">
+                <div class="diff-title">Subtraction Level</div>
                 <div class="diff-row" id="sub-diff-pills">
                     <button type="button" class="diff-pill active" data-val="1_2" onclick="selectDiff('sub-diff', '1_2', this)">1 & 2 Digits</button>
                     <button type="button" class="diff-pill" data-val="2" onclick="selectDiff('sub-diff', '2', this)">2 Digits</button>
@@ -909,8 +1410,8 @@
                 </div>
             </div>
 
-            <div id="mul-settings" style="display: none;" class="mt-2 pt-2 border-t border-slate-200">
-                <div class="text-[11px] font-bungee text-slate-500">Multiplication Level</div>
+            <div id="mul-settings" class="diff-section" style="display: none;">
+                <div class="diff-title">Multiplication Level</div>
                 <div class="diff-row" id="mul-diff-pills">
                     <button type="button" class="diff-pill active" data-val="1" onclick="selectDiff('mul-diff', '1', this)">1 Digit</button>
                     <button type="button" class="diff-pill" data-val="2" onclick="selectDiff('mul-diff', '2', this)">2 Digits</button>
@@ -919,58 +1420,87 @@
             </div>
         </div>
 
-        <button onclick="startGame()" class="btn-start-hero">
-            <span>START GAME</span>
-            <i class="fa-solid fa-play"></i>
-        </button>
-
-        <p class="relative z-10 mt-2 text-xs sm:text-sm font-bold text-white drop-shadow-md flex items-center gap-2">
-            <span><i class="fa-solid fa-trophy text-yellow-300 mr-1"></i>First to 10 Wins!</span>
-            <span>•</span>
-            <span><i class="fa-solid fa-users text-sky-100 mr-1"></i>2 Players</span>
-        </p>
+        <!-- Rearranged Home Action Buttons -->
+        <div class="home-actions">
+            <button type="button" onclick="openHowTo()" class="btn-home-side">
+                <span>❓</span> HOW TO PLAY
+            </button>
+            <button type="button" onclick="startGame()" class="btn-start-hero">
+                <span>START GAME</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+            <button type="button" onclick="openAbout()" class="btn-home-side about">
+                <span>👨‍💻</span> ABOUT ME
+            </button>
+        </div>
     </div>
 
     <!-- Pause Screen -->
     <div id="pause-screen" class="overlay-screen">
-        <div class="modal-pop flex flex-col items-center">
-            <div class="w-20 h-20 rounded-full bg-yellow-400 text-yellow-900 flex items-center justify-center text-4xl shadow-2xl border-4 border-yellow-200 mb-4">
-                <i class="fa-solid fa-pause"></i>
+        <div class="modal-pop pause-card">
+            <div class="pause-badge-icon">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="6" y="4" width="4.5" height="16" rx="1.5"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.5"/>
+                </svg>
             </div>
-            <h1 class="text-4xl md:text-5xl text-white mb-8 drop-shadow-lg tracking-widest font-bungee">PAUSED</h1>
-            
-            <div class="flex flex-col sm:flex-row gap-4 w-full max-w-md justify-center px-4">
-                <button onclick="resumeGame()" class="flex-1 bg-blue-500 hover:bg-blue-400 text-white text-lg py-3.5 px-6 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-blue-700 flex justify-center items-center gap-2 cursor-pointer">
-                    RESUME <i class="fa-solid fa-play"></i>
+            <h1 class="pause-title">GAME PAUSED</h1>
+            <div id="pause-mode-label" class="pause-mode-tag">ADDITION</div>
+
+            <div class="pause-scoreboard">
+                <div class="score-col">
+                    <span class="team-lbl p1-text">BLUE</span>
+                    <span id="pause-p1-score" class="team-num p1-text">0</span>
+                </div>
+                <div class="font-bungee" style="font-size: 0.85rem; color: #94a3b8;">VS</div>
+                <div class="score-col">
+                    <span class="team-lbl p2-text">RED</span>
+                    <span id="pause-p2-score" class="team-num p2-text">0</span>
+                </div>
+            </div>
+
+            <div class="pause-audio-row">
+                <button type="button" id="pause-sfx-pill" onclick="toggleSFX()" class="pause-audio-pill on">
+                    <span id="pause-sfx-text">🔊 Sound: ON</span>
                 </button>
-                <button onclick="resetGame(); resumeGame();" class="flex-1 bg-green-500 hover:bg-green-400 text-white text-lg py-3.5 px-6 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-green-700 flex justify-center items-center gap-2 cursor-pointer">
-                    RESTART <i class="fa-solid fa-rotate-right"></i>
+                <button type="button" id="pause-bgm-pill" onclick="toggleBGM()" class="pause-audio-pill">
+                    <span id="pause-bgm-text">🎵 Music: OFF</span>
                 </button>
-                <button onclick="stopGame()" class="flex-1 bg-red-500 hover:bg-red-400 text-white text-lg py-3.5 px-6 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-red-700 flex justify-center items-center gap-2 cursor-pointer">
-                    QUIT <i class="fa-solid fa-power-off"></i>
+            </div>
+
+            <div class="pause-btn-stack">
+                <button onclick="resumeGame()" class="btn-3d btn-blue" style="width: 100%;">
+                    ▶ RESUME
                 </button>
+                <div class="pause-btn-row">
+                    <button onclick="resetGame(); resumeGame();" class="btn-3d btn-green" style="flex: 1;">
+                        ↻ RESTART
+                    </button>
+                    <button onclick="stopGame()" class="btn-3d btn-red" style="flex: 1;">
+                        🏠 MENU
+                    </button>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Win Screen -->
     <div id="win-screen" class="overlay-screen">
-        <div class="modal-pop relative flex flex-col items-center">
+        <div class="modal-pop win-card">
             <div class="win-sunburst"></div>
-            <div class="text-7xl md:text-8xl text-yellow-400 mb-3 drop-shadow-[0_0_30px_rgba(250,204,21,0.7)] animate-bounce">
-                <i class="fa-solid fa-trophy"></i>
+            <div class="win-visuals">
+                <div id="win-avatar" class="win-avatar-box"></div>
+                <div class="win-trophy-box">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="100%" height="100%">
+                        <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94A5.01 5.01 0 0 0 11 15.9V19H7v2h10v-2h-4v-3.1a5.01 5.01 0 0 0 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                    </svg>
+                </div>
             </div>
-            <h1 id="win-text" class="text-4xl md:text-6xl mb-3 text-white font-black drop-shadow-2xl tracking-wide font-bungee">WINNER!</h1>
-            <div class="text-lg md:text-2xl mb-4 font-bold text-white bg-white/15 px-6 py-2 rounded-full backdrop-blur-sm border-2 border-white/25" id="win-subtext">Amazing Job!</div>
-            <div id="win-stats" class="text-sm md:text-base font-semibold text-sky-200 mb-7"></div>
-            
-            <div class="flex flex-col sm:flex-row gap-4">
-                <button onclick="resetGame();" class="bg-green-500 hover:bg-green-400 text-white text-lg md:text-xl px-9 py-3.5 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-green-700 flex items-center justify-center gap-3 cursor-pointer">
-                    PLAY AGAIN <i class="fa-solid fa-rotate-right"></i>
-                </button>
-                <button onclick="stopGame();" class="bg-slate-600 hover:bg-slate-500 text-white text-lg md:text-xl px-9 py-3.5 rounded-2xl font-black shadow-xl transition-transform hover:scale-105 active:scale-95 border-b-4 border-slate-800 flex items-center justify-center gap-3 cursor-pointer">
-                    MENU <i class="fa-solid fa-house"></i>
-                </button>
+            <h1 id="win-text">WINNER!</h1>
+            <div id="win-subtext">Amazing Job!</div>
+            <div id="win-stats"></div>
+            <div class="pause-btn-row" style="justify-content: center;">
+                <button onclick="resetGame();" class="btn-3d btn-green">↻ PLAY AGAIN</button>
+                <button onclick="stopGame();" class="btn-3d btn-slate">🏠 MENU</button>
             </div>
         </div>
     </div>
@@ -985,15 +1515,15 @@
             <div class="top-section">
                 <div class="header-area">
                     <div class="player-title">
-                        <span class="text-blue-700 flex items-center gap-1.5">
-                            <span class="w-3 h-3 rounded-full bg-blue-600 inline-block"></span>
+                        <span class="team-name p1-text">
+                            <span class="team-dot dot-blue"></span>
                             BLUE
-                            <span id="p1-streak" class="streak-badge"><i class="fa-solid fa-fire"></i> <span>0</span>x</span>
+                            <span id="p1-streak" class="streak-badge">🔥 <span>0</span>x</span>
                         </span>
-                        <span id="p1-score-text" class="text-blue-900 font-bold text-xs md:text-sm bg-blue-200/90 px-2.5 py-0.5 rounded-full border-2 border-blue-300 shadow-sm">0/10</span>
+                        <span id="p1-score-text" class="score-pill score-blue">0/10</span>
                     </div>
                     <div class="progress-bar">
-                        <div id="p1-progress" class="progress-fill bg-gradient-to-r from-blue-500 to-cyan-400" style="width: 0%"></div>
+                        <div id="p1-progress" class="progress-fill fill-blue" style="width: 0%"></div>
                     </div>
                 </div>
 
@@ -1013,82 +1543,93 @@
                 <button onpointerdown="addInput(1, '7', this)">7</button>
                 <button onpointerdown="addInput(1, '8', this)">8</button>
                 <button onpointerdown="addInput(1, '9', this)">9</button>
-                <button onpointerdown="clearInput(1, true)" class="btn-c" aria-label="Clear"><i class="fa-solid fa-delete-left"></i></button>
+                <button onpointerdown="clearInput(1, true)" class="btn-c" aria-label="Clear">⌫</button>
                 <button onpointerdown="addInput(1, '0', this)">0</button>
-                <button onpointerdown="submitAns(1)" class="btn-ok" aria-label="Submit"><i class="fa-solid fa-check"></i></button>
+                <button onpointerdown="submitAns(1)" class="btn-ok" aria-label="Submit">✔</button>
             </div>
         </div>
 
         <!-- Center Tug-of-War Zone -->
         <div class="tug-zone" id="tug-zone">
-            <div class="arena-cloud" style="width: 85px; height: 26px; top: 8%; animation-duration: 24s; animation-delay: -4s;"></div>
-            <div class="arena-cloud" style="width: 110px; height: 32px; top: 18%; animation-duration: 32s; animation-delay: -15s;"></div>
+            <svg class="arena-bunting" viewBox="0 0 400 28" preserveAspectRatio="none">
+                <path d="M0,2 Q100,14 200,4 Q300,14 400,2" fill="none" stroke="#1e293b" stroke-width="2"/>
+                <polygon points="20,4 38,4 29,22" fill="#3b82f6"/>
+                <polygon points="56,7 74,7 65,25" fill="#facc15"/>
+                <polygon points="92,9 110,9 101,27" fill="#ef4444"/>
+                <polygon points="128,8 146,8 137,26" fill="#22c55e"/>
+                <polygon points="164,6 182,6 173,24" fill="#a855f7"/>
+                <polygon points="200,4 218,4 209,22" fill="#f97316"/>
+                <polygon points="236,6 254,6 245,24" fill="#3b82f6"/>
+                <polygon points="272,8 290,8 281,26" fill="#facc15"/>
+                <polygon points="308,9 326,9 317,27" fill="#ef4444"/>
+                <polygon points="344,7 362,7 353,25" fill="#22c55e"/>
+                <polygon points="380,4 398,4 389,22" fill="#a855f7"/>
+            </svg>
+            <div class="arena-cloud" style="width: 85px; height: 26px; top: 10%; animation-duration: 24s; animation-delay: -4s;"></div>
+            <div class="arena-cloud" style="width: 110px; height: 32px; top: 20%; animation-duration: 32s; animation-delay: -15s;"></div>
             <div class="arena-hills"></div>
+            <div class="field-stripes"></div>
             <div class="center-line"></div>
             <div class="mud-pit"></div>
             <div class="pit-mark pit-left"></div>
             <div class="pit-mark pit-right"></div>
 
             <div id="rope-system" class="rope-system">
+                <svg class="rope-svg" viewBox="0 0 1200 28" preserveAspectRatio="none">
+                    <defs>
+                        <pattern id="braidPattern" width="36" height="28" patternUnits="userSpaceOnUse">
+                            <rect width="36" height="28" fill="#d97706"/>
+                            <path d="M-6,28 C6,28 12,0 24,0 L36,0 C24,0 18,28 6,28 Z" fill="#f59e0b"/>
+                            <path d="M0,10 C10,10 14,2 24,2" fill="none" stroke="#fde68a" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M12,26 C22,26 26,18 36,18" fill="none" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+                        </pattern>
+                    </defs>
+                    <rect x="0" y="3" width="1200" height="22" rx="11" fill="url(#braidPattern)" stroke="#78350f" stroke-width="3"/>
+                    <line x1="8" y1="7" x2="1192" y2="7" stroke="rgba(254, 240, 138, 0.45)" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+
                 <!-- Cute Blue Astronaut SVG -->
                 <div id="char-p1" class="char-p1-wrap character-wrap">
-                    <svg viewBox="0 0 100 100" class="w-full h-full">
-                        <!-- Jetpack -->
+                    <svg viewBox="0 0 100 100" width="100%" height="100%">
                         <rect x="14" y="42" width="16" height="28" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
                         <circle cx="22" cy="72" r="5" fill="#fbbf24"/>
-                        <!-- Body -->
                         <rect x="28" y="44" width="38" height="34" rx="14" fill="#3b82f6" stroke="#1e3a8a" stroke-width="3"/>
-                        <!-- Chest Badge -->
                         <circle cx="48" cy="58" r="8" fill="#fde047"/>
                         <path d="M48 53 L50 57 L54 57 L51 60 L52 64 L48 61 L44 64 L45 60 L42 57 L46 57 Z" fill="#f59e0b"/>
-                        <!-- Legs -->
                         <rect x="30" y="74" width="13" height="18" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
                         <rect x="51" y="74" width="13" height="18" rx="6" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="3"/>
-                        <!-- Helmet -->
                         <circle cx="48" cy="28" r="22" fill="#eff6ff" stroke="#1e3a8a" stroke-width="3"/>
-                        <!-- Visor -->
                         <rect x="34" y="18" width="30" height="19" rx="9" fill="#0f172a"/>
-                        <!-- Cute Eyes -->
                         <circle cx="43" cy="27" r="3.5" fill="#38bdf8"/>
                         <circle cx="56" cy="27" r="3.5" fill="#38bdf8"/>
                         <circle cx="44" cy="26" r="1.2" fill="#ffffff"/>
                         <circle cx="57" cy="26" r="1.2" fill="#ffffff"/>
-                        <!-- Antenna -->
                         <line x1="48" y1="6" x2="48" y2="1" stroke="#1e3a8a" stroke-width="3" stroke-linecap="round"/>
                         <circle cx="48" cy="2" r="3.5" fill="#fde047"/>
-                        <!-- Pulling Arm -->
                         <path d="M60 54 Q74 52 78 60" fill="none" stroke="#60a5fa" stroke-width="10" stroke-linecap="round"/>
                         <circle cx="78" cy="60" r="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2.5"/>
                     </svg>
                 </div>
 
                 <div class="flag"></div>
+                <div class="rope-center-knot"></div>
 
                 <!-- Cute Red Ninja SVG -->
                 <div id="char-p2" class="char-p2-wrap character-wrap">
-                    <svg viewBox="0 0 100 100" class="w-full h-full">
-                        <!-- Flowing Headband Tails -->
+                    <svg viewBox="0 0 100 100" width="100%" height="100%">
                         <path d="M70 22 Q88 14 92 24 Q84 28 72 28 Z" fill="#facc15" stroke="#991b1b" stroke-width="2"/>
-                        <!-- Body -->
                         <rect x="34" y="44" width="38" height="34" rx="14" fill="#ef4444" stroke="#7f1d1d" stroke-width="3"/>
-                        <!-- Belt -->
                         <rect x="34" y="62" width="38" height="7" fill="#1e293b"/>
                         <circle cx="53" cy="65.5" r="4" fill="#facc15"/>
-                        <!-- Legs -->
                         <rect x="36" y="74" width="13" height="18" rx="6" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/>
                         <rect x="57" y="74" width="13" height="18" rx="6" fill="#b91c1c" stroke="#7f1d1d" stroke-width="3"/>
-                        <!-- Head -->
                         <circle cx="52" cy="28" r="21" fill="#dc2626" stroke="#7f1d1d" stroke-width="3"/>
-                        <!-- Headband -->
                         <rect x="31" y="16" width="42" height="7" rx="3" fill="#facc15"/>
-                        <!-- Face Mask Opening -->
                         <rect x="36" y="23" width="28" height="13" rx="6" fill="#fed7aa"/>
-                        <!-- Determined Cute Eyes -->
                         <circle cx="44" cy="29" r="3.2" fill="#0f172a"/>
                         <circle cx="56" cy="29" r="3.2" fill="#0f172a"/>
                         <circle cx="45" cy="28" r="1.2" fill="#ffffff"/>
                         <circle cx="57" cy="28" r="1.2" fill="#ffffff"/>
-                        <!-- Pulling Arm -->
                         <path d="M40 54 Q26 52 22 60" fill="none" stroke="#f87171" stroke-width="10" stroke-linecap="round"/>
                         <circle cx="22" cy="60" r="6" fill="#fed7aa" stroke="#7f1d1d" stroke-width="2.5"/>
                     </svg>
@@ -1101,15 +1642,15 @@
             <div class="top-section">
                 <div class="header-area">
                     <div class="player-title">
-                        <span id="p2-score-text" class="text-red-900 font-bold text-xs md:text-sm bg-red-200/90 px-2.5 py-0.5 rounded-full border-2 border-red-300 shadow-sm">0/10</span>
-                        <span class="text-red-700 flex items-center gap-1.5">
-                            <span id="p2-streak" class="streak-badge"><i class="fa-solid fa-fire"></i> <span>0</span>x</span>
+                        <span id="p2-score-text" class="score-pill score-red">0/10</span>
+                        <span class="team-name p2-text">
+                            <span id="p2-streak" class="streak-badge">🔥 <span>0</span>x</span>
                             RED
-                            <span class="w-3 h-3 rounded-full bg-red-600 inline-block"></span>
+                            <span class="team-dot dot-red"></span>
                         </span>
                     </div>
-                    <div class="progress-bar flex justify-end">
-                        <div id="p2-progress" class="progress-fill bg-gradient-to-l from-red-500 to-orange-400" style="width: 0%"></div>
+                    <div class="progress-bar align-right">
+                        <div id="p2-progress" class="progress-fill fill-red" style="width: 0%"></div>
                     </div>
                 </div>
 
@@ -1129,9 +1670,9 @@
                 <button onpointerdown="addInput(2, '7', this)">7</button>
                 <button onpointerdown="addInput(2, '8', this)">8</button>
                 <button onpointerdown="addInput(2, '9', this)">9</button>
-                <button onpointerdown="clearInput(2, true)" class="btn-c" aria-label="Clear"><i class="fa-solid fa-delete-left"></i></button>
+                <button onpointerdown="clearInput(2, true)" class="btn-c" aria-label="Clear">⌫</button>
                 <button onpointerdown="addInput(2, '0', this)">0</button>
-                <button onpointerdown="submitAns(2)" class="btn-ok" aria-label="Submit"><i class="fa-solid fa-check"></i></button>
+                <button onpointerdown="submitAns(2)" class="btn-ok" aria-label="Submit">✔</button>
             </div>
         </div>
     </div>
@@ -1176,47 +1717,46 @@
         }
 
         // --- Modals & Menus Logic ---
-        function openInfo() {
+        function openHowTo() {
             playClick(540);
-            document.getElementById('info-modal').style.display = 'flex';
+            document.getElementById('howto-modal').style.display = 'flex';
         }
-        
-        function closeInfo() {
+        function closeHowTo() {
             playClick(420);
-            document.getElementById('info-modal').style.display = 'none';
+            document.getElementById('howto-modal').style.display = 'none';
         }
-
-        function openInfoAndPause() {
+        function openAbout() {
+            playClick(540);
+            document.getElementById('about-modal').style.display = 'flex';
+        }
+        function closeAbout() {
+            playClick(420);
+            document.getElementById('about-modal').style.display = 'none';
+        }
+        function openHowToAndPause() {
             if (gameActive && !gameEnded) {
                 pauseGameExplicit();
             }
-            openInfo();
+            openHowTo();
         }
-        
+
         function copyUPI(btn) {
             navigator.clipboard.writeText("selvam.m.s.k2442@okhdfcbank").then(() => {
                 playCorrect(1);
-                const originalText = btn.innerHTML;
-                btn.innerHTML = "<i class='fa-solid fa-check'></i> COPIED!";
-                btn.classList.replace('bg-orange-500', 'bg-green-500');
-                btn.classList.replace('border-orange-700', 'border-green-700');
-                
+                const originalText = btn.innerText;
+                btn.innerText = "✔ COPIED!";
+                btn.classList.add('copied');
                 setTimeout(() => {
-                    btn.innerHTML = originalText;
-                    btn.classList.replace('bg-green-500', 'bg-orange-500');
-                    btn.classList.replace('border-green-700', 'border-orange-700');
+                    btn.innerText = originalText;
+                    btn.classList.remove('copied');
                 }, 2000);
-            }).catch(err => {
-                console.error('Failed to copy: ', err);
-            });
+            }).catch(err => console.error('Failed to copy: ', err));
         }
 
         function updateSettingsUI() {
             const mode = document.getElementById('game-mode').value;
             document.getElementById('sub-settings').style.display = (mode === 'sub' || mode === 'add_sub' || mode === 'mixed') ? 'block' : 'none';
             document.getElementById('mul-settings').style.display = (mode === 'mul' || mode === 'mixed') ? 'block' : 'none';
-            const badge = document.getElementById('nav-mode-badge');
-            if (badge) badge.innerText = MODE_LABELS[mode] || 'MATH';
         }
 
         // --- Cheerful Cartoon Web Audio Synthesizer ---
@@ -1253,40 +1793,25 @@
             osc.stop(now + duration + 0.02);
         }
 
-        function playClick(pitch = 480) {
-            // Soft bubbly marimba pop
-            playTone(pitch, 'sine', 0.065, 0, 0.12, pitch * 1.25);
-        }
-
-        function playClear() {
-            playTone(380, 'triangle', 0.09, 0, 0.11, 220);
-        }
-
-        function playPull() {
-            // Playful springy whoosh
-            playTone(220, 'triangle', 0.16, 0, 0.08, 420);
-        }
+        function playClick(pitch = 480) { playTone(pitch, 'sine', 0.065, 0, 0.12, pitch * 1.25); }
+        function playClear() { playTone(380, 'triangle', 0.09, 0, 0.11, 220); }
+        function playPull() { playTone(220, 'triangle', 0.16, 0, 0.08, 420); }
 
         function playCorrect(streak = 1) {
-            // Bright ascending marimba/bell chime; higher sparkle on streaks
             const boost = Math.min(streak - 1, 4) * 35;
             playTone(523.25 + boost, 'triangle', 0.12, 0, 0.16);
             playTone(659.25 + boost, 'triangle', 0.12, 0.07, 0.16);
             playTone(783.99 + boost, 'sine', 0.18, 0.14, 0.18);
-            if (streak >= 3) {
-                playTone(1046.5 + boost, 'sine', 0.25, 0.21, 0.15);
-            }
+            if (streak >= 3) playTone(1046.5 + boost, 'sine', 0.25, 0.21, 0.15);
             playPull();
         }
 
         function playWrong() {
-            // Friendly cartoon "boing / oops"
             playTone(290, 'triangle', 0.16, 0, 0.15, 210);
             playTone(210, 'triangle', 0.22, 0.12, 0.14, 145);
         }
 
         function playStart() {
-            // Energetic 3-note start fanfare
             playTone(440, 'triangle', 0.11, 0, 0.15);
             playTone(554.37, 'triangle', 0.11, 0.11, 0.15);
             playTone(659.25, 'triangle', 0.22, 0.22, 0.18);
@@ -1294,7 +1819,6 @@
         }
 
         function playWin() {
-            // Joyful victory fanfare with harmony
             const melody = [
                 [523.25, 0, 0.14], [659.25, 0.12, 0.14], [783.99, 0.24, 0.14],
                 [1046.5, 0.38, 0.26], [783.99, 0.62, 0.14], [1046.5, 0.78, 0.45]
@@ -1305,27 +1829,39 @@
             });
         }
 
+        function syncAudioUI() {
+            const startSfxSvg = document.getElementById('start-sfx-svg');
+            if (startSfxSvg) startSfxSvg.style.opacity = sfxEnabled ? '1' : '0.45';
+
+            const homeBgmBtn = document.getElementById('home-bgm-btn');
+            if (homeBgmBtn) homeBgmBtn.classList.toggle('active-pill', bgmEnabled);
+
+            const pauseSfxPill = document.getElementById('pause-sfx-pill');
+            const pauseSfxText = document.getElementById('pause-sfx-text');
+            if (pauseSfxPill) pauseSfxPill.classList.toggle('on', sfxEnabled);
+            if (pauseSfxText) pauseSfxText.innerText = sfxEnabled ? '🔊 Sound: ON' : '🔇 Sound: OFF';
+
+            const pauseBgmPill = document.getElementById('pause-bgm-pill');
+            const pauseBgmText = document.getElementById('pause-bgm-text');
+            if (pauseBgmPill) pauseBgmPill.classList.toggle('on', bgmEnabled);
+            if (pauseBgmText) pauseBgmText.innerText = bgmEnabled ? '🎵 Music: ON' : '🎵 Music: OFF';
+        }
+
         function toggleSFX() {
             sfxEnabled = !sfxEnabled;
-            const iconClass = sfxEnabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark';
-            const navIcon = document.getElementById('sfx-icon');
-            const startIcon = document.getElementById('start-sfx-icon');
-            if (navIcon) navIcon.className = iconClass;
-            if (startIcon) startIcon.className = iconClass + ' text-lg';
+            syncAudioUI();
             if (sfxEnabled) playClick(620);
         }
 
         function toggleBGM() {
             bgmEnabled = !bgmEnabled;
-            const btn = document.getElementById('bgm-toggle-btn');
             if (bgmEnabled) {
                 ensureAudio();
-                btn.classList.add('bg-purple-500', 'text-white');
                 startBGM();
             } else {
-                btn.classList.remove('bg-purple-500', 'text-white');
                 stopBGM();
             }
+            syncAudioUI();
         }
 
         function startBGM() {
@@ -1383,15 +1919,27 @@
             playStart();
 
             document.getElementById('start-screen').style.display = 'none';
-            document.getElementById('top-navbar').style.display = 'flex';
+            document.getElementById('game-hud').style.display = 'flex';
             updateSettingsUI();
             init();
             if (bgmEnabled) startBGM();
         }
 
+        function updatePauseModalUI() {
+            const p1El = document.getElementById('pause-p1-score');
+            const p2El = document.getElementById('pause-p2-score');
+            const modeEl = document.getElementById('pause-mode-label');
+            const mode = document.getElementById('game-mode').value;
+            if (p1El) p1El.innerText = gameState.p1.score;
+            if (p2El) p2El.innerText = gameState.p2.score;
+            if (modeEl) modeEl.innerText = MODE_LABELS[mode] || 'MATH';
+            syncAudioUI();
+        }
+
         function pauseGameExplicit() {
             if (gameActive && !gameEnded) {
                 playClick(420);
+                updatePauseModalUI();
                 document.getElementById('pause-screen').style.display = 'flex';
             }
         }
@@ -1424,7 +1972,7 @@
             stopBGM();
             
             document.getElementById('pause-screen').style.display = 'none';
-            document.getElementById('top-navbar').style.display = 'none';
+            document.getElementById('game-hud').style.display = 'none';
             document.getElementById('win-screen').style.display = 'none';
             
             gameState.p1 = { score: 0, streak: 0, bestStreak: 0, input: "", current: {} };
@@ -1448,6 +1996,7 @@
         function checkFullscreen() {
             if (gameActive && !gameEnded) {
                 if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+                    updatePauseModalUI();
                     document.getElementById('pause-screen').style.display = 'flex';
                 } else {
                     document.getElementById('pause-screen').style.display = 'none';
@@ -1603,7 +2152,6 @@
                 display.classList.add('pop', 'correct-flash');
                 setTimeout(() => display.classList.remove('correct-flash'), 300);
 
-                // Cheer character & jerk rope
                 const charEl = document.getElementById(`char-p${player}`);
                 charEl.classList.remove('char-cheer');
                 void charEl.offsetWidth;
@@ -1640,7 +2188,6 @@
             document.getElementById('p1-score-text').innerText = `${gameState.p1.score}/${GOAL}`;
             document.getElementById('p2-score-text').innerText = `${gameState.p2.score}/${GOAL}`;
 
-            // Streak badges
             [1, 2].forEach(id => {
                 const badge = document.getElementById(`p${id}-streak`);
                 const s = gameState[`p${id}`].streak;
@@ -1768,20 +2315,22 @@
             const txt = document.getElementById('win-text');
             const sub = document.getElementById('win-subtext');
             const stats = document.getElementById('win-stats');
+            const avatar = document.getElementById('win-avatar');
             modal.style.display = 'flex';
             
             if (winner === 1) {
                 txt.innerText = "BLUE WINS!";
                 txt.style.color = "#60a5fa";
-                sub.innerHTML = "<i class='fa-solid fa-user-astronaut text-blue-300 mr-2'></i> Space Hero takes the trophy!";
+                sub.innerText = "🚀 Space Hero takes the trophy!";
+                if (avatar) avatar.innerHTML = document.getElementById('char-p1').innerHTML;
             } else {
                 txt.innerText = "RED WINS!";
                 txt.style.color = "#f87171";
-                sub.innerHTML = "<i class='fa-solid fa-user-ninja text-red-300 mr-2'></i> Ninja Champ takes the trophy!";
+                sub.innerText = "🥷 Ninja Champ takes the trophy!";
+                if (avatar) avatar.innerHTML = document.getElementById('char-p2').innerHTML;
             }
             stats.innerText = `Final Score: Blue ${gameState.p1.score} − ${gameState.p2.score} Red • Best Streak: ${Math.max(gameState.p1.bestStreak, gameState.p2.bestStreak)}x`;
 
-            // Grand confetti burst from both sides + center
             const origins = [0.2, 0.5, 0.8];
             origins.forEach(ox => {
                 for (let i = 0; i < 55; i++) {
